@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-11-30",
+      "narrativeAngle": "supply_chain",
+      "headline": "코스피 반등·예금 4%대 복귀…이번 주 CPI가 가른다",
+      "bigStoryTopic": "지난 금요일 코스피 <strong>204포인트</strong> 올라 4,915 마감. 기준",
+      "walletTopics": [
+        "예금금리 4%대 — 자금 이동 체인의 속도",
+        "반도체 강세의 지속 조건",
+        "주담대 역전 폭 — 가계 체인의 균열 여부"
+      ],
+      "metaphors": [],
+      "lookingAhead": "산업활동동향 발표 (10월)"
+    },
+    {
       "date": "2026-11-27",
       "narrativeAngle": "hidden_variable",
       "headline": "미 나스닥 소폭 하락 속 한은 금리 3.25% 인상 확정",
@@ -420,23 +433,6 @@
         "금통위"
       ],
       "lookingAhead": "삼성전기 기판 공급 계약 — 메모리 수요 신호 확인"
-    },
-    {
-      "date": "2026-10-19",
-      "narrativeAngle": "time_travel",
-      "headline": "코스피, 6,625에서 5,668로…한 주 만에 1년치 수익을 되돌렸다",
-      "bigStoryTopic": "지난 금요일(16일) 코스피가 +2.05% 반등했으나, 직전 주(10/08) 6,625p ",
-      "walletTopics": [
-        "금통위 동결 확인 vs. 추가 인상 시사",
-        "코스피 현재 위치 — 1년 전과의 거리",
-        "원유 100달러 임박 — 에너지 비용의 구조적 압력"
-      ],
-      "metaphors": [
-        "시간여행",
-        "되돌림",
-        "격차"
-      ],
-      "lookingAhead": "삼성전자 HBM·TSMC 3nm 보도 시장 반응"
     }
   ]
 }
