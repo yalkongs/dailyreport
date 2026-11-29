@@ -1,18 +1,5 @@
 [
   {
-    "date": "2026-09-01",
-    "tier": "thin",
-    "mode": "normal",
-    "newsCount": 7,
-    "freshCount": 3,
-    "topCatalystScore": 10,
-    "anomalyCount": 0,
-    "anomalyBreakdown": {},
-    "failedSources": [
-      "krx-nav"
-    ]
-  },
-  {
     "date": "2026-09-02",
     "tier": "thin",
     "mode": "normal",
@@ -803,6 +790,19 @@
     "anomalyBreakdown": {},
     "failedSources": [],
     "krxBasDd": "20261125",
+    "krxSession": "stale"
+  },
+  {
+    "date": "2026-11-30",
+    "tier": "strong",
+    "mode": "event",
+    "newsCount": 5,
+    "freshCount": 3,
+    "topCatalystScore": 7,
+    "anomalyCount": 0,
+    "anomalyBreakdown": {},
+    "failedSources": [],
+    "krxBasDd": "20261126",
     "krxSession": "stale"
   }
 ]
