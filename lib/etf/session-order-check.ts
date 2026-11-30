@@ -41,10 +41,14 @@ function citesOvernightIndex(sentence: string, overnight: IndexQuote[]): boolean
   return false
 }
 
+/** 간밤 세션 값만 — asOf 가 국내 세션 이상인 미국 지수(국내 장 뒤에 열린 장). */
+function overnightIndices(indices: IndexQuote[] | undefined, timeline: SessionTimeline): IndexQuote[] {
+  return (indices ?? []).filter(i => !/^\^K[SQ]/.test(i.symbol) && !!i.asOf && i.asOf >= timeline.krSession)
+}
+
 export function findSessionOrderViolations(text: string, timeline: SessionTimeline, indices: IndexQuote[] | undefined): string[] {
   if (!timeline.overnightAfterKr) return [] // 미국 휴장 — 간밤 세션이 곧 직전 미국 장이다
-  // 간밤 세션 값만 — asOf 가 국내 세션 이상인 미국 지수(국내 장 뒤에 열린 장)
-  const overnight = (indices ?? []).filter(i => !/^\^K[SQ]/.test(i.symbol) && !!i.asOf && i.asOf >= timeline.krSession)
+  const overnight = overnightIndices(indices, timeline)
   const hits: string[] = []
   for (const s of splitSentences(text)) {
     // "…영향을 받았고, 이어 열린 간밤 나스닥은…"처럼 뒤 세션임을 밝혀 나눈 문장은 순서를 지킨 것이다(Codex 지적).
@@ -57,20 +61,25 @@ export function findSessionOrderViolations(text: string, timeline: SessionTimeli
 /**
  * 자산군 카드 — 대표 ETF가 모두 국내 상장이면 reason(어제 움직임의 이유)은 국내 전일 장의 이유다.
  * 그 칸에 간밤 미국 장을 쓰면 연결어가 없어도 인과 주장이다(11-24 "간밤 엔비디아 33% 급등" → 국내 반도체·IT 하락의 이유 칸).
+ * 월요일에는 국내 장과 간밤 미국 장이 모두 '지난 금요일'이라 "간밤"이 안 나온다 — 간밤 미국 지수 이름과 그 등락 수치로도 잡는다
+ * (11-30 dry run "지난 금요일 필라델피아 반도체지수가 4.69% 상승했고 … 국내 반도체 ETF의 추가 모멘텀 근거").
  */
 export function findCardSessionOrderViolations(
   cards: ReadonlyArray<{ key: string; reason?: string }> | undefined,
   slots: ReadonlyArray<{ key: string; label: string; reps: ReadonlyArray<{ market: 'KR' | 'US' }> }>,
   timeline: SessionTimeline,
+  indices?: IndexQuote[],
 ): string[] {
   if (!timeline.overnightAfterKr || !Array.isArray(cards)) return []
+  const overnight = overnightIndices(indices, timeline)
   const hits: string[] = []
   for (const c of cards) {
     const slot = slots.find(s => s.key === c?.key)
     if (!slot || slot.reps.length === 0 || !slot.reps.every(r => r.market === 'KR')) continue
     const reason = typeof c.reason === 'string' ? c.reason.replace(/<[^>]+>/g, '') : ''
     // 두 세션을 '전일 국내…, (이어 열린) 간밤…'으로 갈라 쓴 대비 문장은 순서를 지킨 것이다(10-28·11-18~20 실례).
-    if (/간밤/.test(reason) && !FORWARD.test(reason) && !SESSION_SPLIT.test(reason)) hits.push(`${slot.label}: ${reason.slice(0, 80)}`)
+    const citesOvernight = /간밤/.test(reason) || citesOvernightIndex(reason, overnight)
+    if (citesOvernight && !FORWARD.test(reason) && !SESSION_SPLIT.test(reason)) hits.push(`${slot.label}: ${reason.slice(0, 80)}`)
   }
   return hits
 }

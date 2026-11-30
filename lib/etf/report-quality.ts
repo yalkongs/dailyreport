@@ -666,7 +666,7 @@ export function assessMorningReportQuality(
   const timeline = buildSessionTimeline(data.date)
   const orderHits = [
     ...findSessionOrderViolations(text, timeline, data.indices),
-    ...findCardSessionOrderViolations(report.assetCards, buildAssetClassSlots(data.quotes), timeline),
+    ...findCardSessionOrderViolations(report.assetCards, buildAssetClassSlots(data.quotes), timeline, data.indices),
   ]
   // 2026-11-27 대책 3: "자산 + 방향어"가 입력 부호와 반대(11-20 "금 현물 강세", GLD -1.76%).
   const direction = findDirectionClaimMismatches(text, etfDirectionAssets(data.indices, data.quotes, data.macro?.usdKrwChangePercent ?? null, data.priorUsMoves ?? []))
