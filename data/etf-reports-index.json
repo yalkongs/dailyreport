@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-02",
+      "type": "morning",
+      "headline": "국내 미디어 ETF, 반도체 훈풍에서 빠졌다",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-02",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-01T21:44:27.191Z"
+    },
+    {
       "date": "2026-12-01",
       "type": "morning",
       "headline": "미 메모리 훈풍, 국내 반도체 ETF 10%대 급등",
