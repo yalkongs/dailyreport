@@ -1,6 +1,21 @@
 {
   "entries": [
     {
+      "date": "2026-12-02",
+      "narrativeAngle": "structural_lens",
+      "headline": "AI 훈풍에 반도체주 4.7% 급등…오늘 CPI가 변수",
+      "bigStoryTopic": "간밤 필라델피아 반도체지수 4.7% 상승. 오늘 오전 8시 한국 소비자물가 발표.",
+      "walletTopics": [
+        "11월 CPI가 한은 추가 인상 경로를 가른다",
+        "HBM 수요 확대 기대와 공급망 리스크의 거리",
+        "현대차 판매 감소와 기아 성장의 분기"
+      ],
+      "metaphors": [
+        "훈풍"
+      ],
+      "lookingAhead": "한국 소비자물가 발표 (11월)"
+    },
+    {
       "date": "2026-12-01",
       "narrativeAngle": "generation_wallet",
       "headline": "코스피 305포인트 반등, 경제심리는 역방향",
@@ -414,23 +429,6 @@
         "답"
       ],
       "lookingAhead": "한국은행 금통위 기준금리 결정"
-    },
-    {
-      "date": "2026-10-21",
-      "narrativeAngle": "supply_chain",
-      "headline": "코스피 3.7% 밀린 날, 금통위가 내일 답한다",
-      "bigStoryTopic": "전 거래일 코스피가 <strong>-3.73%</strong>, 5,552선까지 내려앉았습",
-      "walletTopics": [
-        "내일 금통위 — 인상이면 채권·주식 동시 조정 가능성",
-        "유가 98달러 — 제조·물류 원가 체인의 압력",
-        "D램 가격 반등과 반도체 섹터의 방향"
-      ],
-      "metaphors": [
-        "공사현장",
-        "산단",
-        "체인"
-      ],
-      "lookingAhead": "한국은행 9월 생산자물가지수(PPI) 발표"
     }
   ]
 }
