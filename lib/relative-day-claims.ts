@@ -43,6 +43,7 @@ const REL_RE = /(어제|오늘|내일|모레)/g;
 const US_CUE = /미국|미\s|美/;
 const OTHER_TIME = /이번\s?주|다음\s?주|주말|주 후반|[월화수목금토일]요일|\d{1,2}월\s?\d{1,2}일|\d{1,2}\/\d{1,2}|오는|다음 달|이달|이후/;
 const US_ONLY = /비농업|고용보고서|FOMC/;
+const OTHER_COUNTRY = /중국|일본|유로존|유럽|독일|영국|대만|호주|캐나다/;
 const WINDOW = 30;
 
 function sentences(text: string): string[] {
@@ -71,10 +72,16 @@ export function findRelativeDayMismatches(text: string, releases: ScheduledRelea
         if (!rel) continue;
         const between = s.slice(rel.end, at);
         if (OTHER_TIME.test(between)) continue;
+        // "오늘 시장은 소비자물가 발표를 기다립니다"·"오늘 증시는 산업활동동향 부진을 소화" — 시점어가 지표가 아니라 시장을 꾸민다(Codex 지적).
+        if (/[가-힣](?:은|는)\s/.test(between)) continue;
+        // 한국·미국 말고 다른 나라 지표는 일정이 없다 — 판단하지 않는다.
+        if (OTHER_COUNTRY.test(between) || OTHER_COUNTRY.test(s.slice(Math.max(0, at - 6), at))) continue;
         // "오늘 밤 고용보고서"(11-06)처럼 밤 발표·미국 용어면 미국 지표다(한국 고용동향과 섞지 않는다).
         const usSide = US_CUE.test(between) || US_CUE.test(s.slice(Math.max(0, at - 6), at)) || /밤/.test(between) || US_ONLY.test(k[0]);
-        const country: "KR" | "US" = usSide ? "US" : "KR";
-        const candidates = releases.filter((r) => r.country === country && series.name.test(r.name));
+        // 문장 앞쪽에만 미국 단서가 있으면("미국에서는 오늘 22:30에 CPI") 어느 나라인지 모호하다 — 두 나라 일정 중 하나라도 맞으면 통과.
+        const ambiguous = !usSide && US_CUE.test(s.slice(0, at));
+        const countries: Array<"KR" | "US"> = usSide ? ["US"] : ambiguous ? ["KR", "US"] : ["KR"];
+        const candidates = releases.filter((r) => countries.includes(r.country) && series.name.test(r.name));
         if (candidates.length === 0) continue;
         const want = REL[rel.word];
         const days = candidates.map((c) => calendarDaysBetween(reportDate, c.date));

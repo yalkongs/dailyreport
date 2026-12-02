@@ -34,7 +34,7 @@ import { buildTemporalFramingBlock } from "./temporal-framing";
 // R2·R3 (2026-07-22): 시점·출처 정합 검사(파싱 직후 문자열 레벨 soft fix).
 import { checkAndFixTemporal } from "./temporal-consistency";
 import { softFixUnquotableSources, countCitationPhrases, QUOTABLE_SOURCES } from "./quotable-sources";
-import { renderPolicyRateBlock, POLICY_RATE_RULE, findPolicyDirectionMismatches, findPolicyStreakMismatches, extractReportText } from "./policy-rate";
+import { renderPolicyRateBlock, POLICY_RATE_RULE, findPolicyDirectionMismatches, findPolicyStreakMismatches, extractReportText, FOMC_MEETINGS } from "./policy-rate";
 // Ruling 31 (2026-10-19): 제목·카드 한 줄의 확인할 수 없는 기간 비교·최상급 표현(ETF와 공용).
 import { comparativeClaimViolations } from "./comparative-claims";
 // Ruling 37·37e (2026-10-20): 매수·매도 권유 두 단계 — HARD(명령형, 마지막 시도에도 막음)·SOFT(단정·보장, 일반 기준 위반).
@@ -757,7 +757,13 @@ function marketScheduledReleases(reportDate: string, context: ContextData | null
     date: e.kstDate ?? e.date,
     name: e.event,
   }));
-  return [...kr, ...us];
+  // FOMC는 FRED 일정에 없다 — 공식 회의 일정표(결정일 14:00 ET = 한국시간 다음 날 04:00)로 넣는다(Codex 지적).
+  const fomc: ScheduledRelease[] = FOMC_MEETINGS.dates.map((d) => ({
+    country: "US",
+    date: new Date(Date.parse(`${d}T00:00:00Z`) + 86400000).toISOString().slice(0, 10),
+    name: "FOMC 기준금리 결정",
+  }));
+  return [...kr, ...us, ...fomc];
 }
 
 function assessMarketContent(parsed: ReportContent, reportDate: string, todaySources: string[], facts: MarketFactInputs = { directionAssets: [] }): MarketAssessment {

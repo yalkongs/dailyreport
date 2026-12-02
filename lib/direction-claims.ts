@@ -65,7 +65,8 @@ export function findDirectionClaimMismatches(text: string, assets: DirectionAsse
       for (const m of s.matchAll(re)) {
         const dir = directionAfter(s.slice((m.index ?? 0) + m[0].length));
         const alt = a.altChange;
-        if (dir && typeof alt === "number" && Number.isFinite(alt) && (dir === "up" ? alt > 0 : alt < 0)) break;
+        // 직전 세션 수치로 통과시키는 것은 '간밤'이라고 밝힌 문장이 아닐 때만(간밤 = 입력 값으로 판단 — Codex 지적).
+        if (dir && !/간밤/.test(s) && typeof alt === "number" && Number.isFinite(alt) && (dir === "up" ? alt > 0 : alt < 0)) break;
         if (dir === "up" && a.change < 0) hits.push(`${a.label} 상승 서술인데 입력 ${fmt(a)}: ${s.slice(0, 70)}`);
         if (dir === "down" && a.change > 0) hits.push(`${a.label} 하락 서술인데 입력 ${fmt(a)}: ${s.slice(0, 70)}`);
         if (dir) break;

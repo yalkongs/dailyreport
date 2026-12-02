@@ -44,3 +44,15 @@ test("밤 발표·미국 용어는 한국 일정과 섞지 않는다(11-06 '오�
   assert.deepEqual(findRelativeDayMismatches("오늘 밤 PPI 결과가 다음 주 첫 단추입니다.", rel, "2026-11-13"), []);
   assert.equal(findRelativeDayMismatches("오늘 오전 고용동향이 나옵니다.", rel, "2026-11-06").length, 1);
 });
+
+test("Codex 지적: 시장을 꾸미는 시점어·다른 나라·모호한 나라는 판단을 바꾼다", () => {
+  assert.deepEqual(findRelativeDayMismatches("오늘 시장은 소비자물가 발표를 기다립니다.", REL_1201, "2026-12-01"), []);
+  assert.deepEqual(findRelativeDayMismatches("오늘 증시는 산업활동동향 부진을 소화합니다.", REL_1201, "2026-12-01"), []);
+  assert.deepEqual(findRelativeDayMismatches("오늘 중국 소비자물가가 발표됩니다.", REL_1201, "2026-12-01"), []);
+  const withUsCpi: ScheduledRelease[] = [...REL_1201, { country: "US", date: "2026-12-01", name: "Consumer Price Index" }];
+  assert.deepEqual(findRelativeDayMismatches("미국에서는 오늘 22:30에 CPI가 발표됩니다.", withUsCpi, "2026-12-01"), []);
+  // FOMC: 12/9 결정 → 한국시간 12/10 새벽
+  const fomc: ScheduledRelease[] = [{ country: "US", date: "2026-12-10", name: "FOMC 기준금리 결정" }];
+  assert.equal(findRelativeDayMismatches("오늘 새벽 FOMC 결과가 나옵니다.", fomc, "2026-12-09").length, 1);
+  assert.deepEqual(findRelativeDayMismatches("내일 새벽 FOMC 결과가 나옵니다.", fomc, "2026-12-09"), []);
+});

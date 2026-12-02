@@ -70,3 +70,9 @@ test("마켓: 직전 미국 장 수치와 방향이 맞는 서술은 통과(12-0
   assert.equal(findDirectionClaimMismatches(s, marketDirectionAssets(data)).length, 1);
   assert.deepEqual(findDirectionClaimMismatches(s, marketDirectionAssets(data, [{ nameKo: "필라델피아 반도체지수", changePercent: 4.69 }])), []);
 });
+
+test("Codex 지적: '간밤'이라고 밝힌 문장은 직전 세션 수치로 통과시키지 않는다", () => {
+  const data = { koreaStocks: [], usStocks: [{ nameKo: "나스닥", changePercent: -1.2 }], japanStocks: [], chinaStocks: [], commodities: [], bonds: [], forex: [] };
+  const assets = marketDirectionAssets(data, [{ nameKo: "나스닥", changePercent: 0.5 }]);
+  assert.equal(findDirectionClaimMismatches("간밤 나스닥은 1.2% 상승했습니다.", assets).length, 1);
+});

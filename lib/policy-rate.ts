@@ -326,6 +326,7 @@ export function extractReportText(value: unknown): string {
   return out.join("\n") + "\n";
 }
 
+const OTHER_CB = /ECB|유럽중앙은행|일본은행|BOJ|영란은행|BOE|인민은행|캐나다|호주|중앙은행들/;
 const KOR_NUM: Record<string, number> = { 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6 };
 const STREAK_RE = /(\d+|두|세|네|다섯|여섯)\s?(?:회|차례|번)\s?연속\s?(?:(?:기준)?금리(?:를)?\s?)?(인상|인하|올[리린렸려]|내[리린렸려])/g;
 
@@ -340,6 +341,8 @@ export function findPolicyStreakMismatches(text: string, rates: PolicyRates): st
     const fed = FED_CUE.test(sent);
     const bok = BOK_CUE.test(sent);
     if (fed === bok) continue;
+    // 다른 중앙은행이 같이 나오거나("한은과 달리 ECB는 3회 연속 인하") 연도를 밝힌 회고("2022년 3회 연속 인상")는 판단하지 않는다(Codex 지적).
+    if (OTHER_CB.test(sent) || /(?:19|20)\d{2}년/.test(sent)) continue;
     const s = fed ? rates.fed : rates.bok;
     if (!s || typeof s.streak !== "number") continue;
     // "7월과 8월 두 차례 연속 인상"처럼 연속 구간의 달을 밝힌 과거 서술은 맞는 말이다(재인상 뒤에도) — 판단하지 않는다.

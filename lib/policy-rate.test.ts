@@ -461,3 +461,10 @@ test("연속 횟수 검사: 블록보다 큰 'N회 연속 인상'만 잡는다(1
   assert.equal(findPolicyStreakMismatches("한은이 3회 연속 인상", { fed: null, bok: bok3 }).length, 1);
   assert.equal(findPolicyStreakMismatches("한국은행이 7월·8월 두 차례 연속 금리를 인상한 결과입니다.", rates).length, 0);
 });
+
+test("Codex 지적: 다른 중앙은행·연도를 밝힌 회고는 연속 횟수 판단에서 뺀다", () => {
+  const pts = daily("2023-12-01", "2026-11-30", 2.5, [["2026-07-16", 2.75], ["2026-08-27", 3.0], ["2026-11-26", 3.25]]);
+  const bok = summarizePolicyRate(pts, { label: "한국은행 기준금리", today: "2026-12-01", windowStart: "2023-12-01", meetings: BOK_MPB_MEETINGS })!;
+  assert.deepEqual(findPolicyStreakMismatches("한은과 달리 ECB는 3회 연속 인하했다.", { fed: null, bok }), []);
+  assert.deepEqual(findPolicyStreakMismatches('보고서는 "한은이 2022년 3회 연속 인상했다"고 회고했다.', { fed: null, bok }), []);
+});
