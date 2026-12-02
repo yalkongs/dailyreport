@@ -149,10 +149,19 @@ function renderTitle(content: ReportContent): string {
  * 세 줄 요약 상자 — 어제 / 오늘 볼 것 / 내 자산은(→ ETF Today). 요약이 없으면(옛 콘텐츠) 생략.
  * M6: 첫 줄 라벨은 직전 한국 거래일 라벨(월요일 '지난 금요일', 휴장 다음 날 '직전 거래일'). 모델 문장은 그대로.
  */
+/**
+ * 2026-12-02: 요약 첫 줄이 라벨과 같은 시점어로 시작하면 화면에 "지난 금요일 | 지난 금요일 …"으로 겹친다(11-30 실례).
+ * 첫머리의 직전 거래일 시점어만 떼고, 나머지 모델 문장은 그대로 둔다.
+ */
+export function stripLeadingSessionWord(text: string): string {
+  const stripped = text.replace(/^\s*(?:어제|전 거래일|직전 거래일|지난\s?[월화수목금]요일)(?:\s*\(\d{1,2}일\))?(?:은|에는|에)?(?=[\s,])\s*,?\s*/, "");
+  return stripped.length >= 8 ? stripped : text;
+}
+
 function renderSummary(content: ReportContent, date: string): string {
   const s = content.summary;
   const rows: Array<{ label: string; text: string; href?: string }> = [
-    { label: previousSessionLabel(date), text: s?.yesterday ?? "" },
+    { label: previousSessionLabel(date), text: stripLeadingSessionWord(s?.yesterday ?? "") },
     { label: "오늘 볼 것", text: s?.today ?? "" },
     { label: "내 자산은", text: s?.myAssets ?? "", href: `/etf-reports/${date}` },
   ].filter((r) => r.text.trim());

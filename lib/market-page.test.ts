@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { renderReport, pickKeyIndicators, sanitizeInlineHtml } from './report-renderer'
+import { renderReport, pickKeyIndicators, sanitizeInlineHtml, stripLeadingSessionWord } from './report-renderer'
 
 const content = {
   cover: { headline: '코스피 급락 다음 날, 미 증시는 숨 고르기', subline: '부제' },
@@ -267,4 +267,13 @@ test('렌더: 모델 글의 문자 참조는 풀린 글자로 보인다 — S&am
   assert.match(body, /<div class="watch-desc">설명 끝<\/div>/)
   assert.match(body, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/)
   assert.doesNotMatch(body, /<script/)
+})
+
+test('요약 첫 줄: 라벨과 겹치는 첫머리 시점어는 뗀다(11-30 "지난 금요일 | 지난 금요일 …")', () => {
+  assert.equal(stripLeadingSessionWord('지난 금요일 한국과 미국 증시 모두 큰 폭으로 올랐습니다.'), '한국과 미국 증시 모두 큰 폭으로 올랐습니다.')
+  assert.equal(stripLeadingSessionWord('어제 코스피가 3% 넘게 올랐습니다.'), '코스피가 3% 넘게 올랐습니다.')
+  assert.equal(stripLeadingSessionWord('전 거래일 코스피·코스닥이 동반 반등했습니다.'), '코스피·코스닥이 동반 반등했습니다.')
+  assert.equal(stripLeadingSessionWord('지난 금요일(27일)에는 반도체가 이끌었습니다.'), '반도체가 이끌었습니다.')
+  assert.equal(stripLeadingSessionWord('어제오늘 흐름이 갈렸습니다.'), '어제오늘 흐름이 갈렸습니다.') // 붙은 말은 그대로
+  assert.equal(stripLeadingSessionWord('국내 증시는 수급 부담에 크게 밀렸습니다.'), '국내 증시는 수급 부담에 크게 밀렸습니다.')
 })
