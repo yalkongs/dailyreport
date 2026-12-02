@@ -59,7 +59,7 @@ function monthDayWeekday(date: string): string {
   return `${monthDay(date)}(${koreanWeekday(date)})`;
 }
 
-function calendarDaysBetween(from: string, to: string): number {
+export function calendarDaysBetween(from: string, to: string): number {
   const [fy, fm, fd] = from.split("-").map(Number);
   const [ty, tm, td] = to.split("-").map(Number);
   return Math.round((Date.UTC(ty, tm - 1, td) - Date.UTC(fy, fm - 1, fd)) / 86400000);
@@ -71,7 +71,7 @@ function isKrTradingDay(date: string): boolean {
 }
 
 /** 리포트 날짜 기준 그날의 이름 — 오늘 / 내일(M/D 요일) / 모레(M/D 요일) / M/D(요일). */
-function relativeDayLabel(date: string, reportDate: string): string {
+export function relativeDayLabel(date: string, reportDate: string): string {
   const days = calendarDaysBetween(reportDate, date);
   if (days === 0) return "오늘";
   if (days === 1) return `내일(${monthDay(date)} ${koreanWeekday(date)})`;

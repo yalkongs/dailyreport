@@ -15,8 +15,9 @@ import { EVIDENCE_RULES } from "./evidence-rules";
 import { formatEconomicEventLine } from "./economic-calendar";
 import { buildReportCalendar } from "./report-calendar";
 import { findDirectionClaimMismatches, marketDirectionAssets, type DirectionAsset } from "./direction-claims";
+import { findRelativeDayMismatches, type ScheduledRelease } from "./relative-day-claims";
 import { buildSessionTimeline, describeSessionOrder, newsTimingTag } from "./session-timeline";
-import { getUpcomingKrMacroEvents } from "./kr-macro-calendar";
+import { getUpcomingKrMacroEvents, isEstimatedKrMacroEvent } from "./kr-macro-calendar";
 import { renderReport, sanitizeInlineHtml } from "./report-renderer";
 import { cardTextFits } from "./preview/data-card";
 import { decodeCharacterReferences, stripEmphasisTags } from "./html-entities";
@@ -342,7 +343,7 @@ ${lines}
 위 일정은 web_search 기반 자동 수집 캐시이며 일부는 패턴 추정입니다. 각 항목의 description 에 출처·확실성 표기가 있습니다.
 - **(오늘) 표시가 붙은 확정 일정**이 있으면 본문 또는 watchPoints 에서 명시적으로 언급하십시오.
 - **[발표일 추정] 항목은 '오늘'의 핵심 변수로 쓰지 마십시오.** "이번 주 발표 예상" 정도로만 쓰고, 그 일정을 전제로 한 당일 행동 지침을 만들지 마십시오.
-- 요일은 위 날짜 옆 괄호의 요일만 쓰십시오.
+- 요일과 오늘·내일·모레는 각 줄에 표시된 대로만 쓰십시오. **(어제 — 이미 발표됨)** 지표는 오늘 일정으로 쓰지 말고, 결과 수치가 입력에 없으면 결과를 추정하지 마십시오.
 - 한국은행 금통위·CPI 같은 ★★★★★ 이벤트는 본문 narrative 의 forward catalyst 로 부각.
 - 추정 일정(description 에 "추정" 표기) 은 "예정" 또는 "관례상 N월 N일 전후" 같은 완곡한 표현 사용.
 `;
@@ -741,6 +742,22 @@ interface MarketAssessment {
 interface MarketFactInputs {
   directionAssets: DirectionAsset[];
   policyRates?: PolicyRates | null;
+  /** 어제~7일 뒤 발표 일정(한국 매크로 캐시 + FRED) — 본문 '오늘·내일·모레·어제 + 지표' 대조용. */
+  releases?: ScheduledRelease[];
+}
+
+/** 프롬프트에 준 두 일정(한국 매크로 캐시·FRED 경제 캘린더)을 대조용 목록으로. */
+function marketScheduledReleases(reportDate: string, context: ContextData | null | undefined): ScheduledRelease[] {
+  // 한국 캐시는 확정 일정만, 미국 지표는 FRED 일정만 쓴다(캐시의 미국 항목은 웹 검색 추정이라 날짜가 어긋난 적이 있다).
+  const kr: ScheduledRelease[] = getUpcomingKrMacroEvents(reportDate, 7)
+    .filter((e) => !isEstimatedKrMacroEvent(e) && !/^미국/.test(e.name))
+    .map((e) => ({ country: "KR", date: e.date, name: e.name }));
+  const us: ScheduledRelease[] = (context?.economicCalendar ?? []).map((e) => ({
+    country: e.country === "KR" || e.country === "한국" ? "KR" : "US",
+    date: e.kstDate ?? e.date,
+    name: e.event,
+  }));
+  return [...kr, ...us];
 }
 
 function assessMarketContent(parsed: ReportContent, reportDate: string, todaySources: string[], facts: MarketFactInputs = { directionAssets: [] }): MarketAssessment {
@@ -766,6 +783,9 @@ function assessMarketContent(parsed: ReportContent, reportDate: string, todaySou
   // 2026-12-02: "N회 연속 인상"이 [정책금리] 블록의 연속 횟수보다 크다(동결 회의로 끊긴 연속).
   const streak = facts.policyRates ? findPolicyStreakMismatches(bodyText, facts.policyRates) : [];
   if (streak.length > 0) base.push(`정책금리 연속 횟수가 블록과 다름: ${streak.slice(0, 2).join(" / ")}`);
+  // 2026-12-02: "오늘·내일·모레·어제 + 지표"가 일정과 다르다(12-01 "오늘 산업활동동향"은 전날 발표, "모레 CPI"는 내일).
+  const relDay = facts.releases ? findRelativeDayMismatches(bodyText, facts.releases, reportDate) : [];
+  if (relDay.length > 0) base.push(`일정 시점어가 일정표와 다름: ${relDay.slice(0, 2).join(" / ")}`);
   const citationCount = countCitationPhrases(sourceFix.fixed);
   if (citationCount >= 8) {
     base.push(`"에 따르면" 인용 ${citationCount}회 과다`);
@@ -898,7 +918,11 @@ export async function generateReport(
   // 2026-10-27 제목 편집 기준: 최근 제목(최신순, 오늘 제외)·출처 목록·선택 켬 여부는 시도마다 같다.
   const recentHeadlines = marketRecentHeadlines(defaultCtx, data.date);
   const todaySources = (context?.news ?? []).map((n) => n.source);
-  const factInputs: MarketFactInputs = { directionAssets: marketDirectionAssets(data), policyRates: context?.policyRates ?? null };
+  const factInputs: MarketFactInputs = {
+    directionAssets: marketDirectionAssets(data),
+    policyRates: context?.policyRates ?? null,
+    releases: marketScheduledReleases(data.date, context),
+  };
   const selectionOn = headlineSelectionEnabled();
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     // F07: 생성 예산을 넘기면 새 호출을 시작하지 않는다(다음 트리거가 새 runner에서 재시도).

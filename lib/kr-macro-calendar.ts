@@ -15,6 +15,7 @@ import * as fs from "fs";
 import * as path from "path";
 import { koreanWeekday } from "./market-calendar";
 import { BOK_MPB_MEETINGS } from "./policy-rate";
+import { calendarDaysBetween } from "./economic-calendar";
 
 export type KrMacroCategory =
   | "bok_mpb"       // 한국은행 금통위
@@ -245,7 +246,13 @@ export function formatKrMacroEventLine(e: KrMacroEvent, todayDate?: string): str
   const dow = koreanWeekday(e.date);
   const estimated = isEstimatedKrMacroEvent(e);
   // 추정 일정에는 '(오늘)'을 붙이지 않는다 — 확정 당일 변수로 승격되는 것을 막는다.
-  const todayMarker = e.date === todayDate && !estimated ? " (오늘)" : "";
+  // 2026-12-02: 어제·내일·모레도 코드가 붙인다(12-01 마켓이 전날 발표된 산업활동동향을 "오늘 오전 8시 발표", 12/2 CPI를 "모레"로 썼다).
+  const days = todayDate ? calendarDaysBetween(todayDate, e.date) : null;
+  const todayMarker =
+    days === null ? ""
+    : days < 0 ? " (어제 — 이미 발표됨)"
+    : estimated ? ""
+    : days === 0 ? " (오늘)" : days === 1 ? " (내일)" : days === 2 ? " (모레)" : "";
   const status = estimated ? " [발표일 추정 — 확정 아님]" : e.time ? ` ${e.time} KST` : "";
   const desc = e.description ? ` — ${e.description}` : "";
   return `${md}(${dow}) ${stars} ${e.name}${todayMarker}${status}${desc}`;

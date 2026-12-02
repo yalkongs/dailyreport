@@ -113,3 +113,11 @@ test("applyBokOfficialSchedule: 일정표 밖 연도는 검색 결과를 그대�
   const ev = { date: "2028-01-13", category: "bok_mpb", name: "한국은행 금융통화위원회", importance: 5 };
   assert.deepEqual(applyBokOfficialSchedule([ev], "2028-01-01", "2028-01-31"), [ev]);
 });
+
+test("12-02: 어제·내일·모레를 코드가 붙인다(어제 발표분은 '이미 발표됨')", () => {
+  const e = (date: string): KrMacroEvent => ({ date, category: "cpi", name: "산업활동동향 발표", importance: 3, confirmed: true, time: "08:00" });
+  assert.match(formatKrMacroEventLine(e("2026-11-30"), "2026-12-01"), /\(어제 — 이미 발표됨\)/);
+  assert.match(formatKrMacroEventLine(e("2026-12-02"), "2026-12-01"), /\(내일\) 08:00 KST/);
+  assert.match(formatKrMacroEventLine(e("2026-12-03"), "2026-12-01"), /\(모레\)/);
+  assert.doesNotMatch(formatKrMacroEventLine(e("2026-12-04"), "2026-12-01"), /\((오늘|내일|모레)\)/);
+});
