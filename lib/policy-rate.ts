@@ -67,6 +67,16 @@ export function holdsSince(lastChangeDate: string, asOf: string, today: string, 
   return table.dates.filter((d) => d > lastChangeDate && effective(d) <= asOf && d < today);
 }
 
+/**
+ * 두 변경(효력일) 사이에 열린 회의 = 동결 결정. 일정표가 덮지 않는 구간이면 모른다(빈 배열 — 예전처럼 연속으로 본다).
+ * (2026-12-01 점검: 한은 8/27 인상 → 10/22 동결 → 11/26 인상을 "3회 연속 인상"으로 줬다.)
+ */
+export function meetingsBetween(fromChange: string, toChange: string, table: MeetingTable): string[] {
+  if (fromChange < table.coverageStart) return [];
+  const effective = (d: string) => new Date(Date.parse(`${d}T00:00:00Z`) + table.effectiveLagDays * 86400000).toISOString().slice(0, 10);
+  return table.dates.filter((d) => effective(d) > fromChange && effective(d) < toChange);
+}
+
 export function summarizePolicyRate(
   points: RatePoint[],
   opts: { label: string; today: string; windowStart: string; currentText?: string; meetings?: MeetingTable },
@@ -91,7 +101,7 @@ export function summarizePolicyRate(
 
   const lastChange = changes.at(-1) ?? null;
   const prevChange = changes.at(-2) ?? null;
-  const base = {
+  const base: Omit<PolicyRateSummary, "stance" | "stanceDirection"> = {
     label: opts.label,
     currentText: opts.currentText ?? `${last.value.toFixed(2)}%`,
     current: last.value,
@@ -101,13 +111,14 @@ export function summarizePolicyRate(
   };
 
   if (!lastChange) {
-    return { ...base, stance: "동결 지속(최근 3년 변경 없음)", stanceDirection: "hold" };
+    return { ...base, stance: "동결 지속(최근 3년 변경 없음)", stanceDirection: "hold", streak: 0 };
   }
   if (daysBetween(lastChange.date, opts.today) > PHASE_DAYS) {
     return {
       ...base,
       stance: `동결 지속(마지막 변경: ${dirWord(lastChange.delta)} ${lastChange.date})`,
       stanceDirection: "hold",
+      streak: 0,
     };
   }
 
@@ -117,13 +128,19 @@ export function summarizePolicyRate(
   for (let j = changes.length - 2; j >= 0; j--) {
     const sameSign = Math.sign(changes[j].delta) === Math.sign(lastChange.delta);
     const close = daysBetween(changes[j].date, changes[j + 1].date) <= PHASE_DAYS;
-    if (sameSign && close) streak++;
+    // 두 변경 사이에 동결 회의가 있었으면 '연속'이 끊긴다.
+    const heldBetween = opts.meetings ? meetingsBetween(changes[j].date, changes[j + 1].date, opts.meetings).length > 0 : false;
+    if (sameSign && close && !heldBetween) streak++;
     else break;
   }
+  const holdsBeforeLast = prevChange && opts.meetings ? meetingsBetween(prevChange.date, lastChange.date, opts.meetings) : [];
+  if (holdsBeforeLast.length > 0) base.holdsBeforeLast = holdsBeforeLast;
 
   let stance = dir;
   if (streak >= 2) {
     stance = `${dir}(${streak}회 연속)`;
+  } else if (prevChange && holdsBeforeLast.length > 0 && Math.sign(prevChange.delta) === Math.sign(lastChange.delta) && daysBetween(prevChange.date, lastChange.date) <= PHASE_DAYS) {
+    stance = `${dir}(${prevChange.date} ${dir} 뒤 ${holdsBeforeLast.join("·")} 동결, 이번에 재${dir} — 연속 ${dir} 아님)`;
   } else if (prevChange) {
     if (daysBetween(prevChange.date, lastChange.date) > PHASE_DAYS) {
       stance = `${dir}(장기 동결 후 첫 변경)`;
@@ -137,9 +154,9 @@ export function summarizePolicyRate(
   if (holds.length > 0) {
     const before = streak >= 2 ? `${streak}회 연속 ${dir}` : dir;
     stance = `동결(${before} 뒤 ${holds.length}회 연속 동결, 마지막 결정 ${holds.at(-1)} 동결)`;
-    return { ...base, stance, stanceDirection: direction, holds };
+    return { ...base, stance, stanceDirection: direction, holds, streak };
   }
-  return { ...base, stance, stanceDirection: direction };
+  return { ...base, stance, stanceDirection: direction, streak };
 }
 
 export type JsonFetcher = (url: string) => Promise<unknown>;
@@ -266,6 +283,7 @@ function renderLine(label: string, s: PolicyRateSummary | null): string {
   } else {
     facts = `최근 변경 ${s.lastChange.date}(효력일) ${fmtDelta(s.lastChange.delta)}`;
     if (s.prevChange) facts += `, 직전 변경 ${s.prevChange.date} ${fmtDelta(s.prevChange.delta)}`;
+    if (s.holdsBeforeLast && s.holdsBeforeLast.length > 0) facts += `, 두 변경 사이 회의 ${s.holdsBeforeLast.join("·")} 동결`;
     if (s.holds && s.holds.length > 0) facts += `, 그 뒤 회의 ${s.holds.join("·")} 동결`;
   }
   return `- ${s.label}: ${s.currentText} — ${facts}\n  → 현재 국면: ${s.stance} (데이터 기준일 ${s.asOf})\n`;
@@ -306,6 +324,36 @@ export function extractReportText(value: unknown): string {
   };
   walk(value);
   return out.join("\n") + "\n";
+}
+
+const KOR_NUM: Record<string, number> = { 두: 2, 세: 3, 네: 4, 다섯: 5, 여섯: 6 };
+const STREAK_RE = /(\d+|두|세|네|다섯|여섯)\s?(?:회|차례|번)\s?연속\s?(?:(?:기준)?금리(?:를)?\s?)?(인상|인하|올[리린렸려]|내[리린렸려])/g;
+
+/**
+ * "N회 연속 인상" 같은 연속 횟수 서술이 블록의 연속 횟수(streak)보다 크면 위반(2026-12-01 점검: "한은 3회 연속 인상" — 10/22 동결로 끊김).
+ * 한 중앙은행 단서만 있는 문장만 본다. "세 번째 연속 인상 여부" 같은 앞으로의 서술(서수)은 보지 않는다.
+ */
+export function findPolicyStreakMismatches(text: string, rates: PolicyRates): string[] {
+  const plain = text.replace(/<[^>]+>/g, "");
+  const hits: string[] = [];
+  for (const sent of plain.split(/(?<=[.!?])\s+|\n/).map((x) => x.trim()).filter(Boolean)) {
+    const fed = FED_CUE.test(sent);
+    const bok = BOK_CUE.test(sent);
+    if (fed === bok) continue;
+    const s = fed ? rates.fed : rates.bok;
+    if (!s || typeof s.streak !== "number") continue;
+    // "7월과 8월 두 차례 연속 인상"처럼 연속 구간의 달을 밝힌 과거 서술은 맞는 말이다(재인상 뒤에도) — 판단하지 않는다.
+    if (/\d{1,2}월\s?(?:과|와|·|,|및)\s?\d{1,2}월/.test(sent)) continue;
+    for (const m of sent.matchAll(STREAK_RE)) {
+      const n = /\d/.test(m[1]) ? Number(m[1]) : KOR_NUM[m[1]];
+      const up = m[2] === "인상" || m[2].startsWith("올");
+      const sameDir = up === (s.stanceDirection === "hike");
+      // 동결 뒤에도 "두 차례 연속 인상한 뒤 동결"은 맞는 말 — 마지막 변경까지의 연속 횟수가 상한이다.
+      const allowed = sameDir && s.stanceDirection !== "hold" ? s.streak : 0;
+      if (n >= 2 && n > allowed) hits.push(`${s.label} ${m[0]}(블록: ${s.stance}): ${sent.slice(0, 70)}`);
+    }
+  }
+  return hits;
 }
 
 /** 국면 라벨과 반대 방향 전제 문장 발췌(기록 전용). hold·null 은 검사하지 않는다. */

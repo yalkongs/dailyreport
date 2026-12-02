@@ -211,6 +211,8 @@ export interface PolicyRateSummary {
   stanceDirection: "hike" | "cut" | "hold";
   asOf: string;
   holds?: string[]; // 마지막 변경 뒤 동결 결정일(회의 일정표 기준)
+  holdsBeforeLast?: string[]; // 직전 변경과 마지막 변경 사이 동결 결정일 — 있으면 '연속'이 아니다
+  streak?: number; // 마지막 변경까지 같은 방향 연속 횟수(사이 동결 회의로 끊김). 그 뒤 동결이어도 이 값은 남는다
 }
 
 export interface PolicyRates {

@@ -8,6 +8,7 @@ import type {
   HistoricalComparison,
   ReportContent,
   ReportSummary,
+  PolicyRates,
 } from "./types";
 import { CLAUDE_MAX_RETRIES, CLAUDE_REQUEST_TIMEOUT_MS, MARKET_GENERATION_BUDGET_MS, REPORT_MODEL, makeDeadline } from "./claude-budget";
 import { EVIDENCE_RULES } from "./evidence-rules";
@@ -32,7 +33,7 @@ import { buildTemporalFramingBlock } from "./temporal-framing";
 // R2·R3 (2026-07-22): 시점·출처 정합 검사(파싱 직후 문자열 레벨 soft fix).
 import { checkAndFixTemporal } from "./temporal-consistency";
 import { softFixUnquotableSources, countCitationPhrases, QUOTABLE_SOURCES } from "./quotable-sources";
-import { renderPolicyRateBlock, POLICY_RATE_RULE, findPolicyDirectionMismatches, extractReportText } from "./policy-rate";
+import { renderPolicyRateBlock, POLICY_RATE_RULE, findPolicyDirectionMismatches, findPolicyStreakMismatches, extractReportText } from "./policy-rate";
 // Ruling 31 (2026-10-19): 제목·카드 한 줄의 확인할 수 없는 기간 비교·최상급 표현(ETF와 공용).
 import { comparativeClaimViolations } from "./comparative-claims";
 // Ruling 37·37e (2026-10-20): 매수·매도 권유 두 단계 — HARD(명령형, 마지막 시도에도 막음)·SOFT(단정·보장, 일반 기준 위반).
@@ -736,7 +737,13 @@ interface MarketAssessment {
  * 한 결과의 soft fix·검증 — 매 시도와 제목 편집자 교체 뒤 재검증이 같은 함수를 쓴다.
  * 형식이 깨진 응답이면 던질 수 있다 — 호출자가 파싱 실패처럼 다룬다(Ruling 28).
  */
-function assessMarketContent(parsed: ReportContent, reportDate: string, todaySources: string[], directionAssets: DirectionAsset[] = []): MarketAssessment {
+/** 생성 결과를 입력과 대조하는 사실 검사들의 입력(시도마다 같다). */
+interface MarketFactInputs {
+  directionAssets: DirectionAsset[];
+  policyRates?: PolicyRates | null;
+}
+
+function assessMarketContent(parsed: ReportContent, reportDate: string, todaySources: string[], facts: MarketFactInputs = { directionAssets: [] }): MarketAssessment {
   let content = parsed;
   const temporal = checkAndFixTemporal(JSON.stringify(content), reportDate);
   const sourceFix = softFixUnquotableSources(temporal.fixed, todaySources);
@@ -753,8 +760,12 @@ function assessMarketContent(parsed: ReportContent, reportDate: string, todaySou
   // Ruling 37e: 권유성 단정(SOFT)도 일반 기준 위반 — 해설에 섞여 걸려도 재생성 한 번이 비용이고 마지막 시도는 경고만.
   const base = [...temporal.violations, ...requiredMissing, ...validateMarketSummary(content), ...validateMarketComparativeClaims(content), ...validateMarketSoftAdvice(content)];
   // 2026-11-27 대책 3: "자산 + 방향어"가 입력 부호와 반대면 일반 기준 위반(1~2번째 재생성, 마지막 시도 경고만).
-  const direction = findDirectionClaimMismatches(extractReportText(content), directionAssets);
+  const bodyText = extractReportText(content);
+  const direction = findDirectionClaimMismatches(bodyText, facts.directionAssets);
   if (direction.length > 0) base.push(`방향 서술이 입력과 반대: ${direction.slice(0, 2).join(" / ")}`);
+  // 2026-12-02: "N회 연속 인상"이 [정책금리] 블록의 연속 횟수보다 크다(동결 회의로 끊긴 연속).
+  const streak = facts.policyRates ? findPolicyStreakMismatches(bodyText, facts.policyRates) : [];
+  if (streak.length > 0) base.push(`정책금리 연속 횟수가 블록과 다름: ${streak.slice(0, 2).join(" / ")}`);
   const citationCount = countCitationPhrases(sourceFix.fixed);
   if (citationCount >= 8) {
     base.push(`"에 따르면" 인용 ${citationCount}회 과다`);
@@ -887,7 +898,7 @@ export async function generateReport(
   // 2026-10-27 제목 편집 기준: 최근 제목(최신순, 오늘 제외)·출처 목록·선택 켬 여부는 시도마다 같다.
   const recentHeadlines = marketRecentHeadlines(defaultCtx, data.date);
   const todaySources = (context?.news ?? []).map((n) => n.source);
-  const directionAssets = marketDirectionAssets(data);
+  const factInputs: MarketFactInputs = { directionAssets: marketDirectionAssets(data), policyRates: context?.policyRates ?? null };
   const selectionOn = headlineSelectionEnabled();
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     // F07: 생성 예산을 넘기면 새 호출을 시작하지 않는다(다음 트리거가 새 runner에서 재시도).
@@ -970,7 +981,7 @@ export async function generateReport(
       // 그 위반을 아래 기존 검증이 보고한다(1~2번째 재생성, 마지막 경고) — 한 후보의 권유 때문에 발송이 막히지 않게(F1).
       const current = parsed;
       const selection = applyHeadlineSelection(current, recentHeadlines, (c) => marketHeadlineProblems(c, current), { scoring: selectionOn, isBlocking: marketHeadlineBlocking });
-      const assessed = assessMarketContent(parsed, data.date, todaySources, directionAssets);
+      const assessed = assessMarketContent(parsed, data.date, todaySources, factInputs);
       parsed = assessed.content;
       const { requiredMissing, base: baseViolations, card: cardViolations, advice: adviceViolations } = assessed;
       if (requiredMissing.length > 0) lastRequiredMissing = { attempt, fields: requiredMissing };
@@ -1054,7 +1065,7 @@ export async function generateReport(
         const next = structuredClone(top.content);
         next.cover.headline = c.headline;
         next.cover.subline = c.subline;
-        const a = assessMarketContent(next, data.date, todaySources, directionAssets);
+        const a = assessMarketContent(next, data.date, todaySources, factInputs);
         const worse = a.requiredMissing.length > 0 || a.advice.length > 0 || a.base.length + a.card.length > top.base.length + top.card.length;
         return worse ? null : { ...top, content: a.content, base: a.base, card: a.card };
       } catch {

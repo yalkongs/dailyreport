@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { summarizePolicyRate, holdsSince, FOMC_MEETINGS, BOK_MPB_MEETINGS, daysBetween, type RatePoint, collectPolicyRates, renderPolicyRateBlock, formatPolicyRateLog, POLICY_RATE_RULE, findPolicyDirectionMismatches, extractReportText } from "./policy-rate";
+import { summarizePolicyRate, holdsSince, meetingsBetween, findPolicyStreakMismatches, FOMC_MEETINGS, BOK_MPB_MEETINGS, daysBetween, type RatePoint, collectPolicyRates, renderPolicyRateBlock, formatPolicyRateLog, POLICY_RATE_RULE, findPolicyDirectionMismatches, extractReportText } from "./policy-rate";
 import type { PolicyRateSummary } from "./types";
 
 const TODAY = "2026-10-05";
@@ -418,4 +418,46 @@ test("회의 일정표: 마지막 변경이 일정표 범위 밖이면 동결을
 test("회의 일정표: 연준 결정 다음 날 아침 FRED가 결정일까지만 있으면 그 회의를 동결로 세지 않는다(Codex 지적)", () => {
   assert.deepEqual(holdsSince("2026-09-17", "2026-10-28", "2026-10-29", FOMC_MEETINGS), []);
   assert.deepEqual(holdsSince("2026-09-17", "2026-10-29", "2026-10-30", FOMC_MEETINGS), ["2026-10-28"]);
+});
+
+// 2026-12-01 점검: 한은 8/27 인상 → 10/22 동결 → 11/26 인상을 "인상(3회 연속)"으로 줘 마켓이 "3회 연속 인상"이라고 썼다.
+test("회의 일정표: 두 인상 사이의 동결 회의가 연속을 끊는다(12-01 한은)", () => {
+  const pts = daily("2023-12-01", "2026-11-30", 2.5, [["2026-07-16", 2.75], ["2026-08-27", 3.0], ["2026-11-26", 3.25]]);
+  const s = summarizePolicyRate(pts, { label: "한국은행 기준금리", today: "2026-12-01", windowStart: "2023-12-01", meetings: BOK_MPB_MEETINGS })!;
+  assert.equal(s.streak, 1);
+  assert.deepEqual(s.holdsBeforeLast, ["2026-10-22"]);
+  assert.equal(s.stance, "인상(2026-08-27 인상 뒤 2026-10-22 동결, 이번에 재인상 — 연속 인상 아님)");
+  assert.equal(s.stanceDirection, "hike");
+  assert.match(renderPolicyRateBlock({ fed: null, bok: s }), /두 변경 사이 회의 2026-10-22 동결/);
+  // 일정표 없이 부르면 예전처럼 연속으로 센다
+  assert.equal(summarizePolicyRate(pts, { label: "한국은행 기준금리", today: "2026-12-01", windowStart: "2023-12-01" })!.streak, 3);
+  // 일정표가 덮지 않는 구간(7/16→8/27)은 끊지 않는다
+  assert.deepEqual(meetingsBetween("2026-07-16", "2026-08-27", BOK_MPB_MEETINGS), []);
+  // 연준: 결정 다음 날 효력 — 9/17 효력 변경과 10/29 효력 변경 사이 회의 없음
+  assert.deepEqual(meetingsBetween("2026-09-17", "2026-10-29", FOMC_MEETINGS), []);
+  assert.deepEqual(meetingsBetween("2026-09-17", "2026-12-10", FOMC_MEETINGS), ["2026-10-28"]);
+});
+
+test("연속 횟수 검사: 블록보다 큰 'N회 연속 인상'만 잡는다(12-01 실문장)", () => {
+  const pts = daily("2023-12-01", "2026-11-30", 2.5, [["2026-07-16", 2.75], ["2026-08-27", 3.0], ["2026-11-26", 3.25]]);
+  const bok = summarizePolicyRate(pts, { label: "한국은행 기준금리", today: "2026-12-01", windowStart: "2023-12-01", meetings: BOK_MPB_MEETINGS })!;
+  const rates = { fed: null, bok };
+  assert.equal(findPolicyStreakMismatches("기준금리 3.25% (한은 3회 연속 인상)", rates).length, 1);
+  assert.equal(findPolicyStreakMismatches("한은이 세 차례 연속 금리를 올린 뒤 첫 지표입니다.", rates).length, 1); // 11-30 실문장
+  assert.equal(findPolicyStreakMismatches("한은이 3회 연속 인상한 직후 첫 CPI입니다.", rates).length, 1);
+  assert.equal(findPolicyStreakMismatches("한은이 두 번 연속 금리 인상에 나섰다.", rates).length, 1);
+  assert.equal(findPolicyStreakMismatches("한은은 올해 세 차례 금리를 올렸습니다.", rates).length, 0);
+  assert.equal(findPolicyStreakMismatches("연준과 한은 모두 3회 연속 인상", rates).length, 0); // 두 은행 단서 — 판단 안 함
+  // 진짜 2회 연속이면 '2회 연속'은 통과, '3회 연속'은 위반
+  const pts2 = daily("2023-10-01", "2026-09-30", 2.5, [["2026-07-16", 2.75], ["2026-08-27", 3.0]]);
+  const bok2 = summarizePolicyRate(pts2, { label: "한국은행 기준금리", today: "2026-10-01", windowStart: "2023-10-01", meetings: BOK_MPB_MEETINGS })!;
+  assert.equal(bok2.streak, 2);
+  assert.equal(findPolicyStreakMismatches("한은 2회 연속 인상", { fed: null, bok: bok2 }).length, 0);
+  assert.equal(findPolicyStreakMismatches("한은 3회 연속 인상", { fed: null, bok: bok2 }).length, 1);
+  // 동결 뒤(11-10 실문장)·재인상 뒤에도 달을 밝힌 과거 연속 서술은 통과
+  const pts3 = daily("2023-11-10", "2026-11-09", 2.5, [["2026-07-16", 2.75], ["2026-08-27", 3.0]]);
+  const bok3 = summarizePolicyRate(pts3, { label: "한국은행 기준금리", today: "2026-11-10", windowStart: "2023-11-10", meetings: BOK_MPB_MEETINGS })!;
+  assert.equal(findPolicyStreakMismatches("한국은행이 두 차례 연속 인상 이후 속도를 조절할 여지가 생깁니다.", { fed: null, bok: bok3 }).length, 0);
+  assert.equal(findPolicyStreakMismatches("한은이 3회 연속 인상", { fed: null, bok: bok3 }).length, 1);
+  assert.equal(findPolicyStreakMismatches("한국은행이 7월·8월 두 차례 연속 금리를 인상한 결과입니다.", rates).length, 0);
 });
