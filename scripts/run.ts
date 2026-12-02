@@ -3,6 +3,8 @@ import * as fs from "fs";
 import * as path from "path";
 import { collectAllMarketData, collectKospiSessions, collectionFailureCounts, OPTIONAL_SYMBOLS, toKSTString } from "../lib/market-data";
 import { collectContextData } from "../lib/context-data";
+import { buildSessionTimeline } from "../lib/session-timeline";
+import { collectUsSessionMoves } from "../lib/etf/market-context";
 import { generateReport } from "../lib/claude-client";
 import { summarySentence } from "../lib/market-summary";
 import type { AntiRepetitionContext } from "../lib/claude-client";
@@ -240,6 +242,16 @@ async function main() {
   } else {
     console.log("━━━ Step 1b: 컨텍스트 데이터 수집 ━━━");
     contextData = await collectContextData();
+    // 2026-12-02: 국내 전일 등락의 해외 원인 후보 = 그 국내 장 직전 미국 장(일봉 종가로 계산, 6초 시한).
+    // 12-01 마켓이 국내 11/30 반등을 그 뒤에 열린 간밤 반도체지수로 설명했다 — 직전 장(11/27 +4.69%) 수치가 입력에 없었다.
+    try {
+      const t = buildSessionTimeline(marketData.date);
+      const alias: Record<string, string> = { "S&P500": "S&P 500", 다우: "다우존스" };
+      contextData.priorUsMoves = (await collectUsSessionMoves(t.priorUsSession)).map((m) => ({ ...m, nameKo: alias[m.nameKo] ?? m.nameKo }));
+      console.log(`  🕰️ 직전 미국 장(${t.priorUsSession}) ${contextData.priorUsMoves.map((m) => `${m.nameKo} ${m.changePercent.toFixed(2)}%`).join(", ") || "수집 실패"}`);
+    } catch (e) {
+      console.log(`  ⚠️ 직전 미국 장 등락 수집 실패: ${(e as Error).message}`);
+    }
     console.log();
   }
 

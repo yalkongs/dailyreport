@@ -232,6 +232,8 @@ export interface ContextData {
   contextErrors: ContextError[];
   // 코스피 최근 20거래일 일간 등락(미리보기 카드·페이지 머리 스트라이프용). 수집 실패 시 [].
   kospiSessions: import("./preview/data-card").StripeSession[];
+  // 2026-12-02: 국내 전일 장 '직전' 미국 장의 지수 등락(원인 후보). 수집 실패·미국 휴장 구간이면 없음.
+  priorUsMoves?: import("./session-timeline").SessionMove[];
 }
 
 // --- Claude JSON 출력 인터페이스 (콘텐츠/구조 분리) ---

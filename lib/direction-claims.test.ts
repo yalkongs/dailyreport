@@ -60,3 +60,13 @@ test("Codex 지적: 부정형은 방향 주장이 아니다 · 직전 미국 장
   assert.deepEqual(findDirectionClaimMismatches("11/24 미국 장에서 나스닥은 1.0% 상승했습니다.", nas(-1.2)), []);
   assert.equal(findDirectionClaimMismatches("나스닥은 1.0% 상승했습니다.", nas(-1.2, -0.5)).length, 1);
 });
+
+test("마켓: 직전 미국 장 수치와 방향이 맞는 서술은 통과(12-02 — 마켓도 직전 장 수치를 받는다)", () => {
+  const data = {
+    koreaStocks: [], usStocks: [{ nameKo: "필라델피아 반도체지수", changePercent: -1.2 }], japanStocks: [], chinaStocks: [],
+    commodities: [], bonds: [], forex: [],
+  };
+  const s = "필라델피아 반도체지수가 4.69% 올라 국내 반도체의 배경이 됐습니다.";
+  assert.equal(findDirectionClaimMismatches(s, marketDirectionAssets(data)).length, 1);
+  assert.deepEqual(findDirectionClaimMismatches(s, marketDirectionAssets(data, [{ nameKo: "필라델피아 반도체지수", changePercent: 4.69 }])), []);
+});

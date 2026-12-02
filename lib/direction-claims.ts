@@ -110,11 +110,13 @@ export function marketDirectionAssets(data: {
   commodities: { symbol: string; changePercent: number | null }[];
   bonds: { symbol: string; change: number | null }[];
   forex: { symbol: string; changePercent: number | null }[];
-}): DirectionAsset[] {
+}, priorMoves: { nameKo: string; changePercent: number }[] = []): DirectionAsset[] {
   const out: DirectionAsset[] = [];
   for (const i of [...data.koreaStocks, ...data.usStocks, ...data.japanStocks, ...data.chinaStocks]) {
     const pattern = INDEX_PATTERNS[i.nameKo];
-    if (pattern) out.push({ label: i.nameKo, pattern, change: i.changePercent, minAbs: 0.3 });
+    // 직전 미국 장 수치(국내 전일 장의 원인 후보)와 방향이 맞는 서술은 통과(2026-12-02 — 마켓도 그 수치를 받는다).
+    const altChange = priorMoves.find((p) => p.nameKo === i.nameKo)?.changePercent ?? null;
+    if (pattern) out.push({ label: i.nameKo, pattern, change: i.changePercent, minAbs: 0.3, altChange });
   }
   const c = (sym: string) => data.commodities.find((x) => x.symbol === sym)?.changePercent ?? null;
   out.push({ label: "금", pattern: GOLD, change: c("GC=F"), minAbs: 0.3 });

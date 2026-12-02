@@ -236,7 +236,7 @@ function buildContextBlock(context: ContextData | null, ctx?: AntiRepetitionCont
       if (n.snippet) block += `    ↳ ${n.snippet}\n`;
     }
     block += `위 헤드라인 중 발행 경과 시간이 짧은(최근) 한국 시장 관련 뉴스를 우선 반영하십시오.\n`;
-    if (timeline) block += `\n### 시간 순서 — 원인과 결과\n${describeSessionOrder(timeline)}\n- 한국 장과 미국 장의 등락을 "같은 충격"처럼 나란히 비교할 때는 각각 어느 날 세션인지 밝히십시오.\n`;
+    if (timeline) block += `\n### 시간 순서 — 원인과 결과\n${describeSessionOrder(timeline, context.priorUsMoves ?? [])}\n- 한국 장과 미국 장의 등락을 "같은 충격"처럼 나란히 비교할 때는 각각 어느 날 세션인지 밝히십시오.\n`;
     block += `\n[semiconductor] 태그는 삼성전자·SK하이닉스 등 한국 반도체에 영향을 주는 국제 뉴스·리서치(NVIDIA·TSMC·Micron·HBM·메모리 가격·수출규제)입니다. 한국 시장과의 연결고리를 짚어 활용하십시오.\n`;
     block += `\n**해외 뉴스·리서치 인용 규칙:**\n`;
     block += `- 해외 기관·매체發 주장·전망은 반드시 **출처(기관/매체명)를 문장에 드러내** 인용하십시오("TrendForce에 따르면", "마이크론 실적 발표에서" 등). 출처 없는 전망·수치를 지어내지 마십시오.\n`;
@@ -919,7 +919,7 @@ export async function generateReport(
   const recentHeadlines = marketRecentHeadlines(defaultCtx, data.date);
   const todaySources = (context?.news ?? []).map((n) => n.source);
   const factInputs: MarketFactInputs = {
-    directionAssets: marketDirectionAssets(data),
+    directionAssets: marketDirectionAssets(data, context?.priorUsMoves ?? []),
     policyRates: context?.policyRates ?? null,
     releases: marketScheduledReleases(data.date, context),
   };

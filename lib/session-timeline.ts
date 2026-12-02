@@ -59,7 +59,7 @@ export function describeSessionOrder(t: SessionTimeline, priorMoves: SessionMove
   ];
   if (t.overnightAfterKr) {
     lines.push(
-      `- 간밤 미국 장 = ${mdw(t.overnightUsSession)} 미국 장(한국시간 ${mdw(nextDay(t.overnightUsSession))} 새벽 마감) — 국내 장이 끝난 **뒤에** 열렸습니다. 국내 전일 등락의 원인·배경으로 쓰지 말고 오늘 국내 개장에 줄 신호로만 쓰십시오. "간밤 ○○ 급락의 충격을 국내 ETF도 받았다"는 시간 순서가 뒤집힌 문장입니다.`,
+      `- 간밤 미국 장 = ${mdw(t.overnightUsSession)} 미국 장(한국시간 ${mdw(nextDay(t.overnightUsSession))} 새벽 마감) — 국내 장이 끝난 **뒤에** 열렸습니다. 시장 데이터의 미국 지수 등락은 모두 이 세션 값입니다. 국내 전일 등락의 원인·배경으로 쓰지 말고 오늘 국내 개장에 줄 신호로만 쓰십시오. "간밤 ○○ 급락의 충격을 국내 ETF도 받았다", "국내 반등의 뼈대는 반도체였다. 간밤 반도체지수 +2.7%"처럼 원인 문장 옆에 이 세션 수치를 붙이는 것도 시간 순서가 뒤집힌 서술입니다.`,
     );
   } else {
     lines.push(`- 간밤에는 미국 장이 열리지 않았습니다 — 가장 최근 미국 장이 위의 직전 미국 장(${mdw(t.overnightUsSession)})입니다.`);
