@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-03",
+      "narrativeAngle": "job_perspective",
+      "headline": "반도체주 숨 고르기, 미 증시 혼조",
+      "bigStoryTopic": "간밤 필라델피아 반도체지수 <strong>-1.65%</strong>. 나스닥 소폭 하락,",
+      "walletTopics": [
+        "반도체 수출규제 논의가 구체화되면",
+        "한은 금리 3.25% 고착이 계속된다면",
+        "12월 10일 FOMC 결과가 관건"
+      ],
+      "metaphors": [],
+      "lookingAhead": "반도체 대형주 간밤 하락 반영 여부"
+    },
+    {
       "date": "2026-12-02",
       "narrativeAngle": "structural_lens",
       "headline": "AI 훈풍에 반도체주 4.7% 급등…오늘 CPI가 변수",
@@ -412,23 +425,6 @@
         "이탈"
       ],
       "lookingAhead": "코스피·코스닥 개장 방향"
-    },
-    {
-      "date": "2026-10-22",
-      "narrativeAngle": "data_anatomy",
-      "headline": "코스피 3.3% 반등, 금통위가 오전 10시에 답한다",
-      "bigStoryTopic": "전 거래일 코스피가 <strong>+3.29%</strong> 올라 5,735선을 회복했습",
-      "walletTopics": [
-        "금통위 추가 인상 시 — 채권과 주식의 동시 부담",
-        "D램 가격 20% 상승 전망 — 반도체 보유자가 확인할 변수",
-        "원/달러 1,326원 — 수출·수입 기업에 다른 의미"
-      ],
-      "metaphors": [
-        "금통위",
-        "반등",
-        "답"
-      ],
-      "lookingAhead": "한국은행 금통위 기준금리 결정"
     }
   ]
 }
