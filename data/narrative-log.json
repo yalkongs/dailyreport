@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-04",
+      "narrativeAngle": "data_anatomy",
+      "headline": "코스피 3% 넘게 오른 한 주, 다음 고비는 미 고용·FOMC",
+      "bigStoryTopic": "전 거래일 코스피 <strong>+3.17%</strong>(5,518), 코스닥 <str",
+      "walletTopics": [
+        "오늘 밤 미 고용지표와 주간 코스피 반등의 지속성",
+        "원/달러 1,318원 — 수출·수입 기업에 다른 셈법",
+        "다음 주 FOMC·CPI 연속 발표 — 반도체주의 추가 변수"
+      ],
+      "metaphors": [],
+      "lookingAhead": "미국 11월 고용지표 발표"
+    },
+    {
       "date": "2026-12-03",
       "narrativeAngle": "job_perspective",
       "headline": "반도체주 숨 고르기, 미 증시 혼조",
@@ -408,23 +421,6 @@
         "실적"
       ],
       "lookingAhead": "한국 10월 소비자물가지수(CPI) 발표"
-    },
-    {
-      "date": "2026-10-23",
-      "narrativeAngle": "generation_wallet",
-      "headline": "기술주 팔고 국채 산 밤, 코스피는 3.5% 밀렸다",
-      "bigStoryTopic": "간밤 나스닥이 <strong>-2.6%</strong> 급락하며 미 10년물 국채 금리가 ",
-      "walletTopics": [
-        "미 국채 금리 하락이 이어진다면 — 세대별로 다른 온도",
-        "한은 금통위가 추가 인상을 시사했다면",
-        "WTI 100달러 재진입 여부"
-      ],
-      "metaphors": [
-        "국채",
-        "안전자산",
-        "이탈"
-      ],
-      "lookingAhead": "코스피·코스닥 개장 방향"
     }
   ]
 }
