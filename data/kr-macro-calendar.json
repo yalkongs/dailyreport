@@ -1,56 +1,64 @@
 {
-  "generatedAt": "2026-11-29T21:38:17.093Z",
-  "weekRangeStart": "2026-11-30",
-  "weekRangeEnd": "2026-12-14",
+  "generatedAt": "2026-12-06T21:41:14.431Z",
+  "weekRangeStart": "2026-12-07",
+  "weekRangeEnd": "2026-12-21",
   "events": [
-    {
-      "date": "2026-11-30",
-      "category": "industrial",
-      "name": "산업활동동향 발표 — 2026년 10월",
-      "importance": 3,
-      "description": "국가데이터처 공식 보도계획에 명시된 공표일.",
-      "source": "mods.go.kr (국가데이터처 공식 보도계획)",
-      "confirmed": true,
-      "time": "08:00"
-    },
-    {
-      "date": "2026-12-02",
-      "category": "cpi",
-      "name": "소비자물가동향 발표 — 2026년 11월",
-      "importance": 5,
-      "description": "국가데이터처 공식 보도계획에 명시된 공표일.",
-      "source": "mods.go.kr (국가데이터처 공식 보도계획)",
-      "confirmed": true,
-      "time": "08:00"
-    },
     {
       "date": "2026-12-10",
       "category": "futures_expiry",
-      "name": "KRX 주가지수 선물·옵션 동시만기일 (12월)",
+      "name": "KRX 코스피200 선물·옵션 동시만기 (네 마녀의 날)",
       "importance": 2,
-      "description": "한국 선물·옵션 만기일은 3·6·9·12월 둘째 목요일. 2026년 12월 둘째 목요일은 12월 10일. 코스피200 선물·옵션 및 개별주식 선물·옵션 동시만기. 코스피200 정기 리밸런싱과 겹쳐 장 마감 무렵 변동성 주의.",
-      "source": "krx.co.kr (상품규정); newsis.com 보도",
+      "description": "2026년 12월 결제월 최종거래일. 코스피200 선물·옵션·개별주식 선물·옵션 4종 동시만기(쿼드러플 위칭 데이). 2026년 두 번째 목요일이 휴장일과 겹치지 않아 예정대로 진행.",
+      "source": "estockpro.com / todaystk.kr (KRX 규정 기반)",
       "confirmed": true
     },
     {
       "date": "2026-12-10",
-      "category": "other",
-      "name": "미국 FOMC 기준금리 결정 (12월)",
+      "category": "cpi",
+      "name": "미국 CPI 발표 (2026년 11월분)",
       "importance": 4,
-      "description": "미국 연방공개시장위원회(FOMC) 12월 회의(12/8~9) 결과 발표. 점도표(Dot Plot) 포함 연간 최종 회의. 한국시간 12월 10일 04:00 발표 예정. 미 달러·원화 환율 및 국내 금리시장에 직접 영향.",
-      "source": "macroticker.kr; tmsstory.co.kr (FOMC 일정 집계)",
+      "description": "미국 노동통계국(BLS) 2026년 11월 소비자물가지수 발표. 한국 시각 22:30(EST 기간, UTC+9). FOMC 금리결정 직후 발표로 한국 금융시장 간접 파급 큰 날. 같은 날 새벽 4시 FOMC 결과도 발표.",
+      "source": "bls.gov / thetrading.tools",
+      "confirmed": true,
+      "time": "22:30"
+    },
+    {
+      "date": "2026-12-10",
+      "category": "other",
+      "name": "미국 FOMC 기준금리 결정 발표",
+      "importance": 4,
+      "description": "미국 연방공개시장위원회(FOMC) 2026년 제8차(최종) 회의 결과 발표. 점도표 포함. 한국 시각 12월 10일 새벽 04:00(EST). 한국 외환·채권 시장에 직접 영향.",
+      "source": "tmsstory.co.kr / bamsise.co.kr",
       "confirmed": true,
       "time": "04:00"
     },
     {
-      "date": "2026-12-10",
-      "category": "cpi",
-      "name": "미국 소비자물가지수(CPI) 발표 (2026년 11월)",
+      "date": "2026-12-15",
+      "category": "trade",
+      "name": "한국은행 2026년 11월 수출입물가지수·무역지수 잠정치 발표",
+      "importance": 3,
+      "description": "한국은행이 2026년 11월 수출입물가지수 및 무역지수 잠정치를 공표. 원화 절하·원자재 가격 흐름과 교역조건 평가에 활용.",
+      "source": "vegannews.co.kr (뉴시스 인용)",
+      "confirmed": true
+    },
+    {
+      "date": "2026-12-15",
+      "category": "other",
+      "name": "한국은행 2026년 10월 통화 및 유동성 공표",
+      "importance": 2,
+      "description": "한국은행이 2026년 10월 중 통화량(M1·M2) 및 유동성 통계를 발표. 통화정책 여건 모니터링 지표.",
+      "source": "vegannews.co.kr (뉴시스 인용)",
+      "confirmed": true
+    },
+    {
+      "date": "2026-12-16",
+      "category": "employment",
+      "name": "고용동향 발표 — 2026년 11월",
       "importance": 4,
-      "description": "미국 노동통계국(BLS)이 발표하는 2026년 11월 CPI. 한국시간 12월 10일 22:30 발표 예정. FOMC 결정 다음 날 발표로 환율·채권·주식시장 연쇄 영향 가능.",
-      "source": "bls.gov (공식 발표 일정); make2t.kr 집계",
+      "description": "국가데이터처 공식 보도계획에 명시된 공표일.",
+      "source": "mods.go.kr (국가데이터처 공식 보도계획)",
       "confirmed": true,
-      "time": "22:30"
+      "time": "08:00"
     }
   ]
 }
