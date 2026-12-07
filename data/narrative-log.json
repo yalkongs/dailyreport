@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-08",
+      "narrativeAngle": "historical_deja_vu",
+      "headline": "번스타인 메모리 경고에 반도체주 4% 급락",
+      "bigStoryTopic": "간밤 필라델피아 반도체지수 <strong>-3.96%</strong>. 노무라도 삼성전자 ",
+      "walletTopics": [
+        "번스타인 경고가 HBM까지 번지는지 확인",
+        "FOMC·CPI 결과와 한은 금리 경로의 교차점",
+        "모레 쿼드러플 위칭 데이 — 단기 변동성 확대 가능"
+      ],
+      "metaphors": [],
+      "lookingAhead": "코스피 개장 — 반도체주 반응 확인"
+    },
+    {
       "date": "2026-12-04",
       "narrativeAngle": "data_anatomy",
       "headline": "코스피 3% 넘게 오른 한 주, 다음 고비는 미 고용·FOMC",
@@ -405,22 +418,6 @@
         "투자"
       ],
       "lookingAhead": "SK하이닉스 실적 발표(28일) 앞 수급 흐름"
-    },
-    {
-      "date": "2026-10-26",
-      "narrativeAngle": "global_domino",
-      "headline": "반토막 난 SK하이닉스, 이번 주 실적이 답한다",
-      "bigStoryTopic": "지난 금요일(23일) 글로벌 증시는 소폭 하락으로 마무리했습니다. 국내 최대 관심사는 고점",
-      "walletTopics": [
-        "오늘 CPI가 물가 둔화를 확인해 주면",
-        "SK하이닉스 실적이 시장 기대를 충족하면",
-        "WTI 100달러 이상이 지속된다면"
-      ],
-      "metaphors": [
-        "반토막",
-        "실적"
-      ],
-      "lookingAhead": "한국 10월 소비자물가지수(CPI) 발표"
     }
   ]
 }
