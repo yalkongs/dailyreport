@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-08",
+      "type": "morning",
+      "headline": "반도체 찬물에도 국내 철강 ETF는 올랐다",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-08",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-07T21:45:00.339Z"
+    },
+    {
       "date": "2026-12-04",
       "type": "morning",
       "headline": "국내 원자력 ETF 상한가…반도체·대형주까지 강세 확산",
