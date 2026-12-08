@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-09",
+      "narrativeAngle": "other_side",
+      "headline": "FOMC·CPI 앞두고 미 증시 소폭 반등, 코스피 개장 주목",
+      "bigStoryTopic": "내일 새벽 4시 FOMC 금리결정, 내일 밤 11월 CPI 발표. 현재 연준 기준금리 <s",
+      "walletTopics": [
+        "FOMC·CPI가 예상 범위 안에 들어온다면",
+        "삼성전자 D램 가격 인상이 실제 수익으로 이어진다면",
+        "사이버보안주 반등이 국내 관련 종목으로 번진다면"
+      ],
+      "metaphors": [],
+      "lookingAhead": "쿼드러플 위칭 데이 전날 — 선물·옵션 포지션 조정"
+    },
+    {
       "date": "2026-12-08",
       "narrativeAngle": "historical_deja_vu",
       "headline": "번스타인 메모리 경고에 반도체주 4% 급락",
@@ -401,23 +414,6 @@
         "관문"
       ],
       "lookingAhead": "삼성전자·SK하이닉스 주가 흐름"
-    },
-    {
-      "date": "2026-10-27",
-      "narrativeAngle": "job_perspective",
-      "headline": "트럼프 관세 50%, 현대차 '투자 면죄부' 공식 흔들리다",
-      "bigStoryTopic": "간밤 뉴욕 3대 지수는 앤트로픽 IPO 공식화에 힘입어 나스닥 <strong>+0.82%<",
-      "walletTopics": [
-        "트럼프 관세 위협 — 완성차·부품 수출 기업 원가 구조 점검",
-        "SK하이닉스 실적 — AI 메모리 수혜 폭이 관건",
-        "WTI 100달러대 — 물류·운송업 원가 부담 지속"
-      ],
-      "metaphors": [
-        "면죄부",
-        "방패",
-        "투자"
-      ],
-      "lookingAhead": "SK하이닉스 실적 발표(28일) 앞 수급 흐름"
     }
   ]
 }
