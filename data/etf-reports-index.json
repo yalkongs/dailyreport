@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-09",
+      "type": "morning",
+      "headline": "2차전지·코스피 급반등…간밤 미 증시는 선별 강세",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-09",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-08T21:43:14.779Z"
+    },
+    {
       "date": "2026-12-08",
       "type": "morning",
       "headline": "반도체 찬물에도 국내 철강 ETF는 올랐다",
