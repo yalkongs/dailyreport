@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-10",
+      "type": "morning",
+      "headline": "미 반도체 급등에도 국내 자동차 ETF 홀로 강세",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-10",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-09T21:45:10.194Z"
+    },
+    {
       "date": "2026-12-09",
       "type": "morning",
       "headline": "2차전지·코스피 급반등…간밤 미 증시는 선별 강세",
