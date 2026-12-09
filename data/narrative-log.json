@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "date": "2026-12-10",
+      "narrativeAngle": "hidden_variable",
+      "headline": "반도체 반등에도 코스피는 하락…오늘 밤 FOMC·CPI 대기",
+      "bigStoryTopic": "전 거래일 코스피 <strong>-1.27%</strong>, 간밤 필라델피아 반도체지수는",
+      "walletTopics": [
+        "마이크론 반등이 국내 메모리주로 번지는지",
+        "FOMC 점도표가 한은 경로의 숨은 변수",
+        "일본 장비기업 한국 투자 — 국내 장비·소재주의 숨은 수혜"
+      ],
+      "metaphors": [
+        "족쇄",
+        "반등"
+      ],
+      "lookingAhead": "쿼드러플 위칭 데이 — 코스피200 선물·옵션 동시만기"
+    },
+    {
       "date": "2026-12-09",
       "narrativeAngle": "other_side",
       "headline": "FOMC·CPI 앞두고 미 증시 소폭 반등, 코스피 개장 주목",
@@ -398,22 +414,6 @@
         "실적 돌파"
       ],
       "lookingAhead": "코스피 6,000선 안착 여부"
-    },
-    {
-      "date": "2026-10-28",
-      "narrativeAngle": "hidden_variable",
-      "headline": "코스피 3% 반등, 삼성 실적이 다음 관문",
-      "bigStoryTopic": "전 거래일 코스피 <strong>5,638</strong>선 마감. 간밤 뉴욕 칩 관련주 ",
-      "walletTopics": [
-        "삼성전자 세부 실적이 메모리 110조 추정치를 충족하면",
-        "WTI 100달러선이 계속 유지된다면",
-        "11월 2일 한국 CPI와 수출입 동향을 함께 보면"
-      ],
-      "metaphors": [
-        "검증",
-        "관문"
-      ],
-      "lookingAhead": "삼성전자·SK하이닉스 주가 흐름"
     }
   ]
 }
