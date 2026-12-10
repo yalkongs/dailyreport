@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "date": "2026-12-11",
+      "narrativeAngle": "global_domino",
+      "headline": "연준 추가 인상 우려에 미 증시 3% 급락",
+      "bigStoryTopic": "S&P 500 <strong>-2.91%</strong>, 다우존스 <strong>-3.1",
+      "walletTopics": [
+        "연준 추가 인상 우려가 더 구체화되면",
+        "AI 투자 불안이 HBM·메모리 수요까지 번지는지",
+        "이번 주 자산군 성적표 — 다음 주 변수 점검"
+      ],
+      "metaphors": [
+        "도미노",
+        "충격파"
+      ],
+      "lookingAhead": "코스피·코스닥 개장 흐름 — 반도체주 반응 확인"
+    },
+    {
       "date": "2026-12-10",
       "narrativeAngle": "hidden_variable",
       "headline": "반도체 반등에도 코스피는 하락…오늘 밤 FOMC·CPI 대기",
@@ -398,22 +414,6 @@
       ],
       "metaphors": [],
       "lookingAhead": "외국인 수급 방향과 반도체주 동향"
-    },
-    {
-      "date": "2026-10-29",
-      "narrativeAngle": "structural_lens",
-      "headline": "코스피 6000선 탈환, 다음 변수는 미국 GDP",
-      "bigStoryTopic": "SK하이닉스 실적 서프라이즈가 전 거래일 코스피를 <strong>+6.63%</strong",
-      "walletTopics": [
-        "SK하이닉스 실적이 구조적 반등을 뒷받침하는가",
-        "미 금리 5% 유지와 한국 인상 국면의 교차 압력",
-        "WTI 100달러대와 원화 약세의 복합 효과"
-      ],
-      "metaphors": [
-        "고점론",
-        "실적 돌파"
-      ],
-      "lookingAhead": "코스피 6,000선 안착 여부"
     }
   ]
 }
