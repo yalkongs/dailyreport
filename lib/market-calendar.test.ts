@@ -59,6 +59,15 @@ test("2027: 양국 등록 · 대체공휴일·관측일 · 평일 휴장 수(KR 
   assert.equal(getMarketCalendarInfo("2027-01-04").krPrevTradingDay, "2026-12-30");
 });
 
+test("2027 미국 휴일 이름은 일정표에서 모두 한글로 나온다", async () => {
+  const { marketHolidaysBetween } = await import("./market-calendar");
+  const { buildReportCalendar } = await import("./report-calendar");
+  for (const h of marketHolidaysBetween("2027-01-01", "2027-12-31").filter((x) => x.market === "us")) {
+    const rows = buildReportCalendar(h.date, [], [], { days: 0 });
+    assert.ok(rows.some((r) => /미국 증시 휴장/.test(r.event) && !/[A-Za-z]/.test(r.event)), `${h.date} ${h.name}`);
+  }
+});
+
 test("isYearCovered: 데이터 없는 연도는 false", () => {
   assert.equal(isYearCovered(2099, "kr"), false);
   assert.equal(isYearCovered(2099, "us"), false);

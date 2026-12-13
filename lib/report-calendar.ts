@@ -15,11 +15,13 @@ const US_HOLIDAY_KO: Record<string, string> = {
   "Good Friday": "성금요일",
   "Memorial Day": "메모리얼 데이",
   Juneteenth: "준틴스",
+  "Juneteenth (observed)": "준틴스 대체 휴일",
   "Independence Day": "독립기념일",
   "Independence Day (observed)": "독립기념일 대체 휴일",
   "Labor Day": "노동절",
   Thanksgiving: "추수감사절",
   Christmas: "성탄절",
+  "Christmas (observed)": "성탄절 대체 휴일",
 };
 
 function addDays(date: string, n: number): string {

@@ -506,8 +506,8 @@ test("economist-view-telegram: 자동 발송 꺼짐(수동 실행만), 공개 �
   assert.match(raw, /success\|pending\) echo "이미 처리된 호/);
 });
 
-// 2026-11-27: 백업 schedule 시각 가드 — schedule이고 08:50 KST 이후면 late=true, dispatch는 늘 false.
-test("gate: 백업 schedule이 08:50 KST 이후 발화하면 생성·발송을 멈춘다", () => {
+// 2026-11-27: 백업 schedule 시각 가드 — schedule이고 허용 창(06:30~08:50 KST, 하한은 2026-12-13) 밖이면 late=true, dispatch는 늘 false.
+test("gate: 백업 schedule이 06:30~08:50 KST 밖에 발화하면 생성·발송을 멈춘다", () => {
   const block = jobBlock(yml, "gate");
   const script = block.split("run: |\n")[1].split("\n").map((l: string) => l.replace(/^ {10}/, "")).join("\n");
   const run = (event: string, hhmm: string) =>
