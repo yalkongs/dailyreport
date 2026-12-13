@@ -38,6 +38,27 @@ test("isYearCovered: 2026은 양국 모두 true", () => {
   assert.equal(isYearCovered(2026, "us"), true);
 });
 
+test("2027: 양국 등록 · 대체공휴일·관측일 · 평일 휴장 수(KR 16, US 10)", () => {
+  assert.equal(isYearCovered(2027, "kr"), true);
+  assert.equal(isYearCovered(2027, "us"), true);
+  const closed = (market: "kr" | "us") => {
+    const out: string[] = [];
+    for (let t = Date.UTC(2027, 0, 1); t <= Date.UTC(2027, 11, 31); t += 86400000) {
+      const d = new Date(t).toISOString().slice(0, 10);
+      const info = getMarketCalendarInfo(d);
+      if ((market === "kr" ? info.krStatus : info.usStatus) === "closed_holiday") out.push(d);
+    }
+    return out;
+  };
+  assert.equal(closed("kr").length, 16); // 표의 날짜가 주말이면 closed_weekend라 수가 줄어든다
+  assert.equal(closed("us").length, 10);
+  assert.equal(getMarketCalendarInfo("2027-02-09").krHolidayName, "설날 대체공휴일");
+  assert.equal(getMarketCalendarInfo("2027-07-19").krStatus, "closed_holiday");
+  assert.equal(getMarketCalendarInfo("2027-06-07").krStatus, "open"); // 현충일(일)은 대체공휴일 없음
+  assert.equal(getMarketCalendarInfo("2027-12-24").usStatus, "closed_holiday");
+  assert.equal(getMarketCalendarInfo("2027-01-04").krPrevTradingDay, "2026-12-30");
+});
+
 test("isYearCovered: 데이터 없는 연도는 false", () => {
   assert.equal(isYearCovered(2099, "kr"), false);
   assert.equal(isYearCovered(2099, "us"), false);

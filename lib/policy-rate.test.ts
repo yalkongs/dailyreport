@@ -468,3 +468,10 @@ test("Codex 지적: 다른 중앙은행·연도를 밝힌 회고는 연속 횟�
   assert.deepEqual(findPolicyStreakMismatches("한은과 달리 ECB는 3회 연속 인하했다.", { fed: null, bok }), []);
   assert.deepEqual(findPolicyStreakMismatches('보고서는 "한은이 2022년 3회 연속 인상했다"고 회고했다.', { fed: null, bok }), []);
 });
+
+test("FOMC 2027: 10월 전략 논의 회의는 결정일이 아니다 — 동결로 세지 않는다", () => {
+  assert.equal(FOMC_MEETINGS.dates.filter((d) => d.startsWith("2027")).length, 7);
+  assert.ok(!FOMC_MEETINGS.dates.includes("2027-10-27"));
+  assert.deepEqual(holdsSince("2027-09-16", "2027-11-16", "2027-11-17", FOMC_MEETINGS), []);
+  assert.deepEqual(holdsSince("2026-12-10", "2027-01-28", "2027-01-29", FOMC_MEETINGS), ["2027-01-27"]);
+});
