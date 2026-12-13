@@ -10,7 +10,7 @@ name: Generate Daily Market Report
 
 on:
   schedule:
-    # 3순위 백업 트리거 — KST 07:30 (월~금) = UTC 22:30 (일~목). 실제 발화는 만성 지연 — 08:50 KST 이후 발화는 gate job이 멈춘다.
+    # 3순위 백업 트리거 — KST 07:30 (월~금) = UTC 22:30 (일~목). 실제 발화는 만성 지연 — 06:30~08:50 KST 밖 발화는 gate job이 멈춘다.
     # 정시 트리거는 맥미니 launchd(ops/macmini/)가 workflow_dispatch로 담당: 06:40 1차·07:20 2차(only=both).
     # 맥미니가 죽은 날에만 의미 있으며 두 job을 모두 돌려 중복 가드에 맡긴다
     # (README "아침 트리거" 참조).
@@ -57,6 +57,7 @@ jobs:
   gate:
     # 백업 schedule 시각 가드(2026-11-27). GitHub schedule은 만성 지연이라(11-18~26 실측 11:56~15:12 KST)
     # 개장 뒤에 돌면 장중 시세로 '아침 리포트'를 만들고 보낸다. 08:50 KST 이후 schedule 실행은 생성·발송하지 않는다.
+    # 2026-12-13: 하한 06:30 추가 — 12-03엔 19시간 늦은 02:39 KST에 발화해 미국 장중 시세로 만들고 02:47에 보냈다.
     # dispatch(맥미니 06:40·07:20, 수동 재실행)는 시각과 무관하게 통과. 맥미니가 죽은 날의 경보는 delivery-monitor가 맡는다.
     runs-on: ubuntu-24.04
     timeout-minutes: 2
@@ -66,9 +67,9 @@ jobs:
       - id: check
         run: |
           now=$((10#$(TZ=Asia/Seoul date +%H%M)))
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$now" -ge 850 ]; then
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$now" -lt 630 ] || [ "$now" -ge 850 ]; }; then
             echo "late=true" >> "$GITHUB_OUTPUT"
-            echo "::warning::백업 schedule이 $(TZ=Asia/Seoul date +%H:%M) KST에 발화 — 개장 뒤라 생성·발송하지 않습니다"
+            echo "::warning::백업 schedule이 $(TZ=Asia/Seoul date +%H:%M) KST에 발화 — 허용 창(06:30~08:50) 밖이라 생성·발송하지 않습니다"
           else
             echo "late=false" >> "$GITHUB_OUTPUT"
           fi

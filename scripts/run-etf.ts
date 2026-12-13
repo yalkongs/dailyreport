@@ -109,7 +109,7 @@ async function main() {
   }
 
   if (isLateScheduledRun(process.env.GITHUB_EVENT_NAME)) {
-    console.log('⏰ 백업 schedule 실행이 08:50 KST를 넘겼습니다 — 개장 뒤 시세로 아침 리포트를 만들지 않습니다.')
+    console.log('⏰ 백업 schedule 실행이 허용 창(06:30~08:50 KST) 밖입니다 — 미국 장중·한국 개장 뒤 시세로 아침 리포트를 만들지 않습니다.')
     return
   }
 

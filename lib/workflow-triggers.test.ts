@@ -520,4 +520,10 @@ test("gate: 백업 schedule이 08:50 KST 이후 발화하면 생성·발송을 �
   assert.match(run("schedule", "1312"), /late=true/);
   assert.match(run("workflow_dispatch", "1312"), /late=false/);
   assert.match(run("schedule", "0905"), /late=true/); // 08·09 앞자리 0도 10진수로
+  // 2026-12-13 하한: 미국 장중(새벽) 발화도 멈춘다
+  assert.match(run("schedule", "0239"), /late=true/);
+  assert.match(run("schedule", "0000"), /late=true/);
+  assert.match(run("schedule", "0629"), /late=true/);
+  assert.match(run("schedule", "0630"), /late=false/);
+  assert.match(run("workflow_dispatch", "0239"), /late=false/);
 });
