@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "date": "2026-12-14",
+      "narrativeAngle": "structural_lens",
+      "headline": "코스피 5000선 겨우 버텼다…미 반도체는 4% 반등",
+      "bigStoryTopic": "지난 금요일 국내 증시가 <strong>5.36%</strong> 급락한 사이, 같은 날 ",
+      "walletTopics": [
+        "미 반도체 반등이 국내로 이어지는지 — 수급 확인이 먼저",
+        "삼성전자 리벨리온 투자 — AI반도체 구조 재편의 신호",
+        "PPI·고용 연속 발표 — 한은 금리 경로의 교차점"
+      ],
+      "metaphors": [
+        "5000선",
+        "갈림길"
+      ],
+      "lookingAhead": "코스피 개장 — 반도체 수급 방향 확인"
+    },
+    {
       "date": "2026-12-11",
       "narrativeAngle": "global_domino",
       "headline": "연준 추가 인상 우려에 미 증시 3% 급락",
@@ -401,19 +417,6 @@
       ],
       "metaphors": [],
       "lookingAhead": "한국 10월 소비자물가 발표"
-    },
-    {
-      "date": "2026-10-30",
-      "narrativeAngle": "historical_deja_vu",
-      "headline": "빅테크 실적 실망, 나스닥 하락…코스피도 동반 약세",
-      "bigStoryTopic": "알파벳·아마존이 나란히 실망스러운 실적을 내놓으며 나스닥이 <strong>-1.38%</s",
-      "walletTopics": [
-        "AWS 성장세가 AI 수요 유지를 확인해 준다면",
-        "11월 2일 CPI가 물가 둔화를 보여 준다면",
-        "이번 주 winner·loser 한 줄 정리"
-      ],
-      "metaphors": [],
-      "lookingAhead": "외국인 수급 방향과 반도체주 동향"
     }
   ]
 }
