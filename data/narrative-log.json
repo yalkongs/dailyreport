@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-15",
+      "narrativeAngle": "job_perspective",
+      "headline": "엔비디아 수출규제 우려에 반도체주 3% 하락",
+      "bigStoryTopic": "간밤 S&P 500 <strong>-1.15%</strong>, 나스닥 <strong>-1",
+      "walletTopics": [
+        "간밤 반도체 하락이 국내 HBM·메모리주로 번지는지 확인",
+        "한은 총재 발언이 금리·채권 시장에 주는 신호",
+        "달러 강세·고유가 구조가 수출·수입 업종에 미치는 영향"
+      ],
+      "metaphors": [],
+      "lookingAhead": "한국은행 총재 물가안정목표 기자설명회"
+    },
+    {
       "date": "2026-12-14",
       "narrativeAngle": "structural_lens",
       "headline": "코스피 5000선 겨우 버텼다…미 반도체는 4% 반등",
@@ -404,19 +417,6 @@
       ],
       "metaphors": [],
       "lookingAhead": "한국 10월 소비자물가(CPI) 발표"
-    },
-    {
-      "date": "2026-11-02",
-      "narrativeAngle": "supply_chain",
-      "headline": "코스피 3.5% 급락, 이번 주 CPI가 분수령",
-      "bigStoryTopic": "지난 금요일 코스피 <strong>-3.48%</strong>, S&P500 <strong",
-      "walletTopics": [
-        "내일 한국 CPI가 물가 둔화를 보여 주면",
-        "WTI 104달러선이 이번 주 내내 유지된다면",
-        "미 고용보고서와 연준 인상 국면의 교차점"
-      ],
-      "metaphors": [],
-      "lookingAhead": "한국 10월 소비자물가 발표"
     }
   ]
 }
