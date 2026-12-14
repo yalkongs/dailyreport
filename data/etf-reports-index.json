@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-15",
+      "type": "morning",
+      "headline": "미 반도체 급락 속 국내 헬스케어 ETF 강세",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-15",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-14T21:44:47.625Z"
+    },
+    {
       "date": "2026-12-14",
       "type": "morning",
       "headline": "국내 반도체 7%대 급락 다음, 미 반도체는 반등했다",
