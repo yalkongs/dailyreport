@@ -1,53 +1,25 @@
 {
-  "generatedAt": "2026-12-06T21:41:14.431Z",
-  "weekRangeStart": "2026-12-07",
-  "weekRangeEnd": "2026-12-21",
+  "generatedAt": "2026-12-14T04:54:26.803Z",
+  "weekRangeStart": "2026-12-14",
+  "weekRangeEnd": "2026-12-28",
   "events": [
     {
-      "date": "2026-12-10",
-      "category": "futures_expiry",
-      "name": "KRX 코스피200 선물·옵션 동시만기 (네 마녀의 날)",
-      "importance": 2,
-      "description": "2026년 12월 결제월 최종거래일. 코스피200 선물·옵션·개별주식 선물·옵션 4종 동시만기(쿼드러플 위칭 데이). 2026년 두 번째 목요일이 휴장일과 겹치지 않아 예정대로 진행.",
-      "source": "estockpro.com / todaystk.kr (KRX 규정 기반)",
-      "confirmed": true
-    },
-    {
-      "date": "2026-12-10",
-      "category": "cpi",
-      "name": "미국 CPI 발표 (2026년 11월분)",
-      "importance": 4,
-      "description": "미국 노동통계국(BLS) 2026년 11월 소비자물가지수 발표. 한국 시각 22:30(EST 기간, UTC+9). FOMC 금리결정 직후 발표로 한국 금융시장 간접 파급 큰 날. 같은 날 새벽 4시 FOMC 결과도 발표.",
-      "source": "bls.gov / thetrading.tools",
-      "confirmed": true,
-      "time": "22:30"
-    },
-    {
-      "date": "2026-12-10",
+      "date": "2026-12-15",
       "category": "other",
-      "name": "미국 FOMC 기준금리 결정 발표",
+      "name": "한국은행 총재 물가안정목표 운영상황 점검 기자설명회",
       "importance": 4,
-      "description": "미국 연방공개시장위원회(FOMC) 2026년 제8차(최종) 회의 결과 발표. 점도표 포함. 한국 시각 12월 10일 새벽 04:00(EST). 한국 외환·채권 시장에 직접 영향.",
-      "source": "tmsstory.co.kr / bamsise.co.kr",
+      "description": "이창용 한국은행 총재가 2026년 물가안정목표 운영상황을 점검하고 기자설명회를 진행. 연간 물가 흐름 평가 및 통화정책 방향 시그널 가능성.",
+      "source": "kbthink.com (한국은행 주간일정 인용)",
       "confirmed": true,
-      "time": "04:00"
+      "time": "14:00"
     },
     {
       "date": "2026-12-15",
       "category": "trade",
-      "name": "한국은행 2026년 11월 수출입물가지수·무역지수 잠정치 발표",
+      "name": "2026년 11월 수출입물가지수 및 무역지수 발표",
       "importance": 3,
-      "description": "한국은행이 2026년 11월 수출입물가지수 및 무역지수 잠정치를 공표. 원화 절하·원자재 가격 흐름과 교역조건 평가에 활용.",
-      "source": "vegannews.co.kr (뉴시스 인용)",
-      "confirmed": true
-    },
-    {
-      "date": "2026-12-15",
-      "category": "other",
-      "name": "한국은행 2026년 10월 통화 및 유동성 공표",
-      "importance": 2,
-      "description": "한국은행이 2026년 10월 중 통화량(M1·M2) 및 유동성 통계를 발표. 통화정책 여건 모니터링 지표.",
-      "source": "vegannews.co.kr (뉴시스 인용)",
+      "description": "한국은행이 2026년 11월 수출입물가지수 및 무역지수를 발표. 원화 환율·원자재 가격 변동의 수출입 물가 전이 확인.",
+      "source": "kbthink.com (한국은행 주간일정 인용) / bok.or.kr",
       "confirmed": true
     },
     {
@@ -59,6 +31,24 @@
       "source": "mods.go.kr (국가데이터처 공식 보도계획)",
       "confirmed": true,
       "time": "08:00"
+    },
+    {
+      "date": "2026-12-17",
+      "category": "other",
+      "name": "재정경제부 최근 경제동향(그린북) 12월호 발간",
+      "importance": 3,
+      "description": "재정경제부가 한국 경제 전반에 관한 진단을 담은 '최근 경제동향(그린북)' 12월호를 발간. 정부의 공식 경기 판단 확인 가능.",
+      "source": "nate.com (이데일리 뉴스 인용) / moef.go.kr",
+      "confirmed": true
+    },
+    {
+      "date": "2026-12-25",
+      "category": "other",
+      "name": "국내 증시 휴장 (성탄절)",
+      "importance": 1,
+      "description": "크리스마스(성탄절) 법정 공휴일. KRX 유가증권·코스닥·파생상품 시장 전일 휴장.",
+      "source": "pflow.keywordegg.com",
+      "confirmed": true
     }
   ]
 }
