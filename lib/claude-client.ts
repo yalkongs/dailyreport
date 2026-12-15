@@ -334,16 +334,19 @@ export function buildReportPrompt(data: MarketDataCollection, ctx: AntiRepetitio
     const { getUpcomingKrMacroEvents, formatKrMacroEventLine } = require("./kr-macro-calendar");
     const events = getUpcomingKrMacroEvents(data.date, 7);
     if (!events || events.length === 0) return "";
+    // 생성 시각 전에 나온 오늘 발표를 가린다. 리포트 날짜가 오늘(KST)일 때만 — 지난 날짜 재생성에서는 시각을 비교하지 않는다.
+    const now = new Date();
+    const nowForToday = new Date(now.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10) === data.date ? now : undefined;
     const lines = events.map((e: import("./kr-macro-calendar").KrMacroEvent) =>
-      `  - ${formatKrMacroEventLine(e, data.date)}${e.description ? `\n      └ ${e.description}` : ""}`
+      `  - ${formatKrMacroEventLine(e, data.date, nowForToday)}${e.description ? `\n      └ ${e.description}` : ""}`
     ).join("\n");
     return `\n## 🇰🇷 한국 주요 매크로 일정 (오늘~7일)
 ${lines}
 
 위 일정은 web_search 기반 자동 수집 캐시이며 일부는 패턴 추정입니다. 각 항목의 description 에 출처·확실성 표기가 있습니다.
-- **(오늘) 표시가 붙은 확정 일정**이 있으면 본문 또는 watchPoints 에서 명시적으로 언급하십시오.
+- **(오늘) 표시가 붙은 확정 일정**이 있으면 본문 또는 watchPoints 에서 명시적으로 언급하십시오. **(… 이미 발표됨)**이 붙은 줄은 여기에 해당하지 않습니다.
 - **[발표일 추정] 항목은 '오늘'의 핵심 변수로 쓰지 마십시오.** "이번 주 발표 예상" 정도로만 쓰고, 그 일정을 전제로 한 당일 행동 지침을 만들지 마십시오.
-- 요일과 오늘·내일·모레는 각 줄에 표시된 대로만 쓰십시오. **(어제 — 이미 발표됨)** 지표는 오늘 일정으로 쓰지 말고, 결과 수치가 입력에 없으면 결과를 추정하지 마십시오.
+- 요일과 오늘·내일·모레는 각 줄에 표시된 대로만 쓰십시오. **(… 이미 발표됨)**이 붙은 지표는 어제 것이든 오늘 아침 것이든 이 리포트를 쓰는 시점에 이미 나온 발표입니다 — watchPoints 에 예정 일정으로 올리거나 "발표합니다·발표 예정"으로 쓰지 마십시오. 결과 수치가 입력(뉴스·데이터)에 있으면 "오늘 아침 발표된"처럼 지난 일로 쓰고, 없으면 결과를 추정하지 말고 언급을 생략하십시오.
 - 한국은행 금통위·CPI 같은 ★★★★★ 이벤트는 본문 narrative 의 forward catalyst 로 부각.
 - 추정 일정(description 에 "추정" 표기) 은 "예정" 또는 "관례상 N월 N일 전후" 같은 완곡한 표현 사용.
 `;

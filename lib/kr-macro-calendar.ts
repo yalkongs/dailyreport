@@ -166,9 +166,38 @@ export function applyBokOfficialSchedule(events: KrMacroEvent[], start: string, 
   return [...kept, ...official].sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/** 공식 일정표 두 개(국가데이터처 3대 지표·한은 금통위)를 검색 결과에 덮어쓴다. */
+/**
+ * 한국은행이 06:00에 공표하는 월간 통계의 발표 시각을 채운다(날짜는 검색 결과 그대로, 시각만 덮는다).
+ * 웹 검색 캐시는 이 통계들의 시각을 빠뜨린다 — 12-15 마켓이 06:00에 이미 나온 11월 수출입물가를
+ * 06:41 생성분에서 "오늘 발표합니다"로 실었다.
+ * 근거: 한국은행 「월간통계 공표일정」(bok.or.kr 통계공표일정)의 공표 시각 6:00,
+ *       수출입물가 보도자료 머리말 "통신/방송/인터넷 매체는 12월 15일 06:00 이후부터 취급 가능"(공보 2026-12-06호).
+ * 다른 한은 통계(국제수지·GDP·통화 등)는 시각이 달라 넣지 않는다 — 공표일정에서 확인한 계열만 추가할 것.
+ */
+const BOK_0600_SERIES = /수출입물가|생산자물가|소비자동향조사|소비자심리지수|기업경기조사|기업경기실사|경제심리지수/;
+// 같은 캐시에 미국 지표가 들어온다(미국 PPI 22:30, 미시간대 소비자심리지수) — 한은 통계가 아니면 건드리지 않는다.
+const NOT_BOK_STATS_RE = /미시간|컨퍼런스보드|Conference Board|Michigan/i;
+export function applyBokStatsReleaseTime(events: KrMacroEvent[]): KrMacroEvent[] {
+  return events.map((e) =>
+    BOK_0600_SERIES.test(e.name) && !FOREIGN_RE.test(e.name) && !NOT_BOK_STATS_RE.test(e.name)
+      ? { ...e, time: "06:00" }
+      : e,
+  );
+}
+
+/** 공식 일정표(국가데이터처 3대 지표·한은 금통위)와 한은 06:00 통계 시각을 검색 결과에 덮어쓴다. */
 export function applyOfficialSchedules(events: KrMacroEvent[], start: string, end: string): KrMacroEvent[] {
-  return applyBokOfficialSchedule(applyKostatOfficialPlan(events, start, end), start, end);
+  return applyBokStatsReleaseTime(applyBokOfficialSchedule(applyKostatOfficialPlan(events, start, end), start, end));
+}
+
+/**
+ * 생성 시각(now)보다 먼저 나온 확정 발표인가 — 시각이 있는 확정 일정만 판정한다.
+ * 시각이 없으면 모른다(false). 추정 일정은 날짜부터 확실하지 않아 판정하지 않는다.
+ */
+export function isReleasedBefore(e: KrMacroEvent, now: Date): boolean {
+  if (!e.time || !/^\d{2}:\d{2}$/.test(e.time) || isEstimatedKrMacroEvent(e)) return false;
+  const ts = Date.parse(`${e.date}T${e.time}:00+09:00`);
+  return Number.isFinite(ts) && ts <= now.getTime();
 }
 
 export interface KrMacroCalendarCache {
@@ -240,7 +269,7 @@ export function getUpcomingKrMacroEvents(
  * 프롬프트용 한 줄 포맷.
  * 예: "5/30(금) ★★★★★ 한국은행 금융통화위원회"
  */
-export function formatKrMacroEventLine(e: KrMacroEvent, todayDate?: string): string {
+export function formatKrMacroEventLine(e: KrMacroEvent, todayDate?: string, now?: Date): string {
   const stars = "★".repeat(e.importance) + "☆".repeat(5 - e.importance);
   const md = e.date.slice(5).replace("-", "/"); // 05-30 → 05/30
   const dow = koreanWeekday(e.date);
@@ -248,12 +277,16 @@ export function formatKrMacroEventLine(e: KrMacroEvent, todayDate?: string): str
   // 추정 일정에는 '(오늘)'을 붙이지 않는다 — 확정 당일 변수로 승격되는 것을 막는다.
   // 2026-12-02: 어제·내일·모레도 코드가 붙인다(12-01 마켓이 전날 발표된 산업활동동향을 "오늘 오전 8시 발표", 12/2 CPI를 "모레"로 썼다).
   const days = todayDate ? calendarDaysBetween(todayDate, e.date) : null;
+  // 2026-12-15: 오늘 일정이라도 생성 시각(now) 전에 나왔으면 예정이 아니다(06:00 수출입물가를 06:41에 "오늘 발표합니다").
+  // now는 운영 호출부만 넘긴다 — 없으면 시각을 비교하지 않는다.
+  const releasedToday = days === 0 && !!now && isReleasedBefore(e, now);
   const todayMarker =
     days === null ? ""
     : days < 0 ? " (어제 — 이미 발표됨)"
     : estimated ? ""
+    : releasedToday ? ` (오늘 ${e.time} — 이미 발표됨)`
     : days === 0 ? " (오늘)" : days === 1 ? " (내일)" : days === 2 ? " (모레)" : "";
-  const status = estimated ? " [발표일 추정 — 확정 아님]" : e.time ? ` ${e.time} KST` : "";
+  const status = estimated ? " [발표일 추정 — 확정 아님]" : releasedToday ? "" : e.time ? ` ${e.time} KST` : "";
   const desc = e.description ? ` — ${e.description}` : "";
   return `${md}(${dow}) ${stars} ${e.name}${todayMarker}${status}${desc}`;
 }
