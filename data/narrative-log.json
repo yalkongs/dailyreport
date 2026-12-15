@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-16",
+      "narrativeAngle": "data_anatomy",
+      "headline": "코스피 2.4% 밀리고 원화도 약세…엔비디아는 올해 최저권",
+      "bigStoryTopic": "전 거래일 코스피 <strong>-2.36%</strong>, 원/달러 <strong>+1",
+      "walletTopics": [
+        "원/달러 1,340원대 — 수출·수입 기업에 각기 다른 계산기",
+        "AI 테마 분화 — HBM 의존도와 실적 확인이 갈림 기준",
+        "연준 긴축 우려 지속 — 오늘 밤 소매판매가 첫 가늠자"
+      ],
+      "metaphors": [],
+      "lookingAhead": "11월 고용동향 — 오늘 오전 발표"
+    },
+    {
       "date": "2026-12-15",
       "narrativeAngle": "job_perspective",
       "headline": "엔비디아 수출규제 우려에 반도체주 3% 하락",
@@ -404,19 +417,6 @@
         "온도차"
       ],
       "lookingAhead": "국내 반도체주, 간밤 뉴욕 반등 얼마나 받아내나"
-    },
-    {
-      "date": "2026-11-03",
-      "narrativeAngle": "time_travel",
-      "headline": "유가 급락·코스피 반등…뉴욕 기술주는 반대로",
-      "bigStoryTopic": "WTI 배럴당 <strong>96달러</strong>로 하루 새 <strong>7.7%</",
-      "walletTopics": [
-        "한국 CPI 둔화가 확인되면 인상 속도 기대 변화",
-        "WTI 90달러대 유지 여부 — 에너지 비용과 물가의 연결",
-        "뉴욕 기술주 매도와 한국 반도체주의 거리"
-      ],
-      "metaphors": [],
-      "lookingAhead": "한국 10월 소비자물가(CPI) 발표"
     }
   ]
 }
