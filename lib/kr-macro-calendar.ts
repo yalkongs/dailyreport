@@ -174,15 +174,21 @@ export function applyBokOfficialSchedule(events: KrMacroEvent[], start: string, 
  *       수출입물가 보도자료 머리말 "통신/방송/인터넷 매체는 12월 15일 06:00 이후부터 취급 가능"(공보 2026-12-06호).
  * 다른 한은 통계(국제수지·GDP·통화 등)는 시각이 달라 넣지 않는다 — 공표일정에서 확인한 계열만 추가할 것.
  */
-const BOK_0600_SERIES = /수출입물가|생산자물가|소비자동향조사|소비자심리지수|기업경기조사|기업경기실사|경제심리지수/;
-// 같은 캐시에 미국 지표가 들어온다(미국 PPI 22:30, 미시간대 소비자심리지수) — 한은 통계가 아니면 건드리지 않는다.
-const NOT_BOK_STATS_RE = /미시간|컨퍼런스보드|Conference Board|Michigan/i;
+const BOK_0600_SERIES = /수출입물가|수입물가|수출물가|생산자물가|소비자동향조사|소비자심리지수|기업경기조사|기업경기실사|경제심리지수/;
+// 이름만으로는 한은 본부 통계인지 모른다(Codex 지적): 영국 PPI(16:00), 한은 지역본부 기업경기조사(12:00),
+// 한국경제인협회 BSI도 같은 낱말을 쓴다. 그래서
+//   - 한국은행 출처가 이름·설명·출처에 적혀 있고
+//   - 다른 나라·지역본부·다른 기관 통계가 아니며
+//   - 캐시에 시각이 없을 때만 채운다(검색이 가져온 시각은 덮지 않는다).
+const BOK_ORIGIN_RE = /한국은행|한은|bok\.or\.kr/i;
+const NOT_BOK_HQ_STATS_RE = /영국|독일|프랑스|유럽|대만|호주|캐나다|인도|미시간|컨퍼런스보드|Conference Board|Michigan|지역|본부|한국경제인협회|한경협|전경련|상공회의소|대한상의|중소기업/i;
 export function applyBokStatsReleaseTime(events: KrMacroEvent[]): KrMacroEvent[] {
-  return events.map((e) =>
-    BOK_0600_SERIES.test(e.name) && !FOREIGN_RE.test(e.name) && !NOT_BOK_STATS_RE.test(e.name)
-      ? { ...e, time: "06:00" }
-      : e,
-  );
+  return events.map((e) => {
+    if (e.time || !BOK_0600_SERIES.test(e.name)) return e;
+    if (FOREIGN_RE.test(e.name) || NOT_BOK_HQ_STATS_RE.test(e.name)) return e;
+    if (!BOK_ORIGIN_RE.test(`${e.name} ${e.description ?? ""} ${e.source ?? ""}`)) return e;
+    return { ...e, time: "06:00" };
+  });
 }
 
 /** 공식 일정표(국가데이터처 3대 지표·한은 금통위)와 한은 06:00 통계 시각을 검색 결과에 덮어쓴다. */

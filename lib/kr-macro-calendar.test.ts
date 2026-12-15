@@ -126,7 +126,7 @@ test("12-02: 어제·내일·모레를 코드가 붙인다(어제 발표분은 '
 const kst = (s: string) => new Date(`${s}:00+09:00`);
 const CACHE_1215: KrMacroEvent[] = [
   { date: "2026-12-15", category: "other", name: "한국은행 총재 물가안정목표 운영상황 점검 기자설명회", importance: 4, confirmed: true, time: "14:00" },
-  { date: "2026-12-15", category: "trade", name: "2026년 11월 수출입물가지수 및 무역지수 발표", importance: 3, confirmed: true },
+  { date: "2026-12-15", category: "trade", name: "2026년 11월 수출입물가지수 및 무역지수 발표", importance: 3, confirmed: true, description: "한국은행이 2026년 11월 수출입물가지수 및 무역지수를 발표.", source: "kbthink.com (한국은행 주간일정 인용) / bok.or.kr" },
   { date: "2026-12-15", category: "other", name: "미국 11월 생산자물가지수(PPI) 발표", importance: 4, confirmed: true, time: "22:30" },
   { date: "2026-12-18", category: "other", name: "미시간대 소비자심리지수 12월 확정치", importance: 2, confirmed: true },
 ];
@@ -137,19 +137,28 @@ test("한은 06:00 통계: 시각을 채우고 미국 지표는 건드리지 않
   assert.equal(trade.time, "06:00");
   assert.equal(usPpi.time, "22:30");
   assert.equal(umich.time, undefined);
+  const bok = { importance: 3 as const, confirmed: true, category: "other" as const, source: "bok.or.kr" };
   const more = applyBokStatsReleaseTime([
-    { date: "2026-12-22", category: "other", name: "2026년 11월 생산자물가지수(잠정)", importance: 3, confirmed: true, time: "08:00" },
-    { date: "2026-12-24", category: "other", name: "2026년 12월 소비자동향조사 결과", importance: 3, confirmed: true },
+    { ...bok, date: "2026-12-22", name: "2026년 11월 생산자물가지수(잠정)" },
+    { ...bok, date: "2026-12-15", name: "한국은행 11월 수입물가지수 발표" },
+    // 검색이 가져온 시각은 덮지 않는다
+    { ...bok, date: "2026-12-24", name: "2026년 12월 소비자동향조사 결과", time: "06:00" },
+    // 한은 본부 통계가 아닌 것(Codex 지적): 지역본부·다른 나라·다른 기관·출처 불명
+    { ...bok, date: "2026-11-25", name: "2026년 11월 경기지역 기업경기조사 결과", time: "12:00" },
+    { ...bok, date: "2026-11-25", name: "2026년 11월 경기지역 기업경기조사 결과" },
+    { ...bok, date: "2026-12-16", name: "영국 11월 생산자물가지수(PPI)" },
+    { date: "2026-12-23", category: "other", name: "한국경제인협회 12월 기업경기실사지수(BSI) 전망", importance: 3, confirmed: true, source: "fki.or.kr" },
+    { date: "2026-12-22", category: "other", name: "11월 생산자물가지수", importance: 3, confirmed: true, source: "example.com" },
     { date: "2026-12-02", category: "cpi", name: "소비자물가동향 발표 — 2026년 11월", importance: 5, confirmed: true, time: "08:00" },
   ]);
-  assert.deepEqual(more.map((e) => e.time), ["06:00", "06:00", "08:00"]);
+  assert.deepEqual(more.map((e) => e.time), ["06:00", "06:00", "06:00", "12:00", undefined, undefined, undefined, undefined, "08:00"]);
 });
 
 test("생성 시각 전에 나온 오늘 발표: '(오늘 06:00 — 이미 발표됨)', 아직이면 '(오늘)'", () => {
   const events = applyBokStatsReleaseTime(CACHE_1215);
   const [briefing, trade, usPpi] = events;
   const at0641 = kst("2026-12-15T06:41");
-  assert.match(formatKrMacroEventLine(trade, "2026-12-15", at0641), /수출입물가지수 및 무역지수 발표 \(오늘 06:00 — 이미 발표됨\)$/);
+  assert.match(formatKrMacroEventLine(trade, "2026-12-15", at0641), /수출입물가지수 및 무역지수 발표 \(오늘 06:00 — 이미 발표됨\) — 한국은행이/);
   assert.match(formatKrMacroEventLine(briefing, "2026-12-15", at0641), /\(오늘\) 14:00 KST/);
   assert.match(formatKrMacroEventLine(usPpi, "2026-12-15", at0641), /\(오늘\) 22:30 KST/);
   // 05:50 실행이면 아직 예정이다
