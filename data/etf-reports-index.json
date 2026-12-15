@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-16",
+      "type": "morning",
+      "headline": "은행주 급락에 코스피 흔들…미 증시도 내렸다",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-16",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-15T21:42:57.450Z"
+    },
+    {
       "date": "2026-12-15",
       "type": "morning",
       "headline": "미 반도체 급락 속 국내 헬스케어 ETF 강세",
