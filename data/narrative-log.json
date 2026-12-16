@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "date": "2026-12-17",
+      "narrativeAngle": "other_side",
+      "headline": "미 반도체 급반등, 삼성·SK하이닉스에 불씨 되나",
+      "bigStoryTopic": "필라델피아 반도체지수가 간밤 <strong>+6.0%</strong> 뛰었습니다. 마이크론",
+      "walletTopics": [
+        "반도체 반등이 국내로 이어진다면",
+        "원/달러 1,355원대 — 수출과 수입의 엇갈린 계산",
+        "미중 반도체 협력설 — 사실 확인이 먼저"
+      ],
+      "metaphors": [
+        "불씨",
+        "반등"
+      ],
+      "lookingAhead": "반도체 대형주 개장 초 수급"
+    },
+    {
       "date": "2026-12-16",
       "narrativeAngle": "data_anatomy",
       "headline": "코스피 2.4% 밀리고 원화도 약세…엔비디아는 올해 최저권",
@@ -401,22 +417,6 @@
       ],
       "metaphors": [],
       "lookingAhead": "현대차 노사 교섭 동향"
-    },
-    {
-      "date": "2026-11-04",
-      "narrativeAngle": "global_domino",
-      "headline": "SK하이닉스 뉴욕공장 무산 위기에 코스피 3.6% 급락",
-      "bigStoryTopic": "전 거래일 코스피 <strong>5,648</strong>로 마감. 코스닥도 <strong",
-      "walletTopics": [
-        "SK하이닉스 공장 계획의 향방",
-        "뉴욕 반도체 반등과 서울의 간격",
-        "11월 6일 미 고용보고서와 금리 경로"
-      ],
-      "metaphors": [
-        "도미노",
-        "온도차"
-      ],
-      "lookingAhead": "국내 반도체주, 간밤 뉴욕 반등 얼마나 받아내나"
     }
   ]
 }
