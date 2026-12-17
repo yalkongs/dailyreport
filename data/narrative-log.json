@@ -1,6 +1,22 @@
 {
   "entries": [
     {
+      "date": "2026-12-18",
+      "narrativeAngle": "hidden_variable",
+      "headline": "엔비디아 11.9% 급등에 나스닥 4% 반등…코스피도 훈풍",
+      "bigStoryTopic": "간밤 필라델피아 반도체지수 <strong>+8.6%</strong>, 나스닥 <strong",
+      "walletTopics": [
+        "청문회 안도감이 국내 반도체주로 이어지는지",
+        "마이크론의 미국 HBM 자국화 — 국내 공급망에 미치는 의미",
+        "한 주 성적표와 다음 주 변수"
+      ],
+      "metaphors": [
+        "청문회 고비",
+        "훈풍"
+      ],
+      "lookingAhead": "국내 반도체주 개장 초 반응"
+    },
+    {
       "date": "2026-12-17",
       "narrativeAngle": "other_side",
       "headline": "미 반도체 급반등, 삼성·SK하이닉스에 불씨 되나",
@@ -404,19 +420,6 @@
       ],
       "metaphors": [],
       "lookingAhead": "한국 반도체·기술주 외국인 수급"
-    },
-    {
-      "date": "2026-11-05",
-      "narrativeAngle": "hidden_variable",
-      "headline": "선거 불확실성 걷히자, 다우 3% 급등·유가는 급락",
-      "bigStoryTopic": "미국 중간선거에서 민주당이 의회를 장악하면서 뉴욕 증시 전 종목이 올랐습니다. S&P500",
-      "walletTopics": [
-        "유가 급락이 인플레이션 경로를 바꿀 수 있다면",
-        "선거 이후 정책 기대와 한국 수출 기업의 간격",
-        "내일 미 고용 발표, 그 숫자가 연준 경로를 다시 흔들 수 있다"
-      ],
-      "metaphors": [],
-      "lookingAhead": "현대차 노사 교섭 동향"
     }
   ]
 }
