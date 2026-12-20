@@ -1,53 +1,114 @@
 {
-  "generatedAt": "2026-12-14T04:54:26.803Z",
-  "weekRangeStart": "2026-12-14",
-  "weekRangeEnd": "2026-12-28",
+  "generatedAt": "2026-12-20T18:13:03.345Z",
+  "weekRangeStart": "2026-12-21",
+  "weekRangeEnd": "2027-01-04",
   "events": [
     {
-      "date": "2026-12-15",
+      "date": "2026-12-21",
       "category": "other",
-      "name": "한국은행 총재 물가안정목표 운영상황 점검 기자설명회",
-      "importance": 4,
-      "description": "이창용 한국은행 총재가 2026년 물가안정목표 운영상황을 점검하고 기자설명회를 진행. 연간 물가 흐름 평가 및 통화정책 방향 시그널 가능성.",
-      "source": "kbthink.com (한국은행 주간일정 인용)",
+      "name": "한국은행 2026년 12월 소비자동향조사 결과 발표",
+      "importance": 2,
+      "description": "한국은행 ECOS 공표 일정상 06:00 발표. 소비자심리지수(CCSI) 포함.",
+      "source": "ecos.bok.or.kr",
       "confirmed": true,
-      "time": "14:00"
+      "time": "06:00"
     },
     {
-      "date": "2026-12-15",
-      "category": "trade",
-      "name": "2026년 11월 수출입물가지수 및 무역지수 발표",
+      "date": "2026-12-22",
+      "category": "other",
+      "name": "한국은행 2026년 11월 생산자물가지수(PPI) 발표",
+      "importance": 2,
+      "description": "한국은행 ECOS 공표 일정상 06:00 발표.",
+      "source": "bok.or.kr / ecos.bok.or.kr",
+      "confirmed": true,
+      "time": "06:00"
+    },
+    {
+      "date": "2026-12-24",
+      "category": "other",
+      "name": "한국은행 2026년 12월 소비자동향조사 결과 (ECOS 공표)",
+      "importance": 2,
+      "description": "한국은행 ECOS 월간통계 공표일정 기준 06:00 발표.",
+      "source": "bok.or.kr",
+      "confirmed": true,
+      "time": "06:00"
+    },
+    {
+      "date": "2026-12-29",
+      "category": "other",
+      "name": "한국은행 2026년 12월 기업경기조사 결과 및 경제심리지수(ESI) 발표",
+      "importance": 2,
+      "description": "한국은행 ECOS 공표 일정상 06:00 발표. BSI·ESI 포함.",
+      "source": "ecos.bok.or.kr",
+      "confirmed": true,
+      "time": "06:00"
+    },
+    {
+      "date": "2026-12-29",
+      "category": "other",
+      "name": "한국은행 2026년 11월 금융기관 가중평균금리 발표",
+      "importance": 1,
+      "description": "한국은행 ECOS 공표 일정상 12:00 발표.",
+      "source": "bok.or.kr",
+      "confirmed": true,
+      "time": "12:00"
+    },
+    {
+      "date": "2026-12-30",
+      "category": "industrial",
+      "name": "산업활동동향 발표 — 2026년 11월",
       "importance": 3,
-      "description": "한국은행이 2026년 11월 수출입물가지수 및 무역지수를 발표. 원화 환율·원자재 가격 변동의 수출입 물가 전이 확인.",
-      "source": "kbthink.com (한국은행 주간일정 인용) / bok.or.kr",
-      "confirmed": true
-    },
-    {
-      "date": "2026-12-16",
-      "category": "employment",
-      "name": "고용동향 발표 — 2026년 11월",
-      "importance": 4,
       "description": "국가데이터처 공식 보도계획에 명시된 공표일.",
       "source": "mods.go.kr (국가데이터처 공식 보도계획)",
       "confirmed": true,
       "time": "08:00"
     },
     {
-      "date": "2026-12-17",
+      "date": "2026-12-31",
+      "category": "cpi",
+      "name": "소비자물가동향 발표 — 2026년 12월 및 연간",
+      "importance": 5,
+      "description": "국가데이터처 공식 보도계획에 명시된 공표일.",
+      "source": "mods.go.kr (국가데이터처 공식 보도계획)",
+      "confirmed": true,
+      "time": "08:00"
+    },
+    {
+      "date": "2027-01-01",
       "category": "other",
-      "name": "재정경제부 최근 경제동향(그린북) 12월호 발간",
-      "importance": 3,
-      "description": "재정경제부가 한국 경제 전반에 관한 진단을 담은 '최근 경제동향(그린북)' 12월호를 발간. 정부의 공식 경기 판단 확인 가능.",
-      "source": "nate.com (이데일리 뉴스 인용) / moef.go.kr",
+      "name": "신정 (KRX 휴장)",
+      "importance": 1,
+      "description": "1월 1일 신정 공휴일. KRX 전일 휴장.",
+      "source": "markethours.io / krx.co.kr 관례",
       "confirmed": true
     },
     {
-      "date": "2026-12-25",
+      "date": "2027-01-01",
+      "category": "trade",
+      "name": "관세청 2026년 12월 수출입 현황 잠정치 발표 (전월 전체)",
+      "importance": 3,
+      "description": "관세청은 매월 1일 오전 9시 전월 한 달 수출입 잠정치를 발표. 공휴일(신정)에도 원칙적으로 발표하나, 실제 발표일은 직후 영업일(1월 2일)로 순연될 가능성 있음.",
+      "source": "customs.go.kr",
+      "confirmed": false,
+      "time": "09:00"
+    },
+    {
+      "date": "2027-01-04",
       "category": "other",
-      "name": "국내 증시 휴장 (성탄절)",
-      "importance": 1,
-      "description": "크리스마스(성탄절) 법정 공휴일. KRX 유가증권·코스닥·파생상품 시장 전일 휴장.",
-      "source": "pflow.keywordegg.com",
+      "name": "KRX 2027년 첫 거래일 개장",
+      "importance": 2,
+      "description": "2027년 KRX 첫 거래일. 관례상 10:00~15:30 특별장 운영. 2027-01-01(신정) 휴장으로 첫 거래일은 1월 4일(월).",
+      "source": "krdn/gon-stock03 GitHub (KRX 공식 캘린더 기반)",
+      "confirmed": true,
+      "time": "10:00"
+    },
+    {
+      "date": "2027-01-14",
+      "category": "futures_expiry",
+      "name": "KOSPI200 선물·옵션 월물 만기일",
+      "importance": 2,
+      "description": "1월 둘째 목요일(1월 14일). 금통위 결정회의와 동일 날짜 겹침. 변동성 확대 주의.",
+      "source": "indexflowpro.com / trader.ai.kr (KRX 규정 기준 산출)",
       "confirmed": true
     }
   ]
