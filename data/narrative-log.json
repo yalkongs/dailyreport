@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-21",
+      "narrativeAngle": "supply_chain",
+      "headline": "미 증시 상승, 수출규제 법안은 하원 대기 중",
+      "bigStoryTopic": "지난 금요일 나스닥 <strong>+1.92%</strong> 마감. AI 칩 수출통제 법",
+      "walletTopics": [
+        "AI 칩 수출규제 법안 — 반도체 공급망 체인 확인",
+        "삼성전자 HBM 비중과 범용 D램 수익 구조",
+        "현대차 — CES 전략 발표와 해외 경쟁 환경"
+      ],
+      "metaphors": [],
+      "lookingAhead": "AI 칩 수출규제 법안 — 국내 반도체주 개장 반응"
+    },
+    {
       "date": "2026-12-18",
       "narrativeAngle": "hidden_variable",
       "headline": "엔비디아 11.9% 급등에 나스닥 4% 반등…코스피도 훈풍",
@@ -407,19 +420,6 @@
       ],
       "metaphors": [],
       "lookingAhead": "코스피·코스닥 개장 반응"
-    },
-    {
-      "date": "2026-11-06",
-      "narrativeAngle": "generation_wallet",
-      "headline": "나스닥 급락에 코스피 300포인트 하락, 오늘 밤 고용보고서 주목",
-      "bigStoryTopic": "AI 기술주 투매로 뉴욕 증시 전반이 흔들렸습니다. 오늘 밤 10시 30분 미국 10월 고",
-      "walletTopics": [
-        "고용보고서 결과에 따른 연준 경로 변화",
-        "AI 규제 우려와 반도체주 추가 하락 가능성",
-        "다음 주 CPI·고용동향·선물 만기가 연달아 대기"
-      ],
-      "metaphors": [],
-      "lookingAhead": "한국 반도체·기술주 외국인 수급"
     }
   ]
 }
