@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-21",
+      "type": "morning",
+      "headline": "원자력 3% 뛸 때 반도체는 밀렸다",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-21",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-20T21:42:45.205Z"
+    },
+    {
       "date": "2026-12-18",
       "type": "morning",
       "headline": "반도체 훈풍에 국내 ETF 열린다…금리는 변수",
