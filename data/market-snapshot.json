@@ -1,70 +1,70 @@
 {
-  "date": "2026-12-21",
-  "dayOfWeek": "월",
-  "collectedAt": "2026-12-21T06:41:46+09:00",
+  "date": "2026-12-22",
+  "dayOfWeek": "화",
+  "collectedAt": "2026-12-22T06:41:16+09:00",
   "headline": "",
   "items": [
     {
       "name": "코스피",
-      "value": "5,150.48",
-      "change": "-0.06%",
-      "changePercent": -0.06170713,
-      "direction": "down"
+      "value": "5,290.34",
+      "change": "+2.72%",
+      "changePercent": 2.7154725,
+      "direction": "up"
     },
     {
       "name": "코스닥",
-      "value": "746.92",
-      "change": "+0.47%",
-      "changePercent": 0.46538627,
+      "value": "759.19",
+      "change": "+1.64%",
+      "changePercent": 1.6427488,
       "direction": "up"
     },
     {
       "name": "S&P 500",
-      "value": "7,301.33",
-      "change": "+1.46%",
-      "changePercent": 1.4552703,
+      "value": "7,349.16",
+      "change": "+0.66%",
+      "changePercent": 0.6550872,
       "direction": "up"
     },
     {
       "name": "나스닥",
-      "value": "24,888.18",
-      "change": "+1.92%",
-      "changePercent": 1.9163663,
+      "value": "25,017.28",
+      "change": "+0.52%",
+      "changePercent": 0.5187343,
       "direction": "up"
     },
     {
       "name": "다우존스",
-      "value": "49,574.63",
-      "change": "+1.23%",
-      "changePercent": 1.2268358,
+      "value": "49,799.83",
+      "change": "+0.45%",
+      "changePercent": 0.45426303,
       "direction": "up"
     },
     {
       "name": "원/달러",
-      "value": "1,344.36",
-      "change": "+0.34%",
-      "changePercent": 0.335856,
-      "direction": "up"
-    },
-    {
-      "name": "WTI 원유",
-      "value": "$80.69",
-      "change": "-0.27%",
-      "changePercent": -0.27190855,
+      "value": "1,333.63",
+      "change": "-0.77%",
+      "changePercent": -0.7730781,
       "direction": "down"
     },
     {
+      "name": "WTI 원유",
+      "value": "$81.8",
+      "change": "+1.38%",
+      "changePercent": 1.3756359,
+      "direction": "up"
+    },
+    {
       "name": "금",
-      "value": "$3,677.9",
-      "change": "-1.52%",
-      "changePercent": -1.5182401,
+      "value": "$3,634.8",
+      "change": "-1.17%",
+      "changePercent": -1.1718605,
       "direction": "down"
     },
     {
       "name": "비트코인",
-      "value": "$46,319",
-      "change": "-1.84%",
-      "changePercent": -1.8390385,
+      "value": "$44,731",
+      "change": "-3.52%",
+      "changePercent": -3.5174012,
       "direction": "down"
     }
   ]
