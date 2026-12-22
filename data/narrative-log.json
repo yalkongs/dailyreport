@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-23",
+      "narrativeAngle": "generation_wallet",
+      "headline": "코스피 116포인트 하락, 반도체주 직격탄",
+      "bigStoryTopic": "미국발 대중(對中) 수출통제 강화에 간밤 필라델피아 반도체지수 <strong>-4.57%<",
+      "walletTopics": [
+        "반도체 수출통제가 국내 공급망 제한으로 구체화된다면",
+        "원유 가격 상승이 한국은행 금리 경로에 영향을 준다면",
+        "내일 발표되는 소비자동향조사에서 기대인플레이션이 올라 있다면"
+      ],
+      "metaphors": [],
+      "lookingAhead": "간밤 필라델피아 반도체지수 -4.57% — 국내 반도체주 연동 여부"
+    },
+    {
       "date": "2026-12-22",
       "narrativeAngle": "global_domino",
       "headline": "코스피 2.7% 반등, 로봇·기술주가 이끌었다",
@@ -410,19 +423,6 @@
       ],
       "metaphors": [],
       "lookingAhead": "10월 고용동향 발표 (국가데이터처)"
-    },
-    {
-      "date": "2026-11-10",
-      "narrativeAngle": "job_perspective",
-      "headline": "뉴욕 기술주 급반등, 환율은 하루 새 23원 내려",
-      "bigStoryTopic": "다우존스 <strong>1,100포인트</strong> 상승, S&P 500은 <stron",
-      "walletTopics": [
-        "CPI가 예상 범위를 벗어나면 — 연준 경로와 환율 재조정",
-        "원유 추가 하락 여부 — 에너지 업종과 물가 경로",
-        "내일 한국 고용동향 — 한은 긴축 속도의 가늠자"
-      ],
-      "metaphors": [],
-      "lookingAhead": "코스피 반도체주 — 엔비디아 하락 여파"
     }
   ]
 }

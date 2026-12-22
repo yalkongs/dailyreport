@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>코스피 116포인트 하락, 반도체주 직격탄 - iM AI Market Report</title>
+<meta property="og:title" content="코스피 116포인트 하락, 반도체주 직격탄">
+<meta property="og:description" content="미 의회 반도체 수출통제 법안 통과 소식에 코스피와 반도체 관련주가 나란히 밀린 하루였습니다.">
+<meta property="og:site_name" content="iM뱅크">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://dailyreport-eta.vercel.app/reports/2026-12-23-preview.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="코스피 116포인트 하락, 반도체주 직격탄">
+<meta name="twitter:description" content="미 의회 반도체 수출통제 법안 통과 소식에 코스피와 반도체 관련주가 나란히 밀린 하루였습니다.">
+<meta name="twitter:image" content="https://dailyreport-eta.vercel.app/reports/2026-12-23-preview.png">
+<style>
+/* iM AI Market Report — Standardized Template CSS */
+/* 이 파일은 Claude가 생성한 HTML에 자동 주입됩니다. Claude의 인라인 <style>은 제거됩니다. */
+
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+
+:root {
+  /* iM금융 CI 리프레시 (2026-07-01): 민트+라임. 레이아웃 무변경, 색만.
+     값은 ETF 렌더러(etf/renderer.ts)의 기존 iM 팔레트에 정확히 정렬 — 두 리포트 팔레트 통일.
+     --navy = 다크 잉크(제목·강조 텍스트·다크 배경), --teal = iM 민트(장식 액센트). */
+  --navy: #161B1D;        /* ETF --ink 정렬 — 제목/강조 텍스트, 캘린더 헤더 배경 */
+  --teal: #00BFA5;        /* ETF --im-teal — iM 민트, 밑줄/보더/채움 액센트 */
+  --mint-deep: #008F7F;   /* ETF --im-teal-deep — 헤더 그라데이션 끝·소형 액센트 텍스트 */
+  --lime: #84D96B;        /* ETF --im-mint — 라이트 그린 포인트 */
+  --slate: #8B9DAF;
+  --bg: #F5F7F3;          /* ETF --paper — 페이퍼 오프화이트 */
+  --card-bg: #FFFFFF;
+  --text: #1A2421;        /* ETF 본문 톤 near-black */
+  --text-sub: #5A6577;
+  --border: #E2E8F0;
+  --up: #D32F2F;          /* 상승 빨강 (한국식·기능색 유지) */
+  --down: #1565C0;        /* 하락 파랑 (유지) */
+  --up-bg: rgba(211, 47, 47, 0.06);
+  --down-bg: rgba(21, 101, 192, 0.06);
+}
+
+
+.report-embed * { margin: 0; padding: 0; box-sizing: border-box; }
+
+.report-embed {
+  font-family: 'Pretendard Variable', 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+.report-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ===== 1. MASTHEAD · 제목 · 세 줄 요약 ===== */
+/* 읽기 폭: .report-container 가 680px(좌우 20px 여백)이라 본문 칸은 640px. 스트라이프는 여백 없이 680px 전폭. */
+.masthead {
+  margin: 0 -20px 20px;
+  padding: 16px 20px 0;
+  border-top: 4px solid transparent;
+  border-image: linear-gradient(90deg, #00BFA5, #8BE08F) 1;
+}
+.mast-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  padding-bottom: 12px;
+}
+.mast-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.mast-logo { display: block; flex: none; }
+.mast-sep { flex: none; width: 2px; height: 28px; background: #D1D5DB; }
+.mast-titles { display: flex; flex-direction: column; line-height: 1.25; }
+.mast-label { font-size: 11px; font-weight: 600; color: var(--slate); letter-spacing: 0.02em; }
+.mast-name { font-size: 18px; font-weight: 700; color: #0B6E61; letter-spacing: -0.01em; }
+.mast-date { font-size: 13px; font-weight: 600; color: #6B7280; }
+.mast-stripes-svg { display: block; width: calc(100% + 40px); height: auto; margin: 0 -20px; }  /* 머리글 좌우 여백을 뚫고 680px 전폭 */
+.mast-caption {
+  font-size: 12px;
+  color: var(--text-sub);
+  line-height: 1.5;
+  margin: 2px 0 0;
+}
+
+.title-block { margin: 0 0 20px; }
+.cover-headline {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: #111827;
+  margin-bottom: 8px;
+  text-wrap: balance;
+}
+.cover-subline {
+  font-size: 15px;
+  color: var(--text-sub);
+  line-height: 1.6;
+}
+
+.summary-box {
+  background: #EEFAF7;
+  border: 1px solid #BFE9DF;
+  border-radius: 10px;
+  padding: 8px 16px;
+  margin-bottom: 36px;
+}
+.summary-list { list-style: none; }
+.summary-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 10px 0;
+}
+.summary-row + .summary-row { border-top: 1px solid #D3EEE7; }
+.summary-label {
+  flex: none;
+  width: 66px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mint-deep);
+}
+.summary-text { font-size: 15px; line-height: 1.65; color: var(--text); min-width: 0; word-break: keep-all; overflow-wrap: break-word; }
+.summary-link { text-decoration: none; }
+.summary-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.summary-arrow { color: var(--mint-deep); font-weight: 700; }
+
+/* ===== 2. SECTION COMMON ===== */
+.section {
+  margin-bottom: 40px;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  position: relative;
+}
+.section-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 40px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--teal), var(--lime));
+  border-radius: 2px;
+}
+
+/* ===== 3. MARKET PULSE (히트맵) ===== */
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+/* 핵심 지표 6개 — 모바일에서도 3열 유지 */
+.key-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.pulse-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  transition: transform 0.15s;
+}
+.pulse-card:hover { transform: translateY(-1px); }
+.pulse-card .label {
+  font-size: 13px;
+  color: var(--slate);
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.pulse-card .value {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  text-align: right;
+}
+.pulse-card .change {
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  margin-top: 2px;
+  text-align: right;
+}
+.pulse-card .change.up { color: var(--up); }
+.pulse-card .change.down { color: var(--down); }
+.pulse-card .change.flat { color: var(--slate); }
+
+/* 히트맵 배경 강도 */
+.pulse-card.heat-up-1 { background: rgba(211,47,47,0.04); }
+.pulse-card.heat-up-2 { background: rgba(211,47,47,0.08); }
+.pulse-card.heat-up-3 { background: rgba(211,47,47,0.15); }
+.pulse-card.heat-up-4 { background: rgba(211,47,47,0.25); }
+.pulse-card.heat-up-5 { background: rgba(211,47,47,0.35); }
+.pulse-card.heat-down-1 { background: rgba(21,101,192,0.04); }
+.pulse-card.heat-down-2 { background: rgba(21,101,192,0.08); }
+.pulse-card.heat-down-3 { background: rgba(21,101,192,0.15); }
+.pulse-card.heat-down-4 { background: rgba(21,101,192,0.25); }
+.pulse-card.heat-down-5 { background: rgba(21,101,192,0.35); }
+
+/* ===== HISTORICAL CHART ===== */
+.chart-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+}
+.chart-card .chart-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+.chart-card svg { width: 100%; }
+
+/* ===== NARRATIVE ===== */
+.narrative { max-width: 640px; }
+.narrative p {
+  margin-bottom: 20px;
+  text-align: left;
+  word-break: keep-all;          /* 왼쪽 정렬에서 낱말 중간이 끊기지 않게(한국어는 띄어쓰기에서만 줄바꿈) */
+  overflow-wrap: break-word;
+}
+.narrative strong {
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.pull-quote {
+  border-left: 4px solid var(--teal);
+  padding: 20px 24px;
+  margin: 32px 0;
+  background: rgba(0,191,165,0.05);
+  border-radius: 0 12px 12px 0;
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--text);
+}
+
+.data-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(10,61,51,0.14);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin: 28px 0;
+}
+.data-card .data-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 12px;
+}
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+.data-row:last-child { border-bottom: none; }
+.data-row .data-label { color: var(--text-sub); }
+.data-row .data-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== WATCH POINTS (관찰 포인트) ===== */
+.watch-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 12px;
+}
+.watch-card .watch-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(0,191,165,0.12);
+  color: var(--mint-deep);
+  margin-bottom: 8px;
+}
+.watch-card .watch-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.watch-card .watch-desc {
+  font-size: 14px;
+  color: var(--text-sub);
+  line-height: 1.7;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* ===== SO WHAT ===== */
+.sowhat-card {
+  background: var(--card-bg);
+  border: 1px solid rgba(0,191,165,0.18);
+  border-radius: 14px;
+  padding: 20px 24px;
+  margin-bottom: 12px;
+}
+.sowhat-card:first-child {
+  border-left: 4px solid var(--teal);
+  background: rgba(0,191,165,0.04);
+}
+.sowhat-card .sowhat-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+.sowhat-card p {
+  font-size: 14px;
+  color: var(--text);
+  line-height: 1.75;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+/* ===== 펼쳐 보기 (details) ===== */
+.more {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  margin-bottom: 40px;
+}
+.more-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  list-style: none;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.more-summary::-webkit-details-marker { display: none; }
+.more-summary::after {
+  content: "펼치기";
+  flex: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mint-deep);
+}
+.more[open] > .more-summary { border-bottom: 1px solid var(--border); }
+.more[open] > .more-summary::after { content: "접기"; }
+.more-body { padding: 4px 16px 18px; }
+.more-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 18px 0 10px;
+}
+
+/* ===== CALENDAR TABLE ===== */
+.calendar-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.calendar-table th {
+  text-align: left;
+  padding: 10px 12px;
+  background: var(--navy);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 13px;
+}
+.calendar-table th:first-child { border-radius: 10px 0 0 0; }
+.calendar-table th:last-child { border-radius: 0 10px 0 0; }
+.calendar-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+.calendar-table tr:nth-child(even) td {
+  background: rgba(10,61,51,0.025);
+}
+.calendar-table .stars { color: #F59E0B; }
+
+/* ===== FOOTER ===== */
+.source-note {
+  font-size: 12px;
+  color: var(--slate);
+  margin: 0 0 8px;
+}
+.data-basis { margin: 0 0 8px; }
+.data-basis .source-note { margin: 0; line-height: 1.6; word-break: keep-all; overflow-wrap: break-word; }
+.data-basis strong { font-weight: 700; color: var(--text-sub); }
+.source-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.source-list a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.source-meta { color: var(--slate); font-size: 12px; }
+.pulse-note {
+  font-size: 11px;
+  color: var(--slate);
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+.report-footer {
+  text-align: center;
+  padding: 40px 0 32px;
+  border-top: 2px solid var(--navy);
+  margin-top: 48px;
+}
+.report-footer .closing {
+  font-size: 16px;
+  color: var(--text);
+  margin-bottom: 20px;
+  line-height: 1.7;
+}
+.report-footer .legal-notice {
+  text-align: left;
+  border: 1px solid var(--slate);
+  border-radius: 6px;
+  padding: 16px 18px;
+  margin: 0;
+}
+.report-footer .legal-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--navy);
+  letter-spacing: 0.2px;
+  margin-bottom: 8px;
+}
+.report-footer .legal-list {
+  margin: 0;
+  padding-left: 16px;
+  list-style: disc;
+}
+.report-footer .legal-list li {
+  font-size: 11px;
+  color: var(--slate);
+  line-height: 1.65;
+  margin-bottom: 5px;
+  word-break: keep-all;
+}
+.report-footer .legal-list li:last-child { margin-bottom: 0; }
+.report-footer .copyright {
+  font-size: 11px;
+  color: var(--slate);
+  opacity: 0.7;
+  margin-bottom: 12px;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--slate), transparent);
+  margin: 40px 0;
+  border: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 640px) {
+  .cover-headline { font-size: 22px; }
+  .summary-label { width: 62px; }
+  .market-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .key-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .pulse-card {
+    padding: 10px;
+    overflow: hidden;
+  }
+  .pulse-card .label {
+    font-size: 11px;
+    margin-bottom: 2px;
+  }
+  .pulse-card .value {
+    font-size: 16px;
+  }
+  .pulse-card .change {
+    font-size: 11px;
+  }
+  .pulse-card svg {
+    width: 56px;
+    height: 22px;
+  }
+  .pull-quote {
+    margin-left: -20px;
+    margin-right: -20px;
+    border-radius: 0;
+    padding: 20px;
+  }
+  .section { margin-bottom: 32px; }
+  .more-body { padding: 4px 12px 16px; }
+}
+
+</style>
+</head>
+<body>
+<div class="report-embed">
+<div class="report-container">
+    <header class="masthead" data-section="masthead">
+        <div class="mast-top">
+            <div class="mast-brand">
+                <svg class="mast-logo" role="img" aria-label="iM뱅크" viewBox="65 231 871 564" width="52.5" height="34"><image href="/im-bank-logo.png" width="1000" height="1000"/></svg>
+                <span class="mast-sep" aria-hidden="true"></span>
+                <span class="mast-titles"><span class="mast-label">iM AI Analyst</span><span class="mast-name">Daily Market</span></span>
+            </div>
+            <div class="mast-date">2026년 12월 23일 수요일</div>
+        </div>
+        <div class="mast-stripes">
+            <svg class="mast-stripes-svg" viewBox="0 0 680 140" role="img" aria-label="최근 20거래일 코스피 일간 등락을 색으로 나타낸 띠"><g data-role="stripes"><g shape-rendering="crispEdges"><rect data-session="2026-11-25" data-pct="-6.16" x="0" y="0" width="34" height="120" fill="#0B3A8C"/><rect data-session="2026-11-26" data-pct="0.29" x="34" y="0" width="34" height="120" fill="#E9D1D2"/><rect data-session="2026-11-27" data-pct="4.34" x="68" y="0" width="34" height="120" fill="#B52321"/><rect data-session="2026-11-30" data-pct="6.21" x="102" y="0" width="34" height="120" fill="#A50E0E"/><rect data-session="2026-12-01" data-pct="1.21" x="136" y="0" width="34" height="120" fill="#EC9B96"/><rect data-session="2026-12-02" data-pct="1.22" x="170" y="0" width="34" height="120" fill="#EC9B96"/><rect data-session="2026-12-03" data-pct="3.17" x="204" y="0" width="34" height="120" fill="#D24943"/><rect data-session="2026-12-04" data-pct="-5.01" x="238" y="0" width="34" height="120" fill="#0B3A8C"/><rect data-session="2026-12-07" data-pct="-0.34" x="272" y="0" width="34" height="120" fill="#C7D5EE"/><rect data-session="2026-12-08" data-pct="2.00" x="306" y="0" width="34" height="120" fill="#EF746A"/><rect data-session="2026-12-09" data-pct="-1.27" x="340" y="0" width="34" height="120" fill="#8AACEF"/><rect data-session="2026-12-10" data-pct="1.71" x="374" y="0" width="34" height="120" fill="#EE827A"/><rect data-session="2026-12-11" data-pct="-5.36" x="408" y="0" width="34" height="120" fill="#0B3A8C"/><rect data-session="2026-12-14" data-pct="1.32" x="442" y="0" width="34" height="120" fill="#ED9590"/><rect data-session="2026-12-15" data-pct="-2.36" x="476" y="0" width="34" height="120" fill="#5385E5"/><rect data-session="2026-12-16" data-pct="0.59" x="510" y="0" width="34" height="120" fill="#EABDBC"/><rect data-session="2026-12-17" data-pct="2.26" x="544" y="0" width="34" height="120" fill="#EB6960"/><rect data-session="2026-12-18" data-pct="-0.06" x="578" y="0" width="34" height="120" fill="#E7EAEE"/><rect data-session="2026-12-21" data-pct="2.72" x="612" y="0" width="34" height="120" fill="#DE5951"/><rect data-session="2026-12-22" data-pct="-2.21" x="646" y="0" width="34" height="120" fill="#588AEB"/></g><path data-marker="today" d="M645 120 L681 120 L663 140 Z" fill="#588AEB"/></g></svg>
+            <p class="mast-caption">최근 20거래일 코스피 등락(색이 짙을수록 큰 움직임)</p>
+        </div>
+    </header>
+
+    <section class="title-block" data-section="title">
+        <h1 class="cover-headline">코스피 116포인트 하락, 반도체주 직격탄</h1>
+        <p class="cover-subline">미국발 대중(對中) 수출통제 강화에 간밤 필라델피아 반도체지수 -4.57%. 오늘 밤 미 GDP 발표 예정.</p>
+    </section>
+
+    <section class="summary-box" data-section="summary" aria-label="세 줄 요약">
+        <ul class="summary-list">
+            <li class="summary-row"><span class="summary-label">어제</span><span class="summary-text">미 의회 반도체 수출통제 법안 통과 소식에 코스피와 반도체 관련주가 나란히 밀린 하루였습니다.</span></li>
+            <li class="summary-row"><span class="summary-label">오늘 볼 것</span><span class="summary-text">오늘 밤 22:30 미국 GDP 발표 예정 — 국내 반영은 내일(목).</span></li>
+            <li class="summary-row"><span class="summary-label">내 자산은</span><a class="summary-text summary-link" href="/etf-reports/2026-12-23">자산군 세부 내용은 ETF Today에서 확인하십시오. 오늘은 반도체 업종의 영향이 큽니다.<span class="summary-arrow" aria-hidden="true"> →</span></a></li>
+        </ul>
+    </section>
+
+    <section class="section" data-section="key-indicators">
+        <h2 class="section-title">핵심 지표</h2>
+        <div class="key-grid">
+                <div class="pulse-card heat-down-3">
+                    <div class="label">코스피</div>
+                    <div class="value">5,173.41</div>
+                    <div class="change down">-2.21%</div>
+                </div>
+                <div class="pulse-card heat-down-1">
+                    <div class="label">S&amp;P 500</div>
+                    <div class="value">7,318.07</div>
+                    <div class="change down">-0.42%</div>
+                </div>
+                <div class="pulse-card heat-down-2">
+                    <div class="label">나스닥</div>
+                    <div class="value">24,745.98</div>
+                    <div class="change down">-1.08%</div>
+                </div>
+                <div class="pulse-card heat-up-1">
+                    <div class="label">원/달러</div>
+                    <div class="value">1,336.99</div>
+                    <div class="change up">+0.35%</div>
+                </div>
+                <div class="pulse-card">
+                    <div class="label">미 10년물</div>
+                    <div class="value">5.01%</div>
+                    <div class="change up">+0.00%p</div>
+                </div>
+                <div class="pulse-card heat-up-5">
+                    <div class="label">비트코인</div>
+                    <div class="value">$47,726</div>
+                    <div class="change up">+6.36%</div>
+                </div>
+        </div>
+    </section>
+
+    <section class="section" data-section="story">
+        <h2 class="section-title">어제 무슨 일이 있었나</h2>
+        <div class="narrative">
+                <p>전 거래일 코스피는 <strong>-2.21%</strong> 하락한 <strong>5,173.41</strong>로 마감했습니다. 코스닥도 <strong>-1.97%</strong> 빠졌습니다. 직전 세션 미국 필라델피아 반도체지수가 <strong>-0.67%</strong> 소폭 약세를 보인 가운데, 국내 반도체주를 중심으로 매도세가 집중됐습니다.</p>
+                <p>낙폭을 키운 배경에는 미 의회의 반도체 수출통제 법안이 있었습니다. 연합뉴스에 따르면 미국 의회가 대중(對中) 반도체 수출규제를 더욱 조이는 법안을 통과시켰고, 이 소식이 AI 클라우드·광통신·냉각장비 등 데이터센터 관련주 전반으로 충격을 번지게 했습니다. 국내 장과 시간대가 겹치는 소식이었던 만큼, 삼성전자·SK하이닉스 등 메모리 수출 비중이 높은 기업에 직접적인 불확실성 요인이 됐습니다.</p>
+                <p>간밤 뉴욕 증시는 이 여파를 더 크게 받았습니다. 필라델피아 반도체지수는 <strong>-4.57%</strong>(9,662)로 주간 기준(10,194) 대비 <strong>531포인트</strong>가량 밀렸습니다. 나스닥은 <strong>-1.08%</strong>(24,745)로 나흘 연속 상승세를 마감했고, S&amp;P 500도 <strong>-0.42%</strong> 하락했습니다. 반면 다우존스는 <strong>-0.04%</strong>로 거의 보합에 머물렀습니다. 반도체 의존도가 낮은 전통 산업 중심 지수는 상대적으로 충격이 덜했습니다.</p>
+                <p>원자재 시장은 별개의 흐름을 그렸습니다. WTI 원유는 <strong>+3.49%</strong> 올라 배럴당 <strong>84.52달러</strong>를 기록했습니다. 연합뉴스는 중동 무력 충돌 격화를 원인으로 보도했으며, 브렌트유도 5일 연속 오름세로 <strong>91.45달러</strong>까지 올랐습니다. 국내 수입 단가와 물가에 추가 압력이 될 수 있는 흐름입니다. 한국은행이 11월 인상에 이어 추가 인상 여부를 저울질하는 시점이기도 합니다.</p>
+                <p>채권 시장에서는 국내 국고채 금리가 소폭 내렸습니다. 3년물은 <strong>3.475%</strong>(-0.053%p), 10년물은 <strong>3.557%</strong>(-0.043%p)로 마감했습니다. 주식 시장의 하락과 채권 금리 하락이 같은 날 나타났지만, 투자자별 자금 이동은 별도 수급 데이터로 확인이 필요합니다. 미국 10년물 국채 금리는 <strong>5.011%</strong>로 5% 선을 여전히 웃돌고 있습니다.</p>
+                <p>세대별로 이 상황이 체감되는 방식은 다릅니다. 연금계좌나 퇴직연금을 통해 반도체 ETF를 보유한 40~50대라면 평가 잔액의 하락을 직접 확인하게 됩니다. 주담대 금리가 3.25% 기준금리와 연동되는 구조에서, 추가 금리 인상 가능성이 거론되는 환경은 월 상환액에 대한 부담으로 이어집니다. 60대 이상 예금 보유자에게는 금리 인상 국면이 오히려 예금 이자 소득을 늘리는 쪽으로 작용하는 반면, 원유 가격 상승에 따른 물가 압력은 실질 구매력을 갉아먹는 반대 방향 요인입니다.</p>
+        </div>
+    </section>
+
+    <section class="section" data-section="today">
+        <h2 class="section-title">오늘 볼 것</h2>
+            <div class="watch-card">
+                <div class="watch-badge">장중</div>
+                <div class="watch-title">간밤 필라델피아 반도체지수 -4.57% — 국내 반도체주 연동 여부</div>
+                <div class="watch-desc">간밤 미국 반도체주 하락이 오늘 국내 개장에 직접 영향을 줄 변수입니다. 삼성전자·SK하이닉스 등 수출 비중이 높은 종목에 추가 하락 압력이 거론되고 있습니다. 미 수출통제 법안이 실제 공급망 제한으로 이어지는지가 반응 강도를 가를 기준입니다.</div>
+            </div>
+            <div class="watch-card">
+                <div class="watch-badge">장중</div>
+                <div class="watch-title">유가 상승과 원/달러 환율 — 수출·수입 기업에 엇갈린 계산</div>
+                <div class="watch-desc">원/달러 환율은 현재 <strong>1,336.99원</strong> 수준입니다. WTI 배럴당 84달러대는 국내 정유·항공 등 원유 수입 비중이 높은 업종에 비용 부담이 됩니다. 환율 약세가 수출 기업에 유리한 반면, 원유 수입 단가 상승은 그 이익을 상쇄할 수 있습니다.</div>
+            </div>
+            <div class="watch-card">
+                <div class="watch-badge">오늘 밤 22:30 발표 → 내일(목) 반영</div>
+                <div class="watch-title">미국 GDP·주택착공 발표</div>
+                <div class="watch-desc">한국시간 오늘 밤 22:30에 미국 3분기 GDP 수정치와 11월 주택착공 건수가 발표됩니다. 국내 시장 반영은 내일(목) 개장 전이 됩니다. 연준 금리 인상 국면(현재 목표범위 4.00~4.25%)에서 성장 지표의 강도가 추가 긴축 기대에 영향을 줄 수 있습니다.</div>
+            </div>
+    </section>
+
+    <section class="section" data-section="meaning">
+        <h2 class="section-title">한국 시장에 주는 의미</h2>
+            <div class="sowhat-card">
+                <div class="sowhat-title">반도체 수출통제가 국내 공급망 제한으로 구체화된다면</div>
+                <p>미 의회 법안이 행정 명령으로 실행되고 대중 HBM·첨단 메모리 수출이 실질적으로 막힌다면, 삼성전자·SK하이닉스의 중국 매출 비중이 직접 압박을 받습니다. 반면 규제가 중국 외 지역 수요를 미국·유럽으로 전환시키는 효과를 낳는다면 단기 충격과 중기 흐름이 엇갈릴 수 있습니다. <strong>투자 판단 전에 각사의 중국 매출 비중과 고객 다각화 현황을 확인하는 것이 먼저</strong>입니다.</p>
+            </div>
+            <div class="sowhat-card">
+                <div class="sowhat-title">원유 가격 상승이 한국은행 금리 경로에 영향을 준다면</div>
+                <p>브렌트유 5일 연속 상승으로 수입 물가 압력이 커지면, 한국은행(기준금리 현재 <strong>3.25%</strong>, 11월 인상)이 추가 인상 여지를 유지할 가능성이 있습니다. 주담대를 보유한 40~50대에게는 이자 부담 증가로 이어지는 경로입니다. 반대로 유가 상승세가 꺾이고 소비 둔화 신호가 겹친다면, 추가 인상보다는 동결 가능성이 높아집니다.</p>
+            </div>
+            <div class="sowhat-card">
+                <div class="sowhat-title">내일 발표되는 소비자동향조사에서 기대인플레이션이 올라 있다면</div>
+                <p>내일(목) 발표되는 한국은행 12월 소비자동향조사는 가계의 물가 체감을 담고 있습니다. <strong>기대인플레이션이 상승하거나 소비심리지수가 추가 하락했다면</strong>, 긴축 기조 유지 근거로 작용할 수 있습니다. 60대 이상 은퇴 세대는 물가 체감과 예금 이자 사이의 실질 수익을 함께 살펴볼 필요가 있습니다.</p>
+            </div>
+    </section>
+
+    <details class="more" data-section="details">
+        <summary class="more-summary">전체 지표·이번 주 일정·과거 비교</summary>
+        <div class="more-body">
+        <h3 class="more-title">시장 체온</h3>
+        <div class="market-grid">
+                <div class="pulse-card heat-down-3" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="splnryed" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D32F2F" stop-opacity="0.2"/><stop offset="100%" stop-color="#D32F2F" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 24.0 L 19.0 4.0 L 36.0 18.9 L 53.0 17.9 L 70.0 16.8 L 70.0 26.0 Z" fill="url(#splnryed)"/><polyline points="2.0,24.0 19.0,4.0 36.0,18.9 53.0,17.9 70.0,16.8" fill="none" stroke="#D32F2F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="16.8" r="2" fill="#D32F2F"/></svg></div><div style="flex:1;min-width:0"><div class="label">코스피</div>
+                    <div class="value">5,173.41</div>
+                    <div class="change down">-2.21%</div></div></div>
+                <div class="pulse-card heat-down-3" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="sprkpdo0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1565C0" stop-opacity="0.2"/><stop offset="100%" stop-color="#1565C0" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 4.0 L 19.0 10.0 L 36.0 24.0 L 53.0 17.3 L 70.0 17.0 L 70.0 26.0 Z" fill="url(#sprkpdo0)"/><polyline points="2.0,4.0 19.0,10.0 36.0,24.0 53.0,17.3 70.0,17.0" fill="none" stroke="#1565C0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="17.0" r="2" fill="#1565C0"/></svg></div><div style="flex:1;min-width:0"><div class="label">코스닥</div>
+                    <div class="value">744.27</div>
+                    <div class="change down">-1.97%</div></div></div>
+                <div class="pulse-card heat-down-1" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="spucuaqt" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D32F2F" stop-opacity="0.2"/><stop offset="100%" stop-color="#D32F2F" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 24.0 L 19.0 4.0 L 36.0 23.2 L 53.0 23.6 L 70.0 13.4 L 70.0 26.0 Z" fill="url(#spucuaqt)"/><polyline points="2.0,24.0 19.0,4.0 36.0,23.2 53.0,23.6 70.0,13.4" fill="none" stroke="#D32F2F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="13.4" r="2" fill="#D32F2F"/></svg></div><div style="flex:1;min-width:0"><div class="label">S&amp;P 500</div>
+                    <div class="value">7,318.07</div>
+                    <div class="change down">-0.42%</div></div></div>
+                <div class="pulse-card heat-down-2" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="sp7yk1p9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D32F2F" stop-opacity="0.2"/><stop offset="100%" stop-color="#D32F2F" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 20.2 L 19.0 4.0 L 36.0 24.0 L 53.0 21.7 L 70.0 14.1 L 70.0 26.0 Z" fill="url(#sp7yk1p9)"/><polyline points="2.0,20.2 19.0,4.0 36.0,24.0 53.0,21.7 70.0,14.1" fill="none" stroke="#D32F2F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="14.1" r="2" fill="#D32F2F"/></svg></div><div style="flex:1;min-width:0"><div class="label">나스닥</div>
+                    <div class="value">24,745.98</div>
+                    <div class="change down">-1.08%</div></div></div>
+                <div class="pulse-card" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="sp9lr7j8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D32F2F" stop-opacity="0.2"/><stop offset="100%" stop-color="#D32F2F" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 20.6 L 19.0 4.0 L 36.0 21.7 L 53.0 24.0 L 70.0 13.1 L 70.0 26.0 Z" fill="url(#sp9lr7j8)"/><polyline points="2.0,20.6 19.0,4.0 36.0,21.7 53.0,24.0 70.0,13.1" fill="none" stroke="#D32F2F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="13.1" r="2" fill="#D32F2F"/></svg></div><div style="flex:1;min-width:0"><div class="label">다우존스</div>
+                    <div class="value">49,781.23</div>
+                    <div class="change down">-0.04%</div></div></div>
+                <div class="pulse-card heat-down-4" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="spdfe27o" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D32F2F" stop-opacity="0.2"/><stop offset="100%" stop-color="#D32F2F" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 24.0 L 19.0 4.0 L 36.0 19.3 L 53.0 17.7 L 70.0 14.7 L 70.0 26.0 Z" fill="url(#spdfe27o)"/><polyline points="2.0,24.0 19.0,4.0 36.0,19.3 53.0,17.7 70.0,14.7" fill="none" stroke="#D32F2F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="14.7" r="2" fill="#D32F2F"/></svg></div><div style="flex:1;min-width:0"><div class="label">필라델피아 반도체지수</div>
+                    <div class="value">9,662.64</div>
+                    <div class="change down">-4.57%</div></div></div>
+                <div class="pulse-card heat-down-2" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="sp01tzp8" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D32F2F" stop-opacity="0.2"/><stop offset="100%" stop-color="#D32F2F" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 24.0 L 19.0 4.0 L 36.0 15.7 L 53.0 13.3 L 70.0 9.5 L 70.0 26.0 Z" fill="url(#sp01tzp8)"/><polyline points="2.0,24.0 19.0,4.0 36.0,15.7 53.0,13.3 70.0,9.5" fill="none" stroke="#D32F2F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="9.5" r="2" fill="#D32F2F"/></svg></div><div style="flex:1;min-width:0"><div class="label">닛케이 225</div>
+                    <div class="value">61,013.6</div>
+                    <div class="change down">-0.69%</div></div></div>
+                <div class="pulse-card heat-up-1" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="sphgkhfa" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1565C0" stop-opacity="0.2"/><stop offset="100%" stop-color="#1565C0" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 4.0 L 19.0 20.4 L 36.0 22.5 L 53.0 24.0 L 70.0 22.2 L 70.0 26.0 Z" fill="url(#sphgkhfa)"/><polyline points="2.0,4.0 19.0,20.4 36.0,22.5 53.0,24.0 70.0,22.2" fill="none" stroke="#1565C0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="22.2" r="2" fill="#1565C0"/></svg></div><div style="flex:1;min-width:0"><div class="label">원/달러</div>
+                    <div class="value">1,336.99</div>
+                    <div class="change up">+0.35%</div></div></div>
+                <div class="pulse-card heat-up-4" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="sptp5f57" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D32F2F" stop-opacity="0.2"/><stop offset="100%" stop-color="#D32F2F" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 24.0 L 19.0 4.0 L 36.0 8.8 L 53.0 13.4 L 70.0 8.5 L 70.0 26.0 Z" fill="url(#sptp5f57)"/><polyline points="2.0,24.0 19.0,4.0 36.0,8.8 53.0,13.4 70.0,8.5" fill="none" stroke="#D32F2F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="8.5" r="2" fill="#D32F2F"/></svg></div><div style="flex:1;min-width:0"><div class="label">WTI 원유</div>
+                    <div class="value">$84.52</div>
+                    <div class="change up">+3.49%</div></div></div>
+                <div class="pulse-card heat-up-4" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="spx9tdi6" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#D32F2F" stop-opacity="0.2"/><stop offset="100%" stop-color="#D32F2F" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 24.0 L 19.0 4.0 L 36.0 9.1 L 53.0 13.7 L 70.0 9.7 L 70.0 26.0 Z" fill="url(#spx9tdi6)"/><polyline points="2.0,24.0 19.0,4.0 36.0,9.1 53.0,13.7 70.0,9.7" fill="none" stroke="#D32F2F" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="9.7" r="2" fill="#D32F2F"/></svg></div><div style="flex:1;min-width:0"><div class="label">브렌트유</div>
+                    <div class="value">$91.45</div>
+                    <div class="change up">+3.23%</div></div></div>
+                <div class="pulse-card heat-down-2" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="spk2omle" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1565C0" stop-opacity="0.2"/><stop offset="100%" stop-color="#1565C0" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 4.0 L 19.0 7.2 L 36.0 24.0 L 53.0 19.3 L 70.0 21.9 L 70.0 26.0 Z" fill="url(#spk2omle)"/><polyline points="2.0,4.0 19.0,7.2 36.0,24.0 53.0,19.3 70.0,21.9" fill="none" stroke="#1565C0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="21.9" r="2" fill="#1565C0"/></svg></div><div style="flex:1;min-width:0"><div class="label">금</div>
+                    <div class="value">$3,613.3</div>
+                    <div class="change down">-0.62%</div></div></div>
+                <div class="pulse-card heat-down-3" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="spr32xyx" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1565C0" stop-opacity="0.2"/><stop offset="100%" stop-color="#1565C0" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 4.0 L 19.0 6.6 L 36.0 24.0 L 53.0 22.6 L 70.0 23.5 L 70.0 26.0 Z" fill="url(#spr32xyx)"/><polyline points="2.0,4.0 19.0,6.6 36.0,24.0 53.0,22.6 70.0,23.5" fill="none" stroke="#1565C0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="23.5" r="2" fill="#1565C0"/></svg></div><div style="flex:1;min-width:0"><div class="label">은</div>
+                    <div class="value">$41.66</div>
+                    <div class="change down">-1.53%</div></div></div>
+                <div class="pulse-card heat-up-5" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="sphzkz0l" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1565C0" stop-opacity="0.2"/><stop offset="100%" stop-color="#1565C0" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 4.0 L 19.0 5.9 L 36.0 16.4 L 53.0 24.0 L 70.0 22.4 L 70.0 26.0 Z" fill="url(#sphzkz0l)"/><polyline points="2.0,4.0 19.0,5.9 36.0,16.4 53.0,24.0 70.0,22.4" fill="none" stroke="#1565C0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="22.4" r="2" fill="#1565C0"/></svg></div><div style="flex:1;min-width:0"><div class="label">비트코인</div>
+                    <div class="value">$47,726</div>
+                    <div class="change up">+6.36%</div></div></div>
+                <div class="pulse-card heat-up-4" style="display:flex;align-items:center;gap:8px"><div style="flex-shrink:0"><svg width="72" height="28" viewBox="0 0 72 28" style="display:block"><title>1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점(시간 간격 비례 아님)</title><defs><linearGradient id="spgvzw6x" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1565C0" stop-opacity="0.2"/><stop offset="100%" stop-color="#1565C0" stop-opacity="0.02"/></linearGradient></defs><path d="M 2.0 26.0 L 2.0 4.0 L 19.0 8.0 L 36.0 19.8 L 53.0 24.0 L 70.0 22.0 L 70.0 26.0 Z" fill="url(#spgvzw6x)"/><polyline points="2.0,4.0 19.0,8.0 36.0,19.8 53.0,24.0 70.0,22.0" fill="none" stroke="#1565C0" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="70.0" cy="22.0" r="2" fill="#1565C0"/></svg></div><div style="flex:1;min-width:0"><div class="label">이더리움</div>
+                    <div class="value">$1,542</div>
+                    <div class="change up">+4.52%</div></div></div>
+        </div>
+        <p class="pulse-note">추세선: 1년 전·3개월 전·1개월 전·1주 전·현재 5개 시점 비교(시간 간격 비례 아님). 추세선 색은 1년 전 대비, 숫자는 전일 대비입니다.</p>
+        <h3 class="more-title">이번 주 주요 일정</h3>
+        <table class="calendar-table">
+            <thead><tr><th>날짜</th><th>국가</th><th>이벤트</th><th>중요도</th></tr></thead>
+            <tbody>
+            <tr>
+                <td>12/23</td>
+                <td>US</td>
+                <td>Gross Domestic Product · 22:30 KST</td>
+                <td class="stars">★★★★☆</td>
+            </tr>
+            <tr>
+                <td>12/23</td>
+                <td>US</td>
+                <td>Housing Starts · 22:30 KST</td>
+                <td class="stars">★★★☆☆</td>
+            </tr>
+            <tr>
+                <td>12/25</td>
+                <td>한국</td>
+                <td>성탄절 — 국내 증시 휴장</td>
+                <td class="stars">★★★☆☆</td>
+            </tr>
+            <tr>
+                <td>12/25</td>
+                <td>미국</td>
+                <td>성탄절 — 미국 증시 휴장</td>
+                <td class="stars">★★★☆☆</td>
+            </tr>
+            <tr>
+                <td>12/30</td>
+                <td>한국</td>
+                <td>산업활동동향 발표 — 2026년 11월 · 08:00 KST</td>
+                <td class="stars">★★★☆☆</td>
+            </tr>
+            </tbody>
+        </table>
+        </div>
+    </details>
+
+    <section class="section" data-section="sources">
+        <h2 class="section-title">참고한 뉴스</h2>
+        <p class="source-note">리포트 작성 때 입력으로 제공된 뉴스 중 일부입니다. 본문 각 문장과 1:1로 연결된 인용 목록은 아닙니다.</p>
+        <ul class="source-list">
+            <li><a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxNTEd4LU9jVktkVUZVcDZ2alkydDZDZTlzZHlLcEhqSS1RZGQ5b2J4bVY3ZmJfWDFYclNOWEIyZG9VcFhiUXNRTHpvSGF0bC0tV0lNU3BpSGUxUktSR0V5dEJXc24zR3VlaDFPWTFnWGVhNUtEemF6V1U0S1A4NmRVV1ctTW1OOUUwVzUwcllGRkdHUVlzajJsckNzVUlfeW1ibWdrWjZUdE82akhfbGJuRmtGaGE2cm5Xcm9HYlNZLUF3OE1FMEEw?oc=5" target="_blank" rel="noopener noreferrer">AI Chip Export Control Bills Sink Semiconductors. Here's What Investors Should Do Next. - The Motley Fool</a> <span class="source-meta">· Google News 반도체정책</span></li>
+            <li><a href="https://news.google.com/rss/articles/CBMirwFBVV95cUxQRERMY0ZFY1I0SEJIcVhnT0h4cXRzY2h5WEo2dk5sQWNWNWpHdG1FZzNMNjREVnRWRFNWejJZU3M4b3hqeTBVOEZKN3hPWXJmcFcxT05Rd01GM2VNTnUtYjlKMVd0Nk1UV1NmQ3dvY2dxZ0hZVXF4VzhDeUVJRGFoZmpjZ21DRTVJYjdEVVdJOHc5cG5DTTM4UV9samUyczlEQU9KRHRRZk8zcmFKSmlj?oc=5" target="_blank" rel="noopener noreferrer">Congress passes bill that tightens chip export controls - Manufacturing Dive</a> <span class="source-meta">· Google News 반도체정책</span></li>
+            <li><a href="https://www.yna.co.kr/view/AKR20261223010900009" target="_blank" rel="noopener noreferrer">美 수출통제 불똥, AI 데이터센터 관련주 강타</a> <span class="source-meta">· 연합뉴스 마켓</span></li>
+            <li><a href="https://www.yna.co.kr/view/AKR20261223009800072" target="_blank" rel="noopener noreferrer">뉴욕증시, 나흘 랠리 마감…美반도체 수출규제에 나스닥 1.1%↓</a> <span class="source-meta">· 연합뉴스 마켓</span></li>
+            <li><a href="https://news.google.com/rss/articles/CBMid0FVX3lxTE05TTNZMEhxUm44N0dSWHZDd2dpb1FlSmpnMUhwb3VESHdDNGpzTTFOdWxna3dOaWJSdWNpSWRyYUtEV29NNWtYUFNoZGZtN3B3OFZmbFRZS2dMVWVDbUI0dkh4TEVYV1p6OWVBS0dVSkxKdnF2OWVz0gF8QVVfeXFMTWNIZGk3NnU4blRySTdmMzBTUTJ5VzNNNlZEbVUybmtUMzJ0SHJ6cHJmWndBWGxGN21sS1VVTGVyZEdMTFJWcmZCU2IzODk3Zkx6Q0V4N2I3T25ZazVsYzBzamxJZF9xQkRsbzhrQmw5d0E5cGxVU0FjSXVaSw?oc=5" target="_blank" rel="noopener noreferrer">Nasdaq drops 1% to end four-day rally as chips sell off on export restrictions measure - CNBC</a> <span class="source-meta">· Google News US</span></li>
+            <li><a href="https://www.yna.co.kr/view/AKR20261223008800072" target="_blank" rel="noopener noreferrer">국제유가, 중동 무력충돌 격화에 3%대↑…브렌트유 5일연속 상승</a> <span class="source-meta">· 연합뉴스 경제</span></li>
+        </ul>
+    </section>
+
+    <section class="data-basis" data-section="data-basis">
+        <p class="source-note"><strong>데이터 기준</strong> 2026년 12월 23일 06:46(한국시간)에 수집했습니다. 주가지수는 수집 시점의 가장 최근 시세(개장 전이면 직전 종가), 환율·원자재·가상자산은 수집 시점 가격이며, 등락은 전일 대비입니다.</p>
+    </section>
+
+    <footer class="report-footer" data-section="footer">
+        <div class="closing">수출규제의 실제 집행 범위와 국내 반도체 공급망 영향은 아직 확인 중입니다. 오늘 밤 미국 GDP 결과와 함께 내일 개장 전 다시 점검하십시오.</div>
+        <div class="copyright">© iM뱅크 | Powered by iM AI Analyst | 데이터 출처: Yahoo Finance, FRED, ECOS, KRX, Google News</div>
+        <div class="legal-notice">
+            <div class="legal-title">투자 유의사항 및 법적 고지</div>
+            <ul class="legal-list">
+            <li>본 자료는 정보제공을 목적으로 작성되었으며, 「자본시장과 금융투자업에 관한 법률」에 따른 투자권유·투자자문 또는 특정 금융투자상품의 매매를 유인하기 위한 자료가 아닙니다.</li>
+            <li>본 자료는 「금융소비자 보호에 관한 법률」상 금융상품의 계약체결을 권유할 목적으로 제공되지 않으며, 개별 고객의 투자성향·투자목적·재산상황을 반영한 적합성·적정성 판단이나 설명의무 이행을 대체하지 않습니다.</li>
+            <li>본 자료는 AI가 자동 생성한 것으로 오류나 누락이 있을 수 있습니다. 신뢰할 수 있다고 판단되는 자료와 정보에 근거했으나 그 정확성·완전성을 보장하지 않으며, 내용은 사전 통지 없이 변경될 수 있습니다.</li>
+            <li>금융투자상품은 원금 손실이 발생할 수 있고 그 손실은 투자자 본인에게 귀속되며, 예금자보호법에 따른 보호를 받지 않습니다.</li>
+            <li>과거의 수익률이나 성과는 미래의 수익을 보장하지 않습니다.</li>
+            <li>투자 전 (간이)투자설명서와 상품설명서를 반드시 확인하시고, 상품별 보수·수수료·세금 등 비용을 함께 검토하시기 바랍니다.</li>
+            <li>최종 투자 판단과 그 결과에 대한 책임은 투자자 본인에게 있으며, 본 자료를 이용하여 발생한 결과에 대해 법적 책임을 지지 않습니다.</li>
+            </ul>
+        </div>
+    </footer>
+</div>
+</div>
+</body>
+</html>
