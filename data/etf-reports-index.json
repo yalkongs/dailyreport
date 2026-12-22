@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-23",
+      "type": "morning",
+      "headline": "국내 반도체 ETF 미 규제 충격 고스란히",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-23",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-22T21:45:19.303Z"
+    },
+    {
       "date": "2026-12-22",
       "type": "morning",
       "headline": "코스피 반등 주역은 자동차, 오늘 복병은 미 반도체 규제",
