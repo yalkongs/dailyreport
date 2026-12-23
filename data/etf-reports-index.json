@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-24",
+      "type": "morning",
+      "headline": "원전주 강세, 오늘은 미 반도체 훈풍까지 더해진다",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-24",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-23T21:43:01.798Z"
+    },
+    {
       "date": "2026-12-23",
       "type": "morning",
       "headline": "국내 반도체 ETF 미 규제 충격 고스란히",
