@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-24",
+      "narrativeAngle": "structural_lens",
+      "headline": "다우 50,000 돌파에 미 증시 반등…코스피는 코스닥과 엇갈려",
+      "bigStoryTopic": "간밤 나스닥 <strong>+1.14%</strong>, 다우 사상 처음 50,000선 안",
+      "walletTopics": [
+        "AI 수요 모멘텀과 수출규제 — 반도체주의 양면",
+        "한은 금리 경로와 오늘 소비자동향조사",
+        "원·달러 1,337원 — 수입 원가의 구조적 위치"
+      ],
+      "metaphors": [],
+      "lookingAhead": "한국은행 12월 소비자동향조사 발표"
+    },
+    {
       "date": "2026-12-23",
       "narrativeAngle": "generation_wallet",
       "headline": "코스피 116포인트 하락, 반도체주 직격탄",
@@ -410,19 +423,6 @@
         "AI 체인"
       ],
       "lookingAhead": "KOSPI200 선물·옵션 11월 월물 만기일"
-    },
-    {
-      "date": "2026-11-11",
-      "narrativeAngle": "historical_deja_vu",
-      "headline": "코스피 4.4% 반등, 뉴욕은 CPI 충격에 하락",
-      "bigStoryTopic": "전 거래일 코스피 <strong>5,239</strong>로 마감. 간밤 미 10년물 금리",
-      "walletTopics": [
-        "고용동향이 긴축 경로를 다시 가늠합니다",
-        "미 CPI 충격이 반도체 수급에 겹쳤을 때",
-        "유가 하락이 물가 경로의 완충재가 되려면"
-      ],
-      "metaphors": [],
-      "lookingAhead": "10월 고용동향 발표 (국가데이터처)"
     }
   ]
 }
