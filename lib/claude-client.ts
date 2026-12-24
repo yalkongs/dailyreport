@@ -263,6 +263,7 @@ function buildContextBlock(context: ContextData | null, ctx?: AntiRepetitionCont
   if (context.krReleaseResults && context.krReleaseResults.length > 0) {
     block += `\n### 한국 지표 — 이미 발표된 결과(확인됨)\n`;
     for (const line of context.krReleaseResults) block += `- ${line}\n`;
+    block += `**이 결과를 본문이나 watchPoints에서 한 문장으로 전하십시오**(지난 리포트가 발표를 예고한 지표입니다).\n`;
     block += `위 지표는 이미 나온 발표입니다. 일정 줄에 예정·추정으로 적혀 있어도 "발표합니다·발표 예정"으로 쓰지 말고 watchPoints에 예정 일정으로 올리지 마십시오. 결과는 위 수치만 쓰고, 여기에 없는 세부 항목(기대인플레이션 등)은 추정하지 마십시오.\n`;
   }
 

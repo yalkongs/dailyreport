@@ -335,7 +335,7 @@ export function buildUsEventsBlock(events: import('../types').EconomicEvent[] | 
   const isReleased = (e: import('../types').EconomicEvent) => e.released === true && (e.kstDate ?? e.date) <= date
   const line = (e: import('../types').EconomicEvent) => `- ${formatEconomicEventLine(e, date)}${isReleased(e) && e.actual ? ` — 실제: ${e.actual}` : ''}`
   const releasedRule = upcoming.some(isReleased)
-    ? `- "이미 발표됨"이 붙은 줄은 예정 일정이 아닙니다. "발표 예정·오늘 밤 발표"로 쓰지 말고 확인할 일정으로 올리지 마십시오. 결과 수치는 그 줄의 '실제:' 값이나 뉴스 입력에 있을 때만 쓰고, 없으면 결과를 추정하지 마십시오.\n`
+    ? `- "이미 발표됨"이 붙은 줄은 예정 일정이 아닙니다. "발표 예정·오늘 밤 발표"로 쓰지 말고 확인할 일정으로 올리지 마십시오. 결과 수치는 그 줄의 '실제:' 값이나 뉴스 입력에 있을 때만 쓰고, 없으면 결과를 추정하지 마십시오. '실제:' 값이 있는 지표는 금리·환율·채권형 ETF 맥락에서 결과를 한 문장으로 전하십시오(지난 리포트가 발표를 예고한 지표입니다).\n`
     : ''
   return `[미국 주요 지표 일정 — 한국시간]
 ${upcoming.map(line).join('\n')}
