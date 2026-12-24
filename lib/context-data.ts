@@ -4,7 +4,7 @@
  */
 
 import { collectNews } from "./news-collector";
-import { collectEconomicCalendar } from "./economic-calendar";
+import { collectEconomicCalendar, reportDateOverride } from "./economic-calendar";
 import { collectFredData } from "./fred-data";
 import { collectEcosData } from "./ecos-data";
 import { collectInvestorFlow } from "./krx-investor-flow";
@@ -20,6 +20,9 @@ async function collectKrReleaseResults(): Promise<string[]> {
   const apiKey = process.env.ECOS_API_KEY;
   if (!apiKey) return [];
   const todayKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  // 지난 날짜 재생성에서는 조회하지 않는다 — 지금 ECOS에 있는 값은 그날 아침에는 없던 값일 수 있다.
+  const override = reportDateOverride();
+  if (override && override !== todayKst) return [];
   try {
     return await collectKrCcsiResult(getUpcomingKrMacroEvents(todayKst, 7), apiKey, fetchWithTimeout, (m) => console.log(m));
   } catch (err) {

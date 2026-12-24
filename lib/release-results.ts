@@ -138,6 +138,19 @@ export function expectedReferenceMonth(releaseDateEt: string): string {
   return m === 1 ? `${y - 1}-12-01` : `${y}-${String(m - 1).padStart(2, "0")}-01`;
 }
 
+/**
+ * 그 발표가 다룰 대상 기간의 시작일. 월간은 발표 달의 전달, 분기는 발표일이 속한 분기의 직전 분기.
+ * 발표치를 붙일 때 최신 관측이 이 기간 이상이어야 한다 — FRED 발표일 목록에 날짜가 있어도 대표 계열이 그 발표에서
+ * 갱신됐다는 뜻은 아니다(릴리스 27은 2026-01-27에도 날짜가 있지만 주택착공은 그날 나오지 않았다 — Codex 지적).
+ * 밀린 발표(대상 기간이 더 이전)는 이 기준에 못 미쳐 발표치를 싣지 않는다(틀린 값을 '확인'으로 내느니 비운다).
+ */
+export function expectedReferencePeriod(releaseDateEt: string, cadence: "monthly" | "quarterly"): string {
+  if (cadence === "monthly") return expectedReferenceMonth(releaseDateEt);
+  const y = Number(releaseDateEt.slice(0, 4));
+  const q = Math.floor((Number(releaseDateEt.slice(5, 7)) - 1) / 3); // 0~3: 발표일이 속한 분기
+  return q === 0 ? `${y - 1}-10-01` : `${y}-${String((q - 1) * 3 + 1).padStart(2, "0")}-01`;
+}
+
 interface FredObservations {
   observations?: Array<{ date: string; value: string }>;
 }
@@ -198,6 +211,13 @@ export async function verifyReleaseSchedule(
           }
           const primary = await latestObservation(fetcher, apiKey, spec.primary, "lin");
           if (!primary) return e;
+          const expected = expectedReferencePeriod(e.date, spec.cadence);
+          if (primary.date < expected) {
+            const msg = `${e.event}: ${e.date} 발표인데 최신 관측이 ${primary.date.slice(0, 7)}(기대 ${expected.slice(0, 7)} 이상) — 이 발표의 값인지 확인할 수 없어 발표치를 싣지 않음`;
+            mismatches.push(msg);
+            log(`  ⚠️ 일정-결과 대조: ${msg}`);
+            return e;
+          }
           const settled = await Promise.allSettled(spec.parts.map((p) => latestObservation(fetcher, apiKey, p.series, p.units)));
           const values: Values = {};
           settled.forEach((r, i) => {
@@ -209,6 +229,8 @@ export async function verifyReleaseSchedule(
           log(`  ✅ 일정-결과 대조: ${e.event} ${e.date} 발표 확인 → ${text}`);
           return { ...e, actual: `${text} (FRED 확인)` };
         }
+        // 대상 월 값이 이미 나와 있는 '예정' 일정은 정기 발표가 아니다 — 섞여 온 날짜이거나 연례 수정(G.17 2026-11-24,
+        // 소매판매 9/28)이다. 리포트의 일정은 새 대상 월이 나오는 정기 발표만 싣는다(연례 수정은 일정에 올리지 않는다).
         if (spec.cadence === "monthly") {
           const primary = await latestObservation(fetcher, apiKey, spec.primary, "lin");
           if (primary && primary.date >= expectedReferenceMonth(e.date)) {
@@ -269,13 +291,16 @@ export async function collectKrCcsiResult(
   for (const ym of refs) {
     const url = `https://ecos.bok.or.kr/api/StatisticSearch/${apiKey}/json/kr/1/10/511Y002/M/${shiftYm(ym, -2)}/${ym}/FME/99988`;
     const data = await fetcher<EcosRows>(url, { timeoutMs: 10000 });
-    const rows = (data.StatisticSearch?.row ?? []).filter((r) => /^\d{6}$/.test(r.TIME) && Number.isFinite(Number(r.DATA_VALUE)));
+    const all = data.StatisticSearch?.row ?? [];
+    // 행마다 본다 — 값이 비었거나(빈 문자열은 0으로 읽힌다) 항목 이름이 다른 행은 버린다(Codex 지적).
+    const rows = all.filter(
+      (r) => /^\d{6}$/.test(r.TIME) && typeof r.DATA_VALUE === "string" && r.DATA_VALUE.trim() !== "" && Number.isFinite(Number(r.DATA_VALUE)) && Number(r.DATA_VALUE) > 0
+        && /소비자심리/.test(`${r.ITEM_NAME1 ?? ""} ${r.ITEM_NAME2 ?? ""}`),
+    );
     if (rows.length === 0) {
-      log(`  ℹ️ 소비자심리지수: ECOS 응답에 값 없음(${ym})`);
-      continue;
-    }
-    if (!rows.some((r) => /소비자심리/.test(`${r.ITEM_NAME1 ?? ""} ${r.ITEM_NAME2 ?? ""}`))) {
-      log(`  ⚠️ 소비자심리지수: ECOS 항목 이름이 예상과 다름(${rows[0].ITEM_NAME1 ?? "-"} / ${rows[0].ITEM_NAME2 ?? "-"}) — 쓰지 않음`);
+      log(all.length > 0
+        ? `  ⚠️ 소비자심리지수: ECOS 항목 이름·값이 예상과 다름(${all[0].ITEM_NAME1 ?? "-"} / ${all[0].ITEM_NAME2 ?? "-"}) — 쓰지 않음`
+        : `  ℹ️ 소비자심리지수: ECOS 응답에 값 없음(${ym})`);
       continue;
     }
     const byTime = new Map(rows.map((r) => [r.TIME, Number(r.DATA_VALUE)]));

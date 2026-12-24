@@ -191,8 +191,14 @@ export async function collectEconomicCalendar(fetcher: Fetcher = fetchWithTimeou
 
   // 한국시간 기준 [직전 한국 거래일, 오늘+7일]. 직전 거래일부터 보는 이유: 지난 리포트 뒤에 나온 발표(전날 밤 미국 지표,
   // 월요일·연휴 뒤에는 그 사이 전부)를 '이미 발표됨'으로 알려 주기 위해서다 — 오늘부터만 보면 간밤 발표가 입력에서 사라진다.
-  const now = new Date();
-  const todayKst = new Date(now.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  const wallNow = new Date();
+  const wallToday = new Date(wallNow.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  // 지난 날짜 재생성(dry-run의 TEST_DATE·ETF_REPORT_DATE): 그날 아침 06:40을 기준 시각으로 삼고 실제 데이터 대조는 하지 않는다 —
+  // 지금 FRED에 있는 값은 그날 아침에는 없던 값이다(Codex 지적: 12-22 재생성에 12/23 GDP 결과가 섞였다).
+  const backfillDate = reportDateOverride();
+  const backfill = !!backfillDate && backfillDate !== wallToday;
+  const todayKst = backfill ? backfillDate! : wallToday;
+  const now = backfill ? new Date(`${todayKst}T06:40:00+09:00`) : wallNow;
   const fromKst = getPrevTradingDay(todayKst, "kr");
   const toKst = addDaysIso(todayKst, 7);
   // FRED 조회는 fromKst가 속한 달의 전달 1일부터(넉넉히) — 창 앞쪽 발표가 페이지에서 잘리지 않게.
@@ -214,6 +220,7 @@ export async function collectEconomicCalendar(fetcher: Fetcher = fetchWithTimeou
   const events = buildReleaseEvents(cleanReleaseDates(IMPORTANT_RELEASES, datesById, (m) => console.log(m)), fromKst, toKst, now);
   const released = events.filter((e) => e.released);
   if (released.length > 0) console.log(`  📅 지난 리포트 뒤 이미 나온 발표: ${released.map((e) => `${e.event}(${e.kstDate} ${e.time})`).join(", ")}`);
+  if (backfill) return events;
   // 일정을 실제 데이터와 대조한다 — 나온 발표에는 발표치를 채우고, 대상 월 값이 이미 있는 '예정' 일정은 뺀다.
   try {
     return (await verifyReleaseSchedule(events, apiKey, fetcher, (m) => console.log(m))).events;
@@ -221,6 +228,12 @@ export async function collectEconomicCalendar(fetcher: Fetcher = fetchWithTimeou
     console.log(`  ⚠️ 일정-결과 대조 실패(${(err as Error).message}) — 대조 없이 진행`);
     return events;
   }
+}
+
+/** dry-run에서 지정한 리포트 날짜(마켓 TEST_DATE · ETF ETF_REPORT_DATE). 운영 실행은 항상 없음. */
+export function reportDateOverride(): string | null {
+  const d = (process.env.TEST_DATE || process.env.ETF_REPORT_DATE || "").trim();
+  return /^\d{4}-\d{2}-\d{2}$/.test(d) ? d : null;
 }
 
 function addDaysIso(date: string, n: number): string {

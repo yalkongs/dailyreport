@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { verifyReleaseSchedule, collectKrCcsiResult, signedPct, periodLabel, expectedReferenceMonth, type Fetcher } from "./release-results";
+import { verifyReleaseSchedule, collectKrCcsiResult, signedPct, periodLabel, expectedReferenceMonth, expectedReferencePeriod, type Fetcher } from "./release-results";
 import type { EconomicEvent } from "./types";
 
 // FRED 응답 모양은 API 문서(fred/series/observations, fred/release/dates)의 예시를 따른다.
@@ -114,4 +114,58 @@ test("12-21: 12월 값이 아직 없으면 결과 없음(아직 발표 전) · �
   const spy = (async () => { called++; return {}; }) as Fetcher;
   assert.deepEqual(await collectKrCcsiResult([SCHEDULE[1]], "k", spy), []);
   assert.equal(called, 0);
+});
+
+// ── Codex 2차 지적 ──
+test("FRED 발표일 목록에 날짜가 있어도 대표 계열이 기대 대상 기간에 못 미치면 발표치를 싣지 않는다 — 1/27 주택착공(10월 값)", async () => {
+  const { fetcher } = fredFetcher({ withData: { 27: ["2026-01-27"] }, obs: { "HOUST:lin": { date: "2025-10-01", value: "1246" } } });
+  const out = await verifyReleaseSchedule([ev(27, "Housing Starts", "2026-01-27", true)], "k", fetcher);
+  assert.equal(out.events[0].actual, undefined);
+  assert.match(out.mismatches[0], /확인할 수 없어 발표치를 싣지 않음/);
+});
+
+test("분기 지표의 기대 대상 기간 — 12월 발표는 3분기, 1월 발표는 전년 4분기", async () => {
+  assert.equal(expectedReferencePeriod("2026-12-23", "quarterly"), "2026-07-01");
+  assert.equal(expectedReferencePeriod("2027-01-28", "quarterly"), "2026-10-01");
+  assert.equal(expectedReferencePeriod("2026-04-30", "quarterly"), "2026-01-01");
+  const { fetcher } = fredFetcher({ withData: { 53: ["2027-01-28"] }, obs: { "A191RL1Q225SBEA:lin": { date: "2026-07-01", value: "4.3" } } });
+  const out = await verifyReleaseSchedule([ev(53, "Gross Domestic Product", "2027-01-28", true)], "k", fetcher);
+  assert.equal(out.events[0].actual, undefined); // 4분기 속보치 날인데 3분기 값뿐 — 싣지 않는다
+});
+
+test("ECOS: 값이 빈 행·이름이 다른 행은 행마다 버린다", async () => {
+  const mixed = (async () => ({ StatisticSearch: { row: [
+    { TIME: "202611", DATA_VALUE: "103.1", ITEM_NAME1: "소비자심리지수", ITEM_NAME2: "전체" },
+    { TIME: "202612", DATA_VALUE: "", ITEM_NAME1: "소비자심리지수", ITEM_NAME2: "전체" },
+  ] } })) as Fetcher;
+  assert.deepEqual(await collectKrCcsiResult(SCHEDULE, "k", mixed), []);
+  const wrongName = (async () => ({ StatisticSearch: { row: [
+    { TIME: "202611", DATA_VALUE: "103.1", ITEM_NAME1: "소비자심리지수", ITEM_NAME2: "전체" },
+    { TIME: "202612", DATA_VALUE: "95.0", ITEM_NAME1: "현재생활형편CSI", ITEM_NAME2: "전체" },
+  ] } })) as Fetcher;
+  assert.deepEqual(await collectKrCcsiResult(SCHEDULE, "k", wrongName), []);
+});
+
+test("지난 날짜 재생성(TEST_DATE)은 그날 06:40 기준 — 실제 데이터 대조 없이, 그날 밤 발표는 예정으로 남는다", async () => {
+  const { collectEconomicCalendar } = await import("./economic-calendar");
+  const saved = { key: process.env.FRED_API_KEY, test: process.env.TEST_DATE, etf: process.env.ETF_REPORT_DATE };
+  process.env.FRED_API_KEY = "k";
+  process.env.TEST_DATE = "2026-12-23";
+  delete process.env.ETF_REPORT_DATE;
+  const urls: string[] = [];
+  const fetcher = (async (url: string) => {
+    urls.push(url);
+    const id = Number(new URL(url).searchParams.get("release_id"));
+    return { release_dates: id === 53 || id === 54 ? [{ date: "2026-12-23" }] : [] };
+  }) as Fetcher;
+  try {
+    const events = await collectEconomicCalendar(fetcher);
+    assert.equal(events.length, 2);
+    assert.ok(events.every((e) => !e.released && !e.actual));
+    assert.equal(urls.some((u) => u.includes("series/observations") || u.includes("include_release_dates_with_no_data=false")), false);
+  } finally {
+    for (const [k, v] of [["FRED_API_KEY", saved.key], ["TEST_DATE", saved.test], ["ETF_REPORT_DATE", saved.etf]] as const) {
+      if (v === undefined) delete process.env[k]; else process.env[k] = v;
+    }
+  }
 });
