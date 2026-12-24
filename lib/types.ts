@@ -144,6 +144,8 @@ export interface EconomicEvent {
   actual?: string;
   forecast?: string;
   previous?: string;
+  /** 수집 시각에 이미 나온 발표(한국시간 발표 시각 ≤ 수집 시각). 예정 일정이 아니다. */
+  released?: boolean;
 }
 
 export interface FredIndicator {

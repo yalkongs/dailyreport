@@ -194,7 +194,7 @@ async function main() {
     else console.warn("  ⚠️ 잘못된 형식의 이벤트 skip:", JSON.stringify(raw).slice(0, 120));
   }
   // CPI·고용·산업활동은 검색 결과 대신 국가데이터처 공식 보도계획 날짜를 쓴다.
-  const events = applyOfficialSchedules(validated, start, end);
+  const events = applyOfficialSchedules(validated, start, end, (m) => console.warn(m));
 
   const cache: KrMacroCalendarCache = {
     generatedAt: new Date().toISOString(),

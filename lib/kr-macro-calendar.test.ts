@@ -181,3 +181,37 @@ test("추정 일정·시각 없는 일정은 '이미 발표됨'으로 판정하�
   assert.equal(isReleasedBefore(est, now), false);
   assert.match(formatKrMacroEventLine(est, "2026-12-15", now), /\[발표일 추정 — 확정 아님\]/);
 });
+
+// ── 2026-12-24: 같은 지표가 캐시에 두 날짜로 들어온 경우 ──
+test("같은 지표·같은 대상 월이 두 날짜면 둘 다 추정으로 내린다 — 12월 소비자동향조사 12/21·12/24", async () => {
+  const { demoteConflictingDuplicates, isEstimatedKrMacroEvent, formatKrMacroEventLine, krSeriesKey } = await import("./kr-macro-calendar");
+  // data/kr-macro-calendar.json (2026-12-20 갱신)의 실제 두 항목
+  const a = { date: "2026-12-21", category: "other" as const, name: "한국은행 2026년 12월 소비자동향조사 결과 발표", importance: 2 as const, confirmed: true, time: "06:00" };
+  const b = { date: "2026-12-24", category: "other" as const, name: "한국은행 2026년 12월 소비자동향조사 결과 (ECOS 공표)", importance: 2 as const, confirmed: true, time: "06:00" };
+  const ppi = { date: "2026-12-22", category: "other" as const, name: "한국은행 2026년 11월 생산자물가지수(PPI) 발표", importance: 2 as const, confirmed: true, time: "06:00" };
+  assert.equal(krSeriesKey(a.name), krSeriesKey(b.name));
+  assert.notEqual(krSeriesKey(a.name), krSeriesKey(ppi.name));
+  const logs: string[] = [];
+  const out = demoteConflictingDuplicates([a, ppi, b], (m) => logs.push(m));
+  assert.equal(isEstimatedKrMacroEvent(out[0]), true);
+  assert.equal(isEstimatedKrMacroEvent(out[2]), true);
+  assert.equal(isEstimatedKrMacroEvent(out[1]), false); // 다른 지표는 그대로
+  assert.equal(logs.length, 1);
+  assert.match(logs[0], /12\/21·12\/24/);
+  // 틀린 날(12-21)에 '(오늘)'로 올라가지 않는다
+  const line = formatKrMacroEventLine(out[0], "2026-12-21");
+  assert.doesNotMatch(line, /\(오늘\)/);
+  assert.match(line, /발표일 추정 — 확정 아님/);
+});
+
+test("같은 날짜에 두 번 들어온 같은 지표, 대상 월이 다른 같은 지표는 중복 충돌이 아니다", async () => {
+  const { demoteConflictingDuplicates } = await import("./kr-macro-calendar");
+  const base = { category: "other" as const, importance: 2 as const, confirmed: true };
+  const same = [
+    { ...base, date: "2026-12-24", name: "한국은행 2026년 12월 소비자동향조사 결과 발표" },
+    { ...base, date: "2026-12-24", name: "한국은행 2026년 12월 소비자동향조사 결과 (ECOS 공표)" },
+    { ...base, date: "2026-11-24", name: "한국은행 2026년 11월 소비자동향조사 결과 발표" },
+    { ...base, date: "2027-01-14", name: "KOSPI200 선물·옵션 월물 만기일" },
+  ];
+  assert.ok(demoteConflictingDuplicates(same).every((e) => e.confirmed === true));
+});

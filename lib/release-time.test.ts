@@ -154,3 +154,92 @@ test("ETF·Market 프롬프트: 미국 일정에 '오늘 밤 → 다음 거래�
   // ETF todayChecks.time: HH:MM 형식의 예외(장 마감 후 미국 지표)를 명시
   assert.match(etf, /단 한국 장 마감 후에 발표되는 미국 지표는 time에 그 줄의 발표 시점과 국내 반영일을 씁니다/);
 });
+
+// ── 2026-12-24: 발표 일정 오류(주택착공 날짜·PCE 누락·간밤 발표 누락) ──
+// FRED 릴리스 일정(fred.stlouisfed.org/releases/calendar?rid=N&y=2026)에서 옮긴 실제 날짜.
+const FRED_2026: Record<number, string[]> = {
+  53: ["2026-10-29", "2026-11-25", "2026-12-23"],
+  54: ["2026-10-29", "2026-11-25", "2026-12-23"],
+  13: ["2026-10-16", "2026-11-17", "2026-11-24", "2026-12-16"],
+  27: ["2026-10-20", "2026-10-27", "2026-11-18", "2026-11-25", "2026-12-17", "2026-12-23"],
+  97: ["2026-10-27", "2026-11-25", "2026-12-23"],
+};
+
+test("주택착공 일정에서 신규주택판매 발표일(릴리스 97)을 뺀다 — 12/23은 주택착공 발표일이 아니다", async () => {
+  const { cleanReleaseDates, IMPORTANT_RELEASES } = await import("./economic-calendar");
+  const cleaned = cleanReleaseDates(IMPORTANT_RELEASES, new Map(Object.entries(FRED_2026).map(([k, v]) => [Number(k), v])));
+  const housing = cleaned.find((c) => c.release.id === 27)!;
+  assert.deepEqual(housing.dates, ["2026-10-20", "2026-11-18", "2026-12-17"]); // Census 일정표와 같다
+});
+
+test("릴리스 97 조회가 실패하면 주택착공 일정을 싣지 않는다(틀린 날짜를 내느니 비운다)", async () => {
+  const { cleanReleaseDates, IMPORTANT_RELEASES } = await import("./economic-calendar");
+  const logs: string[] = [];
+  const cleaned = cleanReleaseDates(IMPORTANT_RELEASES, new Map([[27, FRED_2026[27]], [53, FRED_2026[53]]]), (m) => logs.push(m));
+  assert.equal(cleaned.some((c) => c.release.id === 27), false);
+  assert.equal(cleaned.some((c) => c.release.id === 53), true);
+  assert.match(logs.join("\n"), /Housing Starts.*싣지 않음/);
+});
+
+test("같은 달 두 번째 날짜는 정기 발표가 아니다 — G.17 11/24 제외(연준 일정표는 11/17)", async () => {
+  const { cleanReleaseDates, IMPORTANT_RELEASES, keepFirstDatePerMonth } = await import("./economic-calendar");
+  const cleaned = cleanReleaseDates(IMPORTANT_RELEASES, new Map([[13, FRED_2026[13]]]));
+  assert.deepEqual(cleaned.find((c) => c.release.id === 13)!.dates, ["2026-10-16", "2026-11-17", "2026-12-16"]);
+  assert.deepEqual(keepFirstDatePerMonth(["2026-12-23", "2026-12-17"]), { kept: ["2026-12-17"], dropped: ["2026-12-23"] });
+});
+
+test("PCE 물가(릴리스 54)가 주요 지표 목록에 있다", async () => {
+  const { IMPORTANT_RELEASES } = await import("./economic-calendar");
+  const pce = IMPORTANT_RELEASES.find((r) => r.id === 54)!;
+  assert.match(pce.name, /PCE/);
+  assert.equal(pce.timeEt, "08:30");
+});
+
+test("12-24 06:40 수집: 전날 밤 나온 GDP·PCE가 '이미 발표됨'으로 남고 주택착공은 없다", async () => {
+  const { cleanReleaseDates, buildReleaseEvents, formatEconomicEventLine, IMPORTANT_RELEASES } = await import("./economic-calendar");
+  const cleaned = cleanReleaseDates(IMPORTANT_RELEASES, new Map(Object.entries(FRED_2026).map(([k, v]) => [Number(k), v])));
+  const now = new Date("2026-12-24T06:40:00+09:00");
+  // 창: 직전 한국 거래일(12-23) ~ 오늘+7일
+  const ev = buildReleaseEvents(cleaned, "2026-12-23", "2026-12-31", now);
+  assert.deepEqual(ev.map((e) => e.event).sort(), ["Gross Domestic Product", "PCE Price Index (Personal Income and Outlays)"]);
+  assert.ok(ev.every((e) => e.released === true && e.kstDate === "2026-12-23" && e.time === "22:30"));
+  assert.equal(
+    formatEconomicEventLine(ev[0], "2026-12-24"),
+    `[US] ${ev[0].event} — 12/23 22:30 KST · 어제(12/23 수) 밤 이미 발표됨(예정 아님) → 국내 반영은 오늘`,
+  );
+});
+
+test("12-21~23 수집: 주택착공 12/23 예고가 사라지고 GDP·PCE는 아직 예정이다", async () => {
+  const { cleanReleaseDates, buildReleaseEvents, IMPORTANT_RELEASES } = await import("./economic-calendar");
+  const cleaned = cleanReleaseDates(IMPORTANT_RELEASES, new Map(Object.entries(FRED_2026).map(([k, v]) => [Number(k), v])));
+  for (const [day, from] of [["2026-12-21", "2026-12-18"], ["2026-12-22", "2026-12-21"], ["2026-12-23", "2026-12-22"]]) {
+    const ev = buildReleaseEvents(cleaned, from, "2026-12-30", new Date(`${day}T06:40:00+09:00`));
+    assert.equal(ev.some((e) => e.event === "Housing Starts"), false, day);
+    assert.equal(ev.filter((e) => e.kstDate === "2026-12-23").length, 2, day);
+    assert.equal(ev.some((e) => e.released), false, day);
+  }
+});
+
+test("이미 발표된 일정의 시점 표기 — 주말·휴장을 건넌 반영일", async () => {
+  const { describeEventTiming } = await import("./economic-calendar");
+  // 12-28(월) 리포트에서 본 12/24(목) 밤 발표 → 12/25 휴장·주말을 건너 오늘 반영
+  assert.equal(describeEventTiming("2026-12-24", "22:30", "2026-12-28", true), "12/24(목) 밤 이미 발표됨(예정 아님) → 국내 반영은 오늘");
+  // 새벽 발표(FOMC류)가 생성 전에 끝남
+  assert.equal(describeEventTiming("2026-12-10", "04:00", "2026-12-10", true), "오늘 새벽 이미 발표됨(예정 아님) → 국내 반영은 오늘");
+  // 그제 밤 발표 → 어제 장에 이미 반영
+  assert.equal(describeEventTiming("2026-12-21", "22:30", "2026-12-23", true), "12/21(월) 밤 이미 발표됨(예정 아님) → 12/22(화) 장에 이미 반영");
+});
+
+test("ETF 미국 일정 블록: 이미 발표된 지표를 싣고 예정으로 쓰지 말라는 규칙을 붙인다", async () => {
+  const { buildUsEventsBlock } = await import("./etf/claude-client");
+  const block = buildUsEventsBlock(
+    [{ date: "2026-12-23", kstDate: "2026-12-23", time: "22:30", country: "US", event: "Gross Domestic Product", importance: 4, released: true, actual: "3분기 실질 GDP 전기 대비 연율 +4.3%" }],
+    "2026-12-24",
+  );
+  assert.match(block, /Gross Domestic Product — 12\/23 22:30 KST · 어제\(12\/23 수\) 밤 이미 발표됨/);
+  assert.match(block, /실제: 3분기 실질 GDP 전기 대비 연율 \+4\.3%/);
+  assert.match(block, /예정 일정이 아닙니다/);
+  // 예정 일정만 있을 때는 규칙 줄이 없다(기존 출력 유지)
+  const plain = buildUsEventsBlock([{ date: "2026-12-23", kstDate: "2026-12-23", time: "22:30", country: "US", event: "Gross Domestic Product", importance: 4 }], "2026-12-23");
+  assert.doesNotMatch(plain, /예정 일정이 아닙니다/);
+});

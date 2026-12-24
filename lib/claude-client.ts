@@ -249,6 +249,10 @@ function buildContextBlock(context: ContextData | null, ctx?: AntiRepetitionCont
     block += `\n### 경제 캘린더 (한국시간 기준)\n`;
     // C03: 날짜·한국시간·한국 정규장과의 관계를 함께 준다(날짜 없이 이름만 주던 때 미국 밤 발표를 '오늘 장중'으로 썼다).
     block += `⚠️ 한국 장 마감 후(15:30 이후) 발표되는 지표의 결과로 오늘 국내 장중 흐름을 설명하지 마십시오. 이미 발표된 지표는 실제 발표치가 입력에 있을 때만 수치를 씁니다.\n`;
+    // 2026-12-24: 지난 리포트 뒤에 이미 나온 발표도 싣는다(전에는 오늘 이후 일정만 — 간밤 GDP·PCE가 입력에서 사라졌다).
+    if (context.economicCalendar.some((e) => e.released)) {
+      block += `⚠️ **"이미 발표됨"이 붙은 줄은 예정 일정이 아닙니다.** "발표 예정·발표를 앞두고·오늘 밤 발표"로 쓰지 말고 watchPoints에 예정 일정으로 올리지 마십시오. 결과 수치는 그 줄의 '실제:' 값이나 뉴스 입력에 있을 때만 쓰고, 없으면 "발표됐다"는 사실만 쓰거나 생략하십시오 — 결과를 추정하지 마십시오.\n`;
+    }
     for (const e of context.economicCalendar) {
       const vals = [e.actual && `실제: ${e.actual}`, e.forecast && `예상: ${e.forecast}`, e.previous && `이전: ${e.previous}`].filter(Boolean).join(", ");
       block += `- ${formatEconomicEventLine(e, reportDate)} (중요도: ${e.importance}/5)${vals ? ` — ${vals}` : ""}\n`;

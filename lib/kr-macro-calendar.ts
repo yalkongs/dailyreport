@@ -191,9 +191,44 @@ export function applyBokStatsReleaseTime(events: KrMacroEvent[]): KrMacroEvent[]
   });
 }
 
-/** 공식 일정표(국가데이터처 3대 지표·한은 금통위)와 한은 06:00 통계 시각을 검색 결과에 덮어쓴다. */
-export function applyOfficialSchedules(events: KrMacroEvent[], start: string, end: string): KrMacroEvent[] {
-  return applyBokStatsReleaseTime(applyBokOfficialSchedule(applyKostatOfficialPlan(events, start, end), start, end));
+/**
+ * 같은 지표·같은 대상 월이 서로 다른 날짜에 두 번 들어 있으면 둘 다 추정으로 내린다(2026-12-24).
+ * 12-20 갱신 캐시에 '2026년 12월 소비자동향조사'가 12-21과 12-24 둘 다 confirmed:true로 들어와,
+ * 12-21 리포트가 사흘 뒤 발표될 지표를 "오늘 발표합니다"로 실었다(한은 공표일정은 12-24 06:00).
+ * 어느 쪽이 맞는지 코드는 모른다 — 틀린 날을 '오늘'로 올리느니 둘 다 [발표일 추정]으로 낮춘다.
+ * 대상 월("YYYY년 M월")이 이름에 있는 일정만 본다. 공식 일정표가 덮은 일정(국가데이터처·금통위)은 이미 하나뿐이다.
+ */
+export function krSeriesKey(name: string): string | null {
+  const ref = name.match(/(\d{4})년\s*(\d{1,2})월/);
+  if (!ref) return null;
+  const body = name
+    .replace(/\([^)]*\)/g, "")
+    .replace(/\d{4}년\s*\d{1,2}월(\s*및\s*연간)?/g, "")
+    .replace(/한국은행|한은|통계청|국가데이터처|관세청|결과|발표|공표|잠정치|현황|[—\-·:\s]/g, "");
+  return body ? `${ref[1]}-${String(Number(ref[2])).padStart(2, "0")}:${body}` : null;
+}
+
+export function demoteConflictingDuplicates(events: KrMacroEvent[], log: (msg: string) => void = () => {}): KrMacroEvent[] {
+  const datesByKey = new Map<string, Set<string>>();
+  for (const e of events) {
+    const key = krSeriesKey(e.name);
+    if (!key) continue;
+    if (!datesByKey.has(key)) datesByKey.set(key, new Set());
+    datesByKey.get(key)!.add(e.date);
+  }
+  return events.map((e) => {
+    const key = krSeriesKey(e.name);
+    const dates = key ? [...(datesByKey.get(key) ?? [])].sort() : [];
+    if (dates.length < 2) return e;
+    const list = dates.map((d) => `${Number(d.slice(5, 7))}/${Number(d.slice(8, 10))}`).join("·");
+    if (e.date === dates[0]) log(`  ⚠️ 한국 일정 캐시: '${e.name}'이 두 날짜(${list})로 들어 있음 — 둘 다 추정으로 낮춤`);
+    return { ...e, confirmed: false, description: `같은 지표가 일정 캐시에 두 날짜(${list})로 들어 있어 발표일 미확정.${e.description ? ` ${e.description}` : ""}` };
+  });
+}
+
+/** 공식 일정표(국가데이터처 3대 지표·한은 금통위)와 한은 06:00 통계 시각을 검색 결과에 덮어쓰고, 날짜가 엇갈린 중복 일정을 추정으로 내린다. */
+export function applyOfficialSchedules(events: KrMacroEvent[], start: string, end: string, log?: (msg: string) => void): KrMacroEvent[] {
+  return demoteConflictingDuplicates(applyBokStatsReleaseTime(applyBokOfficialSchedule(applyKostatOfficialPlan(events, start, end), start, end)), log);
 }
 
 /**
