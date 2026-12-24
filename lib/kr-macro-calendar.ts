@@ -323,8 +323,9 @@ export function formatKrMacroEventLine(e: KrMacroEvent, todayDate?: string, now?
   const releasedToday = days === 0 && !!now && isReleasedBefore(e, now);
   const todayMarker =
     days === null ? ""
-    : days < 0 ? " (어제 — 이미 발표됨)"
+    // 추정 일정은 날짜부터 확실하지 않다 — 지난 날짜여도 '이미 발표됨'을 붙이지 않는다(Codex 지적: 12-22에 12/21 중복 일정이 '이미 발표됨'으로 나갔다).
     : estimated ? ""
+    : days < 0 ? " (어제 — 이미 발표됨)"
     : releasedToday ? ` (오늘 ${e.time} — 이미 발표됨)`
     : days === 0 ? " (오늘)" : days === 1 ? " (내일)" : days === 2 ? " (모레)" : "";
   const status = estimated ? " [발표일 추정 — 확정 아님]" : releasedToday ? "" : e.time ? ` ${e.time} KST` : "";

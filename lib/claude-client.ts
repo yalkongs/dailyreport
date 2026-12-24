@@ -250,13 +250,20 @@ function buildContextBlock(context: ContextData | null, ctx?: AntiRepetitionCont
     // C03: 날짜·한국시간·한국 정규장과의 관계를 함께 준다(날짜 없이 이름만 주던 때 미국 밤 발표를 '오늘 장중'으로 썼다).
     block += `⚠️ 한국 장 마감 후(15:30 이후) 발표되는 지표의 결과로 오늘 국내 장중 흐름을 설명하지 마십시오. 이미 발표된 지표는 실제 발표치가 입력에 있을 때만 수치를 씁니다.\n`;
     // 2026-12-24: 지난 리포트 뒤에 이미 나온 발표도 싣는다(전에는 오늘 이후 일정만 — 간밤 GDP·PCE가 입력에서 사라졌다).
-    if (context.economicCalendar.some((e) => e.released)) {
+    if (context.economicCalendar.some((e) => e.released && (!reportDate || (e.kstDate ?? e.date) <= reportDate))) {
       block += `⚠️ **"이미 발표됨"이 붙은 줄은 예정 일정이 아닙니다.** "발표 예정·발표를 앞두고·오늘 밤 발표"로 쓰지 말고 watchPoints에 예정 일정으로 올리지 마십시오. 결과 수치는 그 줄의 '실제:' 값이나 뉴스 입력에 있을 때만 쓰고, 없으면 "발표됐다"는 사실만 쓰거나 생략하십시오 — 결과를 추정하지 마십시오.\n`;
     }
     for (const e of context.economicCalendar) {
       const vals = [e.actual && `실제: ${e.actual}`, e.forecast && `예상: ${e.forecast}`, e.previous && `이전: ${e.previous}`].filter(Boolean).join(", ");
       block += `- ${formatEconomicEventLine(e, reportDate)} (중요도: ${e.importance}/5)${vals ? ` — ${vals}` : ""}\n`;
     }
+  }
+
+  // 2026-12-24: 일정에 있는 한국 지표 가운데 결과가 이미 게시된 것 — 12-24 리포트는 06:00에 나온 소비자심리지수를 "오늘 발표합니다"로 썼다.
+  if (context.krReleaseResults && context.krReleaseResults.length > 0) {
+    block += `\n### 한국 지표 — 이미 발표된 결과(확인됨)\n`;
+    for (const line of context.krReleaseResults) block += `- ${line}\n`;
+    block += `위 지표는 이미 나온 발표입니다. 일정 줄에 예정·추정으로 적혀 있어도 "발표합니다·발표 예정"으로 쓰지 말고 watchPoints에 예정 일정으로 올리지 마십시오. 결과는 위 수치만 쓰고, 여기에 없는 세부 항목(기대인플레이션 등)은 추정하지 마십시오.\n`;
   }
 
   block += renderPolicyRateBlock(context.policyRates);
@@ -759,7 +766,9 @@ function marketScheduledReleases(reportDate: string, context: ContextData | null
   const kr: ScheduledRelease[] = getUpcomingKrMacroEvents(reportDate, 7)
     .filter((e) => !isEstimatedKrMacroEvent(e) && !/^미국/.test(e.name))
     .map((e) => ({ country: "KR", date: e.date, name: e.name }));
-  const us: ScheduledRelease[] = (context?.economicCalendar ?? []).map((e) => ({
+  // 리포트 날짜 전에 이미 나온 미국 발표는 뺀다 — 시점어 검사가 "오늘 국내 증시에 미국 GDP 결과가 반영"(맞는 문장)을
+  // 발표일(어제)과 다르다고 잡는다(Codex 지적). 이 줄들은 프롬프트의 '이미 발표됨' 표시로 다룬다.
+  const us: ScheduledRelease[] = (context?.economicCalendar ?? []).filter((e) => (e.kstDate ?? e.date) >= reportDate).map((e) => ({
     country: e.country === "KR" || e.country === "한국" ? "KR" : "US",
     date: e.kstDate ?? e.date,
     name: e.event,

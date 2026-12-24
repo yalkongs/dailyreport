@@ -215,3 +215,15 @@ test("같은 날짜에 두 번 들어온 같은 지표, 대상 월이 다른 같
   ];
   assert.ok(demoteConflictingDuplicates(same).every((e) => e.confirmed === true));
 });
+
+test("추정으로 내려간 지난 일정에는 '이미 발표됨'을 붙이지 않는다 — 12-22에 본 12/21 중복 일정", async () => {
+  const { demoteConflictingDuplicates, formatKrMacroEventLine } = await import("./kr-macro-calendar");
+  const base = { category: "other" as const, importance: 2 as const, confirmed: true, time: "06:00" };
+  const out = demoteConflictingDuplicates([
+    { ...base, date: "2026-12-21", name: "한국은행 2026년 12월 소비자동향조사 결과 발표" },
+    { ...base, date: "2026-12-24", name: "한국은행 2026년 12월 소비자동향조사 결과 (ECOS 공표)" },
+  ]);
+  const line = formatKrMacroEventLine(out[0], "2026-12-22", new Date("2026-12-22T06:40:00+09:00"));
+  assert.doesNotMatch(line, /이미 발표됨/);
+  assert.match(line, /발표일 추정 — 확정 아님/);
+});

@@ -181,11 +181,10 @@ test("릴리스 97 조회가 실패하면 주택착공 일정을 싣지 않는�
   assert.match(logs.join("\n"), /Housing Starts.*싣지 않음/);
 });
 
-test("같은 달 두 번째 날짜는 정기 발표가 아니다 — G.17 11/24 제외(연준 일정표는 11/17)", async () => {
-  const { cleanReleaseDates, IMPORTANT_RELEASES, keepFirstDatePerMonth } = await import("./economic-calendar");
-  const cleaned = cleanReleaseDates(IMPORTANT_RELEASES, new Map([[13, FRED_2026[13]]]));
-  assert.deepEqual(cleaned.find((c) => c.release.id === 13)!.dates, ["2026-10-16", "2026-11-17", "2026-12-16"]);
-  assert.deepEqual(keepFirstDatePerMonth(["2026-12-23", "2026-12-17"]), { kept: ["2026-12-17"], dropped: ["2026-12-23"] });
+test("같은 달 두 번째 날짜를 일괄로 버리지 않는다 — 밀린 발표를 한 달에 두 번 내는 달이 있다(GDP 4/9·4/30)", async () => {
+  const { cleanReleaseDates, IMPORTANT_RELEASES } = await import("./economic-calendar");
+  const cleaned = cleanReleaseDates(IMPORTANT_RELEASES, new Map([[53, ["2026-04-09", "2026-04-30"]]]));
+  assert.deepEqual(cleaned.find((c) => c.release.id === 53)!.dates, ["2026-04-09", "2026-04-30"]);
 });
 
 test("PCE 물가(릴리스 54)가 주요 지표 목록에 있다", async () => {
@@ -205,7 +204,7 @@ test("12-24 06:40 수집: 전날 밤 나온 GDP·PCE가 '이미 발표됨'으로
   assert.ok(ev.every((e) => e.released === true && e.kstDate === "2026-12-23" && e.time === "22:30"));
   assert.equal(
     formatEconomicEventLine(ev[0], "2026-12-24"),
-    `[US] ${ev[0].event} — 12/23 22:30 KST · 어제(12/23 수) 밤 이미 발표됨(예정 아님) → 국내 반영은 오늘`,
+    `[US] ${ev[0].event} — 12/23 22:30 KST · 어제(12/23 수) 밤 이미 발표됨(예정 아님) → 국내 반영은 오늘 · 결과 수치 미확인`,
   );
 });
 
@@ -242,4 +241,14 @@ test("ETF 미국 일정 블록: 이미 발표된 지표를 싣고 예정으로 �
   // 예정 일정만 있을 때는 규칙 줄이 없다(기존 출력 유지)
   const plain = buildUsEventsBlock([{ date: "2026-12-23", kstDate: "2026-12-23", time: "22:30", country: "US", event: "Gross Domestic Product", importance: 4 }], "2026-12-23");
   assert.doesNotMatch(plain, /예정 일정이 아닙니다/);
+});
+
+test("지난 날짜로 재생성할 때 리포트 날짜 뒤의 발표를 '이미 발표됨'으로 쓰지 않는다", async () => {
+  const { formatEconomicEventLine } = await import("./economic-calendar");
+  const { buildUsEventsBlock } = await import("./etf/claude-client");
+  const gdp = { date: "2026-12-23", kstDate: "2026-12-23", time: "22:30", country: "US", event: "Gross Domestic Product", importance: 4, released: true, actual: "x" };
+  assert.match(formatEconomicEventLine(gdp, "2026-12-21"), /모레\(12\/23 수\) 밤 발표\(한국 장 마감 후\)/);
+  const block = buildUsEventsBlock([gdp], "2026-12-21");
+  assert.doesNotMatch(block, /이미 발표됨|실제:/);
+  assert.equal(buildUsEventsBlock([gdp], "2026-12-18"), ""); // 창(오늘~+2일) 밖
 });

@@ -146,6 +146,8 @@ export interface EconomicEvent {
   previous?: string;
   /** 수집 시각에 이미 나온 발표(한국시간 발표 시각 ≤ 수집 시각). 예정 일정이 아니다. */
   released?: boolean;
+  /** FRED 릴리스 ID — 일정-결과 대조(lib/release-results.ts)용. */
+  releaseId?: number;
 }
 
 export interface FredIndicator {
@@ -236,6 +238,8 @@ export interface ContextData {
   kospiSessions: import("./preview/data-card").StripeSession[];
   // 2026-12-02: 국내 전일 장 '직전' 미국 장의 지수 등락(원인 후보). 수집 실패·미국 휴장 구간이면 없음.
   priorUsMoves?: import("./session-timeline").SessionMove[];
+  // 2026-12-24: 일정에 있는 한국 지표 가운데 결과가 이미 게시된 것(한은 ECOS 확인) — 한 줄씩. 없으면 [] 또는 없음.
+  krReleaseResults?: string[];
 }
 
 // --- Claude JSON 출력 인터페이스 (콘텐츠/구조 분리) ---

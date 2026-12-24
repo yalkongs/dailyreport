@@ -7,6 +7,7 @@
 import { fetchWithTimeout } from "./fetch-utils";
 import type { EconomicEvent } from "./types";
 import { etToKst, describeKrSession } from "./release-time";
+import { verifyReleaseSchedule } from "./release-results";
 import { getMarketCalendarInfo, getNextTradingDay, getPrevTradingDay, isYearCovered, koreanWeekday } from "./market-calendar";
 
 // 2026-10-16: 예전 구현은 전체 릴리스 일정(releases/dates)을 한 번에 받았는데, GitHub 러너에서 30초에도
@@ -41,27 +42,10 @@ export const IMPORTANT_RELEASES: ImportantRelease[] = [
 ];
 
 /**
- * 한 달에 한 번 나오는 릴리스다 — FRED 일정에 같은 달 날짜가 둘 이상이면 뒤의 것은 정기 발표가 아니다
- * (릴리스 13 G.17: 2026-11-17 정기 발표 뒤 11-24가 한 번 더 실려 있으나 연준 공식 일정표에는 없다).
- * 같은 달에서는 가장 이른 날짜만 남긴다. 버린 날짜는 로그로 남긴다.
- */
-export function keepFirstDatePerMonth(dates: string[]): { kept: string[]; dropped: string[] } {
-  const kept: string[] = [];
-  const dropped: string[] = [];
-  const seen = new Set<string>();
-  for (const d of [...new Set(dates)].sort()) {
-    const month = d.slice(0, 7);
-    if (seen.has(month)) dropped.push(d);
-    else {
-      seen.add(month);
-      kept.push(d);
-    }
-  }
-  return { kept, dropped };
-}
-
-/**
- * 릴리스별 FRED 발표일을 정리한다: 섞여 들어온 다른 릴리스의 날짜를 빼고, 같은 달 두 번째 날짜를 버린다.
+ * 릴리스별 FRED 발표일을 정리한다: 섞여 들어온 다른 릴리스의 날짜를 뺀다.
+ * 같은 달의 두 번째 날짜를 일괄로 버리지는 않는다 — 밀린 발표를 한 달에 두 번 내는 달이 실제로 있다
+ * (2026년 GDP·PCE 4/9·4/30, PPI 1/14·1/30 — Codex 지적). 정기 발표가 아닌 날짜(G.17 11/24)는
+ * 실제 데이터 대조(lib/release-results.ts: 대상 월 값이 이미 나와 있으면 제외)가 가린다.
  * datesById에는 조회에 성공한 릴리스만 들어 있다(실패한 릴리스는 키가 없다).
  */
 export function cleanReleaseDates(
@@ -84,9 +68,7 @@ export function cleanReleaseDates(
       if (removed.length > 0) log(`  ℹ️ 경제 캘린더: ${release.name} — 릴리스 ${release.excludeDatesOf}의 발표일 제외: ${removed.join(", ")}`);
       dates = dates.filter((d) => !mixed.has(d));
     }
-    const { kept, dropped } = keepFirstDatePerMonth(dates);
-    if (dropped.length > 0) log(`  ⚠️ 경제 캘린더: ${release.name} — 같은 달 두 번째 날짜 제외(정기 발표 아님): ${dropped.join(", ")}`);
-    out.push({ release, dates: kept });
+    out.push({ release, dates: [...new Set(dates)].sort() });
   }
   return out;
 }
@@ -111,7 +93,7 @@ export function buildReleaseEvents(
       const kst = etToKst(date, release.timeEt);
       if (kst.date < fromKstDate || kst.date > toKstDate) continue;
       const released = !!now && Date.parse(`${kst.date}T${kst.time}:00+09:00`) <= now.getTime();
-      events.push({ date, country: "US", event: release.name, importance: release.importance, time: kst.time, kstDate: kst.date, ...(released ? { released: true } : {}) });
+      events.push({ date, country: "US", event: release.name, importance: release.importance, time: kst.time, kstDate: kst.date, releaseId: release.id, ...(released ? { released: true } : {}) });
     }
   }
   return events.sort((a, b) => (a.kstDate ?? a.date).localeCompare(b.kstDate ?? b.date) || b.importance - a.importance).slice(0, 12);
@@ -190,8 +172,12 @@ export function describeEventTiming(kstDate: string, timeKst: string, reportDate
 export function formatEconomicEventLine(e: EconomicEvent, reportDate?: string): string {
   if (!e.time) return `[${e.country}] ${e.event} — ${e.date.slice(5).replace("-", "/")} (시각 미상)`;
   const kstDate = e.kstDate ?? e.date;
-  const timing = reportDate ? describeEventTiming(kstDate, e.time, reportDate, e.released === true) : describeKrSession(e.time);
-  return `[${e.country}] ${e.event} — ${kstDate.slice(5).replace("-", "/")} ${e.time} KST · ${timing}`;
+  // released는 수집 시각 기준이다 — 지난 날짜로 재생성할 때(TEST_DATE·ETF_REPORT_DATE) 리포트 날짜보다 뒤의 발표를 '이미 발표됨'으로 쓰지 않는다(Codex 지적).
+  const released = e.released === true && (!reportDate || kstDate <= reportDate);
+  const timing = reportDate ? describeEventTiming(kstDate, e.time, reportDate, released) : describeKrSession(e.time);
+  // 이미 나왔는데 발표치를 확인하지 못한 줄 — 모델이 수치를 지어내지 않게 적어 둔다.
+  const unverified = reportDate && released && !e.actual ? " · 결과 수치 미확인" : "";
+  return `[${e.country}] ${e.event} — ${kstDate.slice(5).replace("-", "/")} ${e.time} KST · ${timing}${unverified}`;
 }
 
 type Fetcher = <T>(url: string, options: { timeoutMs: number }) => Promise<T>;
@@ -209,7 +195,7 @@ export async function collectEconomicCalendar(fetcher: Fetcher = fetchWithTimeou
   const todayKst = new Date(now.getTime() + 9 * 3600 * 1000).toISOString().slice(0, 10);
   const fromKst = getPrevTradingDay(todayKst, "kr");
   const toKst = addDaysIso(todayKst, 7);
-  // FRED 조회는 fromKst가 속한 달의 전달 1일부터 — 같은 달 두 번째 날짜(정기 발표 아님)를 가리려면 그 달의 첫 날짜가 보여야 한다.
+  // FRED 조회는 fromKst가 속한 달의 전달 1일부터(넉넉히) — 창 앞쪽 발표가 페이지에서 잘리지 않게.
   const fetchFrom = addDaysIso(`${fromKst.slice(0, 7)}-01`, -31).slice(0, 7) + "-01";
 
   const ids = [...new Set(IMPORTANT_RELEASES.flatMap((r) => (r.excludeDatesOf !== undefined ? [r.id, r.excludeDatesOf] : [r.id])))];
@@ -228,7 +214,13 @@ export async function collectEconomicCalendar(fetcher: Fetcher = fetchWithTimeou
   const events = buildReleaseEvents(cleanReleaseDates(IMPORTANT_RELEASES, datesById, (m) => console.log(m)), fromKst, toKst, now);
   const released = events.filter((e) => e.released);
   if (released.length > 0) console.log(`  📅 지난 리포트 뒤 이미 나온 발표: ${released.map((e) => `${e.event}(${e.kstDate} ${e.time})`).join(", ")}`);
-  return events;
+  // 일정을 실제 데이터와 대조한다 — 나온 발표에는 발표치를 채우고, 대상 월 값이 이미 있는 '예정' 일정은 뺀다.
+  try {
+    return (await verifyReleaseSchedule(events, apiKey, fetcher, (m) => console.log(m))).events;
+  } catch (err) {
+    console.log(`  ⚠️ 일정-결과 대조 실패(${(err as Error).message}) — 대조 없이 진행`);
+    return events;
+  }
 }
 
 function addDaysIso(date: string, n: number): string {

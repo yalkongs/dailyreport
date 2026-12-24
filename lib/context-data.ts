@@ -10,7 +10,23 @@ import { collectEcosData } from "./ecos-data";
 import { collectInvestorFlow } from "./krx-investor-flow";
 import { collectHistoricalData, collectKospiSessions, collectVix } from "./market-data";
 import { collectPolicyRates, formatPolicyRateLog } from "./policy-rate";
+import { getUpcomingKrMacroEvents } from "./kr-macro-calendar";
+import { collectKrCcsiResult } from "./release-results";
+import { fetchWithTimeout } from "./fetch-utils";
 import type { ContextData, ContextError, MarketSentiment } from "./types";
+
+/** 일정에 있는 한국 지표 가운데 결과가 이미 게시된 것(현재 소비자심리지수). 키 없음·조회 실패면 [] — 리포트를 막지 않는다. */
+async function collectKrReleaseResults(): Promise<string[]> {
+  const apiKey = process.env.ECOS_API_KEY;
+  if (!apiKey) return [];
+  const todayKst = new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+  try {
+    return await collectKrCcsiResult(getUpcomingKrMacroEvents(todayKst, 7), apiKey, fetchWithTimeout, (m) => console.log(m));
+  } catch (err) {
+    console.log(`  ⚠️ 한국 발표 결과 조회 실패(${(err as Error).message}) — 결과 없이 진행`);
+    return [];
+  }
+}
 
 // CNN Fear & Greed 수집은 뺐다(2026-11-27): CNN 서버가 10-18부터 매일 HTTP 418로 막아 항목이 조용히 비었다.
 // 시장 심리는 VIX로 준다. MarketSentiment.fearGreed 필드는 다른 출처가 생기면 다시 쓸 수 있게 남겨 둔다.
@@ -20,7 +36,7 @@ export async function collectContextData(): Promise<ContextData> {
   const errors: ContextError[] = [];
 
   // 모든 소스 병렬 수집 — 개별 실패는 전체를 중단하지 않음
-  const [news, calendar, fred, ecos, investorFlow, vix, historical, policyRateResult, kospiSessions] =
+  const [news, calendar, fred, ecos, investorFlow, vix, historical, policyRateResult, kospiSessions, krReleaseResults] =
     await Promise.all([
       collectNews().catch((err) => {
         errors.push({ source: "news", status: "error", message: (err as Error).message });
@@ -56,6 +72,7 @@ export async function collectContextData(): Promise<ContextData> {
       })),
       // 카드 스트라이프 전용 — 실패해도 [] 를 돌려주며, 리포트 근거(contextErrors·tier)에는 넣지 않는다.
       collectKospiSessions(20),
+      collectKrReleaseResults(),
     ]);
 
   const sentiment: MarketSentiment = {};
@@ -74,6 +91,7 @@ export async function collectContextData(): Promise<ContextData> {
     historicalComparison: historical,
     contextErrors: errors,
     kospiSessions,
+    krReleaseResults,
   };
 
   // 수집 결과 로그
