@@ -1,6 +1,15 @@
 {
   "reports": [
     {
+      "date": "2026-12-28",
+      "type": "morning",
+      "headline": "로봇 ETF 나홀로 3%대 급등…반도체는 뒷걸음",
+      "url": "https://dailyreport-eta.vercel.app/etf-reports/2026-12-28",
+      "anomalyCount": 0,
+      "anomalyBreakdown": {},
+      "createdAt": "2026-12-27T21:44:03.459Z"
+    },
+    {
       "date": "2026-12-24",
       "type": "morning",
       "headline": "원전주 강세, 오늘은 미 반도체 훈풍까지 더해진다",
