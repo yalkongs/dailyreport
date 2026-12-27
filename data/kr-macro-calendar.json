@@ -1,58 +1,8 @@
 {
-  "generatedAt": "2026-12-20T18:13:03.345Z",
-  "weekRangeStart": "2026-12-21",
-  "weekRangeEnd": "2027-01-04",
+  "generatedAt": "2026-12-27T18:46:25.064Z",
+  "weekRangeStart": "2026-12-28",
+  "weekRangeEnd": "2027-01-11",
   "events": [
-    {
-      "date": "2026-12-21",
-      "category": "other",
-      "name": "한국은행 2026년 12월 소비자동향조사 결과 발표",
-      "importance": 2,
-      "description": "한국은행 ECOS 공표 일정상 06:00 발표. 소비자심리지수(CCSI) 포함.",
-      "source": "ecos.bok.or.kr",
-      "confirmed": true,
-      "time": "06:00"
-    },
-    {
-      "date": "2026-12-22",
-      "category": "other",
-      "name": "한국은행 2026년 11월 생산자물가지수(PPI) 발표",
-      "importance": 2,
-      "description": "한국은행 ECOS 공표 일정상 06:00 발표.",
-      "source": "bok.or.kr / ecos.bok.or.kr",
-      "confirmed": true,
-      "time": "06:00"
-    },
-    {
-      "date": "2026-12-24",
-      "category": "other",
-      "name": "한국은행 2026년 12월 소비자동향조사 결과 (ECOS 공표)",
-      "importance": 2,
-      "description": "한국은행 ECOS 월간통계 공표일정 기준 06:00 발표.",
-      "source": "bok.or.kr",
-      "confirmed": true,
-      "time": "06:00"
-    },
-    {
-      "date": "2026-12-29",
-      "category": "other",
-      "name": "한국은행 2026년 12월 기업경기조사 결과 및 경제심리지수(ESI) 발표",
-      "importance": 2,
-      "description": "한국은행 ECOS 공표 일정상 06:00 발표. BSI·ESI 포함.",
-      "source": "ecos.bok.or.kr",
-      "confirmed": true,
-      "time": "06:00"
-    },
-    {
-      "date": "2026-12-29",
-      "category": "other",
-      "name": "한국은행 2026년 11월 금융기관 가중평균금리 발표",
-      "importance": 1,
-      "description": "한국은행 ECOS 공표 일정상 12:00 발표.",
-      "source": "bok.or.kr",
-      "confirmed": true,
-      "time": "12:00"
-    },
     {
       "date": "2026-12-30",
       "category": "industrial",
@@ -74,42 +24,71 @@
       "time": "08:00"
     },
     {
-      "date": "2027-01-01",
+      "date": "2027-01-07",
       "category": "other",
-      "name": "신정 (KRX 휴장)",
+      "name": "한국은행 2026년 3·4분기 자금순환(잠정) 공표",
       "importance": 1,
-      "description": "1월 1일 신정 공휴일. KRX 전일 휴장.",
-      "source": "markethours.io / krx.co.kr 관례",
+      "description": "한국은행 경제통계1·2국이 2027년 첫 공표로 2026년 3분기 자금순환 잠정치를 발표. 한국은행 2027년 통계 공표 일정에 명시.",
+      "source": "bok.or.kr",
       "confirmed": true
     },
     {
-      "date": "2027-01-01",
-      "category": "trade",
-      "name": "관세청 2026년 12월 수출입 현황 잠정치 발표 (전월 전체)",
+      "date": "2027-01-08",
+      "category": "other",
+      "name": "미국 12월 고용보고서 발표 (비농업 고용·실업률)",
       "importance": 3,
-      "description": "관세청은 매월 1일 오전 9시 전월 한 달 수출입 잠정치를 발표. 공휴일(신정)에도 원칙적으로 발표하나, 실제 발표일은 직후 영업일(1월 2일)로 순연될 가능성 있음.",
-      "source": "customs.go.kr",
-      "confirmed": false,
-      "time": "09:00"
+      "description": "미국 BLS의 2026년 12월 고용보고서. 한국시간 오후 10시 30분 발표 예정. 글로벌 위험선호에 영향을 미쳐 한국 시장 간접 파급.",
+      "source": "bls.gov",
+      "confirmed": true,
+      "time": "22:30"
     },
     {
-      "date": "2027-01-04",
-      "category": "other",
-      "name": "KRX 2027년 첫 거래일 개장",
-      "importance": 2,
-      "description": "2027년 KRX 첫 거래일. 관례상 10:00~15:30 특별장 운영. 2027-01-01(신정) 휴장으로 첫 거래일은 1월 4일(월).",
-      "source": "krdn/gon-stock03 GitHub (KRX 공식 캘린더 기반)",
+      "date": "2027-01-11",
+      "category": "trade",
+      "name": "관세청 1월 1~10일 수출입 현황 잠정치 발표",
+      "importance": 3,
+      "description": "관세청은 매월 11일에 월초 1~10일 수출입 잠정치를 발표. 선행 무역지표로 반도체·자동차 등 주력 품목 동향 확인 가능. 발표 시각은 미확인.",
+      "source": "customs.go.kr",
+      "confirmed": true
+    },
+    {
+      "date": "2027-01-13",
+      "category": "cpi",
+      "name": "미국 12월 CPI 발표",
+      "importance": 3,
+      "description": "미국 BLS 소비자물가지수(2026년 12월분). 한국시간 오후 10시 30분 발표. Fed 금리 경로 기대에 영향을 미쳐 원/달러 환율·KOSPI 간접 파급.",
+      "source": "bls.gov",
       "confirmed": true,
-      "time": "10:00"
+      "time": "22:30"
     },
     {
       "date": "2027-01-14",
       "category": "futures_expiry",
-      "name": "KOSPI200 선물·옵션 월물 만기일",
+      "name": "KRX KOSPI200 옵션 월물 만기일",
       "importance": 2,
-      "description": "1월 둘째 목요일(1월 14일). 금통위 결정회의와 동일 날짜 겹침. 변동성 확대 주의.",
-      "source": "indexflowpro.com / trader.ai.kr (KRX 규정 기준 산출)",
+      "description": "매월 둘째 목요일이 KOSPI200 옵션·개별주식 선물·옵션 월물 최종거래일. 1월은 분기 외 월물로 옵션 만기만 해당. 금통위 결정일과 동일하여 변동성 중첩 주의.",
+      "source": "krx.co.kr",
       "confirmed": true
+    },
+    {
+      "date": "2027-01-14",
+      "category": "other",
+      "name": "미국 12월 PPI 발표",
+      "importance": 2,
+      "description": "미국 BLS 생산자물가지수(2026년 12월분). 한국시간 오후 10시 30분. CPI와 함께 인플레이션 흐름 파악에 활용.",
+      "source": "bls.gov",
+      "confirmed": true,
+      "time": "22:30"
+    },
+    {
+      "date": "2027-01-21",
+      "category": "gdp",
+      "name": "한국은행 2026년 4분기·연간 실질 GDP 속보치 발표",
+      "importance": 4,
+      "description": "한국은행 2027년 통계 공표 일정에 1월 21일 오전 8시로 명시. 2026년 연간 성장률 최초 공식 발표. 시장 컨센서스와 괴리 시 환율·채권 급등락 가능.",
+      "source": "bok.or.kr",
+      "confirmed": true,
+      "time": "08:00"
     }
   ]
 }
