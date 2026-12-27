@@ -1,6 +1,19 @@
 {
   "entries": [
     {
+      "date": "2026-12-28",
+      "narrativeAngle": "data_anatomy",
+      "headline": "미 증시 소폭 상승 속 필라델피아 반도체지수 하락",
+      "bigStoryTopic": "S&P 500 <strong>+0.71%</strong>, 필라델피아 반도체지수 <stro",
+      "walletTopics": [
+        "목요일 CPI가 예상 범위 안에 들어온다면",
+        "HBM 수요 비중 재편 논의가 구체화된다면",
+        "원·달러 환율 1,332원 수준의 의미"
+      ],
+      "metaphors": [],
+      "lookingAhead": "산업활동동향 발표 (11월)"
+    },
+    {
       "date": "2026-12-24",
       "narrativeAngle": "structural_lens",
       "headline": "다우 50,000 돌파에 미 증시 반등…코스피는 코스닥과 엇갈려",
@@ -407,22 +420,6 @@
       ],
       "metaphors": [],
       "lookingAhead": "한국은행 10월 수출입물가지수·무역지수 발표"
-    },
-    {
-      "date": "2026-11-12",
-      "narrativeAngle": "supply_chain",
-      "headline": "코스닥 5.6%·코스피 2.6% 반등…AI 체인 전반 강세",
-      "bigStoryTopic": "코어위브 호실적 발표가 반도체·AI 관련주 전반에 매수세를 불러왔습니다. 오늘은 KOSPI",
-      "walletTopics": [
-        "AI 반도체 수요 체인이 살아 있다면",
-        "미 10년물 금리 5% 돌파 여부",
-        "오늘 옵션 만기와 외국인 수급 방향"
-      ],
-      "metaphors": [
-        "훈풍",
-        "AI 체인"
-      ],
-      "lookingAhead": "KOSPI200 선물·옵션 11월 월물 만기일"
     }
   ]
 }
