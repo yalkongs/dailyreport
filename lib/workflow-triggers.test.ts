@@ -190,7 +190,7 @@ test("daily-report 구조(YAML): market·etf 병렬, deliver가 둘을 기다림
   assert.deepEqual(wf.jobs.market.needs, ["gate"]);
   assert.deepEqual(wf.jobs.etf.needs, ["gate"]);
   assert.deepEqual(wf.jobs.deliver.needs, ["gate", "market", "etf"]);
-  assert.equal(wf.jobs.deliver.if, "${{ always() && !cancelled() && needs.gate.outputs.late != 'true' }}");
+  assert.equal(wf.jobs.deliver.if, "${{ always() && !cancelled() && needs.gate.outputs.late != 'true' && vars.REPORT_DELIVERY != 'off' }}");
   for (const job of ["market", "etf"]) assert.deepEqual(wf.jobs[job].outputs, { changed: "${{ steps.changes.outputs.changed }}" });
   const inputs = wf.on.workflow_dispatch!.inputs!;
   assert.equal(inputs.test_date.type, "string");

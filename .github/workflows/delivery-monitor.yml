@@ -55,6 +55,8 @@ jobs:
         run: npm ci
 
       - name: Check delivery (영업일인데 발송 success가 아니면 실패)
+        # 저장소 변수 REPORT_DELIVERY=off(발송 중단 중)이면 발송 여부를 따지지 않는다 — 아래 발행물 검사는 그대로 돈다.
+        if: ${{ vars.REPORT_DELIVERY != 'off' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           KIND: ${{ github.event_name == 'schedule' && 'all' || inputs.kind }}
