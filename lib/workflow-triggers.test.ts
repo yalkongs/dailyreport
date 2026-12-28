@@ -435,10 +435,12 @@ test("delivery-monitor: 발송 확인 뒤 발행물 정확성 검사 — 발송 
   assert.equal(step.if, "always()");
   assert.equal(step["continue-on-error"], undefined); // 실패가 job 실패(=GitHub 실패 메일)로 이어져야 한다
   assert.match(step.run ?? "", /^npx tsx scripts\/check-published\.ts --kind "\$KIND"$/);
-  // 감시 대상은 발송 확인과 같은 식(schedule=all, dispatch=입력값). 비밀은 쓰지 않는다(공개 페이지·시세만 읽음).
+  // 감시 대상은 발송 확인과 같은 식(schedule=all, dispatch=입력값).
+  // 비밀은 사이트 비밀번호 잠금(src/proxy.ts, 2026-12-28) 통과용 SITE_PASSWORD 하나만 쓴다(페이지·시세만 읽음).
   const kind = (s: WfStep) => (s.env as Record<string, string> | undefined)?.KIND;
   assert.equal(kind(step), kind(steps[delivery]));
-  assert.doesNotMatch(JSON.stringify(step), /secrets\./);
+  assert.equal((step.env as Record<string, string>).SITE_PASSWORD, "${{ secrets.SITE_PASSWORD }}");
+  assert.deepEqual(JSON.stringify(step).match(/secrets\.\w+/g), ["secrets.SITE_PASSWORD"]);
 });
 
 // ── ci.yml: 변경을 막는 자동 검증(감사 F11) ────────────────────────────────────────────

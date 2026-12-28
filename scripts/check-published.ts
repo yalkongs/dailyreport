@@ -14,8 +14,13 @@ import {
   errorAnnotation, formatLine, formatStepSummary, kstToday, parseCliArgs, runPublishedChecks,
   type PageResponse, type QuoteSnapshot,
 } from '../lib/published-check'
+import { SITE_AUTH_COOKIE, siteAuthToken } from '../lib/site-auth'
 
 const PAGE_TIMEOUT_MS = 20_000
+// 사이트가 비밀번호로 잠겨 있다(src/proxy.ts) — SITE_PASSWORD가 있으면 같은 토큰을 쿠키로 보내 통과한다.
+const SITE_COOKIE = process.env.SITE_PASSWORD?.trim()
+  ? `${SITE_AUTH_COOKIE}=${siteAuthToken(process.env.SITE_PASSWORD.trim())}`
+  : null
 const QUOTE_CHUNK = 40
 
 async function fetchPage(url: string, opts?: { binary?: boolean }): Promise<PageResponse> {
@@ -25,7 +30,11 @@ async function fetchPage(url: string, opts?: { binary?: boolean }): Promise<Page
     const res = await fetch(url, {
       redirect: 'follow',
       signal: controller.signal,
-      headers: { 'cache-control': 'no-cache', 'user-agent': 'dailyreport-published-check/1.0' },
+      headers: {
+        'cache-control': 'no-cache',
+        'user-agent': 'dailyreport-published-check/1.0',
+        ...(SITE_COOKIE ? { cookie: SITE_COOKIE } : {}),
+      },
     })
     const contentType = res.headers.get('content-type') ?? ''
     if (opts?.binary) {

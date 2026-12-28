@@ -66,4 +66,6 @@ jobs:
         if: always()
         env:
           KIND: ${{ github.event_name == 'schedule' && 'all' || inputs.kind }}
+          # 사이트 비밀번호 잠금(src/proxy.ts) 통과용 — 없으면 401을 받아 검사가 실패한다.
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
         run: npx tsx scripts/check-published.ts --kind "$KIND"
